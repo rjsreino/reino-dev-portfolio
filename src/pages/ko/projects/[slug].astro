@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CaseStudy from '../../../components/case/CaseStudy.astro';
+import { caseStudyPaths } from '../../../components/case/caseStudyPaths';
+
+export const getStaticPaths = () => caseStudyPaths('ko');
+const { entry, others } = Astro.props;
+---
+
+<Base title={`${entry.data.title} · Reino Joseph`} description={entry.data.summary}>
+	<CaseStudy {entry} {others} locale="ko" />
+</Base>

@@ -29,7 +29,7 @@
 		"repo": "Code",
 		"live": "Live site",
 		"site": "Website",
-		"caseStudy": "Read case study",
+		"caseStudy": "Read the {title} case study",
 		"about": "About",
 		"experienceWork": "Work",
 		"experienceEdu": "Education",
@@ -38,5 +38,12 @@
 		"email": "Email",
 		"present": "Present",
 		"resumeFallback": "Resume PDF (English)"
+	},
+	"case": {
+		"back": "All projects",
+		"summaryLabel": "Project summary",
+		"architecture": "Architecture",
+		"links": "Links",
+		"otherCases": "More case studies"
 	}
 }

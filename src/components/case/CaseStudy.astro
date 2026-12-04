@@ -1,0 +1,103 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { strings, formatPeriod, homePath, type Locale } from '../../i18n/utils';
+import VickyDiagram from '../diagrams/Vicky.astro';
+
+interface Props { entry: CollectionEntry<'projects'>; locale: Locale; others: CollectionEntry<'projects'>[] }
+const { entry, locale, others } = Astro.props;
+const t = strings[locale];
+const d = entry.data;
+const { Content } = await render(entry);
+const diagrams = { vicky: VickyDiagram } as const;
+const Diagram = d.diagram ? diagrams[d.diagram] : undefined;
+const linkLabels = { repo: t.home.repo, live: t.home.live, site: t.home.site } as const;
+const prefix = locale === 'ko' ? '/ko' : '';
+const slug = (p: CollectionEntry<'projects'>) => p.id.split('/')[1];
+---
+
+<article class="case">
+	<header class="wrap head">
+		<p><a class="back" href={`${homePath(locale)}#projects`}>← {t.case.back}</a></p>
+		<h1>{d.title}</h1>
+		<p class="summary">{d.summary}</p>
+	</header>
+
+	<div class="wrap layout">
+		<aside class="facts" aria-label={t.case.summaryLabel}>
+			<dl>
+				{d.start && <div><dt>{t.home.period}</dt><dd>{formatPeriod(locale, d.start, d.end)}</dd></div>}
+				{d.team && <div><dt>{t.home.team}</dt><dd>{d.team}</dd></div>}
+				<div><dt>{t.home.role}</dt><dd>{d.role}</dd></div>
+				<div><dt>{t.home.stack}</dt><dd><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
+				{Object.keys(d.links).length > 0 && (
+					<div><dt>{t.case.links}</dt><dd><ul class="links">{Object.entries(d.links).map(([k, href]) => <li><a href={href}>{linkLabels[k as keyof typeof linkLabels]} ↗</a></li>)}</ul></dd></div>
+				)}
+			</dl>
+			{d.outcome && (
+				<p class="outcome"><span class="value">{d.outcome.value}</span><span class="label">{d.outcome.label}</span></p>
+			)}
+		</aside>
+
+		<div class="prose">
+			<Content />
+		</div>
+	</div>
+
+	{Diagram && (
+		<section class="wrap arch" aria-labelledby="arch-h">
+			<h2 id="arch-h">{t.case.architecture}</h2>
+			<Diagram {locale} />
+		</section>
+	)}
+
+	{others.length > 0 && (
+		<nav class="wrap others" aria-label={t.case.otherCases}>
+			<h2>{t.case.otherCases}</h2>
+			<ul>
+				{others.map((p) => <li><a href={`${prefix}/projects/${slug(p)}/`}>{p.data.title}</a><span class="muted">{p.data.summary}</span></li>)}
+			</ul>
+		</nav>
+	)}
+</article>
+
+<style>
+	.head { padding-block: var(--space-7) var(--space-6); }
+	.back { font-weight: 600; text-decoration: none; }
+	.back:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+	h1 { margin-top: var(--space-5); }
+	.summary { font-size: var(--text-lg); max-width: 48ch; margin-top: var(--space-5); }
+
+	.layout { display: grid; gap: var(--space-7); padding-bottom: var(--space-8); }
+	@media (min-width: 60rem) {
+		.layout { grid-template-columns: 18rem minmax(0, 1fr); align-items: start; }
+		.facts { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+	}
+	.facts { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: var(--space-5); }
+	.facts dl { margin: 0; display: grid; gap: var(--space-4); }
+	.facts dt { font-size: var(--text-sm); color: var(--muted); }
+	.facts dd { margin: 0; font-weight: 600; }
+	.tags, .links { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+	.tags li { font-size: var(--text-sm); font-weight: 500; padding: 0.1rem 0.55rem; border: 1px solid var(--border); border-radius: 999px; }
+	.links { flex-direction: column; gap: var(--space-1); }
+	.outcome { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--space-1); }
+	.outcome .value { font-size: var(--text-h2); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+	.outcome .label { color: var(--muted); font-size: var(--text-sm); }
+
+	.prose { max-width: 68ch; }
+	.prose :global(h2) { font-size: var(--text-h3); margin: var(--space-7) 0 var(--space-4); }
+	.prose > :global(:first-child) { margin-top: 0; }
+	.prose :global(h3) { font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.35; margin: var(--space-6) 0 var(--space-2); }
+	.prose :global(ul) { padding-left: 1.25rem; margin: 0 0 var(--space-4); }
+	.prose :global(li) { margin-bottom: var(--space-2); }
+	.prose :global(li::marker) { color: var(--muted); }
+	.prose :global(strong) { font-weight: 700; }
+	.prose :global(code) { font-size: 0.9em; padding: 0.05em 0.35em; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); }
+
+	.arch { padding-bottom: var(--space-8); }
+	.arch h2 { font-size: var(--text-h3); margin-bottom: var(--space-5); }
+	.others { padding-block: var(--space-7) var(--space-8); border-top: 1px solid var(--border); }
+	.others h2 { font-size: var(--text-h3); margin-bottom: var(--space-4); }
+	.others ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+	.others li { display: flex; flex-direction: column; }
+	.others a { font-weight: 700; font-size: var(--text-lg); width: fit-content; }
+</style>

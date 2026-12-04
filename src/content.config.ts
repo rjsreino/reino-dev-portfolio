@@ -27,7 +27,9 @@ const projects = defineCollection({
 			.object({ repo: z.url(), live: z.url(), site: z.url() })
 			.partial()
 			.default({}),
-		caseStudy: z.boolean().default(false), // set true once /projects/<slug> exists (step 5)
+		// Case study: the Markdown body holds its sections. Set true to publish /projects/<slug>/.
+		caseStudy: z.boolean().default(false),
+		diagram: z.enum(['vicky']).optional(), // architecture diagram component, see src/components/diagrams
 	}),
 });
 

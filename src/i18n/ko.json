@@ -29,7 +29,7 @@
 		"repo": "코드",
 		"live": "서비스 바로가기",
 		"site": "웹사이트",
-		"caseStudy": "자세히 보기",
+		"caseStudy": "{title} 자세히 보기",
 		"about": "소개",
 		"experienceWork": "경력",
 		"experienceEdu": "학력",
@@ -38,5 +38,12 @@
 		"email": "이메일",
 		"present": "현재",
 		"resumeFallback": "이력서 PDF (영문)"
+	},
+	"case": {
+		"back": "전체 프로젝트",
+		"summaryLabel": "프로젝트 요약",
+		"architecture": "시스템 구조",
+		"links": "링크",
+		"otherCases": "다른 프로젝트 보기"
 	}
 }

@@ -17,8 +17,8 @@ const t = strings[locale].home;
 const all = await getCollection('projects');
 const projects = all.filter((p) => p.id.startsWith(`${locale}/`));
 
-// Both languages must cover the same projects, so neither version falls behind.
-const slugs = (l: Locale) => all.filter((p) => p.id.startsWith(`${l}/`)).map((p) => p.id.split('/')[1]).sort().join(',');
+// Both languages must cover the same projects and case studies, so neither version falls behind.
+const slugs = (l: Locale) => all.filter((p) => p.id.startsWith(`${l}/`)).map((p) => p.id.split('/')[1] + (p.data.caseStudy ? '(case study)' : '')).sort().join(',');
 if (slugs('en') !== slugs('ko')) {
 	throw new Error(`Project files differ between languages.\n  en: ${slugs('en')}\n  ko: ${slugs('ko')}`);
 }

@@ -1,0 +1,113 @@
+---
+// VICKY architecture: phone, wearable edge laptop, server. Inline SVG, colors from theme tokens.
+import type { Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+
+const L = {
+	en: {
+		title: 'VICKY system architecture',
+		desc: 'The smartphone sends voice commands to a FastAPI server and plays spoken guidance. The wearable laptop runs the ZED camera, the 15 FPS depth safety loop, YOLOv8 detectors and spatial memory, sends safety alerts straight to the phone over the local network, and streams RGB, depth and pose to the server. The server runs Whisper, Ollama Phi-3 with a rule-based fallback, and SQLite logging, and feeds a browser HUD.',
+		phone: 'Smartphone app',
+		phoneItems: ['Voice commands (mic)', 'Spoken guidance (TTS)', 'Live map view'],
+		edge: 'Wearable laptop (edge)',
+		edgeItems: ['ZED 1 stereo camera · VGA', 'Depth safety loop · 15 FPS', 'YOLOv8 + door/exit models', 'Spatial memory + A*'],
+		server: 'Server (cloud or local)',
+		serverItems: ['FastAPI · REST + WebSockets', 'Whisper speech-to-text', 'Ollama Phi-3 / VLM reasoning', 'Rule-based fallback', 'SQLite telemetry logs'],
+		hud: 'Browser supervisor HUD',
+		voice: 'voice audio',
+		guidance: 'guidance',
+		stream: 'RGB + depth + pose',
+		alerts: 'safety alerts (LAN)',
+		local: 'never waits for the network',
+	},
+	ko: {
+		title: 'VICKY 시스템 구조',
+		desc: '스마트폰은 FastAPI 서버로 음성 명령을 보내고 음성 안내를 재생합니다. 착용형 노트북은 ZED 카메라, 15 FPS 깊이 기반 안전 루프, YOLOv8 탐지 모델, 공간 기억을 실행하며, 안전 경고는 로컬 네트워크로 스마트폰에 바로 보내고 RGB·깊이·자세 데이터는 서버로 전송합니다. 서버는 Whisper, 규칙 기반 대체 로직을 갖춘 Ollama Phi-3, SQLite 로그를 실행하고 브라우저 HUD에 데이터를 제공합니다.',
+		phone: '스마트폰 앱',
+		phoneItems: ['음성 명령 (마이크)', '음성 안내 (TTS)', '실시간 지도'],
+		edge: '착용형 노트북 (엣지)',
+		edgeItems: ['ZED 1 스테레오 카메라 · VGA', '깊이 기반 안전 루프 · 15 FPS', 'YOLOv8 + 문·비상구 모델', '공간 기억 + A*'],
+		server: '서버 (클라우드 또는 로컬)',
+		serverItems: ['FastAPI · REST + WebSockets', 'Whisper 음성 인식', 'Ollama Phi-3 / VLM 추론', '규칙 기반 대체 응답', 'SQLite 텔레메트리 로그'],
+		hud: '브라우저 관제 HUD',
+		voice: '음성',
+		guidance: '안내',
+		stream: 'RGB + 깊이 + 자세',
+		alerts: '안전 경고 (LAN)',
+		local: '네트워크를 기다리지 않음',
+	},
+}[locale];
+
+const row = (i: number) => 74 + i * 28;
+---
+
+<figure class="diagram">
+	<div class="scroll">
+		<svg viewBox="0 0 960 470" role="img" aria-labelledby="vicky-t vicky-d">
+			<title id="vicky-t">{L.title}</title>
+			<desc id="vicky-d">{L.desc}</desc>
+			<defs>
+				<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+					<path d="M0 0L10 5L0 10z" class="head" />
+				</marker>
+			</defs>
+
+			<!-- Phone -->
+			<g>
+				<rect x="10" y="10" width="330" height="140" rx="10" class="box" />
+				<text x="30" y="44" class="h">{L.phone}</text>
+				{L.phoneItems.map((s, i) => <text x="30" y={row(i)} class="t">{s}</text>)}
+			</g>
+
+			<!-- Edge laptop (local safety highlighted) -->
+			<g>
+				<rect x="10" y="250" width="330" height="210" rx="10" class="box" />
+				<text x="30" y="284" class="h">{L.edge}</text>
+				{L.edgeItems.map((s, i) => <text x="30" y={row(i) + 240} class={i === 1 ? 't strong' : 't'}>{s}</text>)}
+				<rect x="22" y="322" width="306" height="32" rx="6" class="hl" />
+				<text x="30" y="444" class="note">{L.local}</text>
+			</g>
+
+			<!-- Server -->
+			<g>
+				<rect x="600" y="10" width="350" height="330" rx="10" class="box" />
+				<text x="620" y="44" class="h">{L.server}</text>
+				{L.serverItems.map((s, i) => <text x="620" y={row(i)} class="t">{s}</text>)}
+			</g>
+
+			<!-- HUD -->
+			<g>
+				<rect x="600" y="400" width="350" height="60" rx="10" class="box" />
+				<text x="620" y="436" class="h">{L.hud}</text>
+			</g>
+
+			<!-- Arrows -->
+			<path d="M340 60 H600" class="arrow" marker-end="url(#arrow)" />
+			<text x="470" y="50" class="lbl" text-anchor="middle">{L.voice}</text>
+			<path d="M600 120 H340" class="arrow" marker-end="url(#arrow)" />
+			<text x="470" y="110" class="lbl" text-anchor="middle">{L.guidance}</text>
+			<path d="M340 330 C470 330 470 260 600 260" class="arrow" marker-end="url(#arrow)" />
+			<text x="470" y="352" class="lbl" text-anchor="middle">{L.stream}</text>
+			<path d="M120 250 V150" class="arrow" marker-end="url(#arrow)" />
+			<text x="132" y="205" class="lbl">{L.alerts}</text>
+			<path d="M775 340 V400" class="arrow" marker-end="url(#arrow)" />
+		</svg>
+	</div>
+</figure>
+
+<style>
+	.diagram { margin: 0; }
+	.scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); padding: var(--space-3); }
+	svg { display: block; width: 100%; min-width: 600px; height: auto; font-family: var(--font-sans); }
+	.box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+	.hl { fill: none; stroke: var(--fg); stroke-width: 2; }
+	.h { fill: var(--fg); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+	.t { fill: var(--fg); font-size: 15px; }
+	.t.strong { font-weight: 700; }
+	.note { fill: var(--muted); font-size: 13px; }
+	.lbl { fill: var(--muted); font-size: 13px; font-weight: 600; }
+	.arrow { fill: none; stroke: var(--fg); stroke-width: 1.75; }
+	.head { fill: var(--fg); }
+</style>

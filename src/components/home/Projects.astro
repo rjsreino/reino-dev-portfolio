@@ -36,7 +36,7 @@ const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.sl
 								{p.data.stack.slice(0, 5).map((s) => <li>{s}</li>)}
 							</ul>
 							<div class="links">
-								{p.data.caseStudy && <a class="btn" href={`${prefix}/projects/${slug(p)}`}>{t.home.caseStudy}</a>}
+								{p.data.caseStudy && <a class="btn" href={`${prefix}/projects/${slug(p)}/`}>{t.home.caseStudy.replace("{title}", p.data.title)}</a>}
 								{Object.entries(p.data.links).map(([k, href]) => <a class="btn ghost" href={href}>{linkLabels[k as keyof typeof linkLabels]}</a>)}
 							</div>
 						</div>

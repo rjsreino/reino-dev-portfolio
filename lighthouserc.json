@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/index.html", "/ko/index.html"],
+      "url": ["/index.html", "/ko/index.html", "/projects/vicky/index.html", "/ko/projects/vicky/index.html"],
       "numberOfRuns": 3
     },
     "assert": {

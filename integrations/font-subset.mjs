@@ -31,12 +31,12 @@ const decode = (s) =>
 		.replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
 		.replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (_, n) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' })[n]);
 
-/** Visible text only: drop head, scripts, styles, svg and tags. */
+/** Visible text only: drop head, scripts, styles and tags. SVG <text> is kept because diagrams use the font. */
 function visibleText(html) {
 	const body = html.replace(/^[\s\S]*?<body[^>]*>/i, '');
 	return decode(
 		body
-			.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, ' ')
+			.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
 			.replace(/<[^>]+>/g, ' '),
 	);
 }

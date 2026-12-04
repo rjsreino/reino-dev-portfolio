@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { profiles } from '../../data/profile';
-import type { Locale } from '../../i18n/utils';
+import { strings, type Locale } from '../../i18n/utils';
 import Hero from './Hero.astro';
 import Projects from './Projects.astro';
 import Experience from './Experience.astro';
@@ -12,18 +12,31 @@ import Contact from './Contact.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const profile = profiles[locale];
-if (!profile) throw new Error(`No profile content for locale "${locale}"`);
-const projects = await getCollection('projects', (p) => p.id.startsWith(`${locale}/`));
+const t = strings[locale].home;
 
-// Only link the resume once the PDF (without private details) is in public/.
-const resumePath = locale === 'ko' ? '/ko/resume.pdf' : '/resume.pdf';
-const publicPdfs = Object.keys(import.meta.glob('/public/**/resume.pdf', { query: '?url' }));
-const resumeUrl = publicPdfs.includes(`/public${resumePath}`) ? resumePath : undefined;
+const all = await getCollection('projects');
+const projects = all.filter((p) => p.id.startsWith(`${locale}/`));
+
+// Both languages must cover the same projects, so neither version falls behind.
+const slugs = (l: Locale) => all.filter((p) => p.id.startsWith(`${l}/`)).map((p) => p.id.split('/')[1]).sort().join(',');
+if (slugs('en') !== slugs('ko')) {
+	throw new Error(`Project files differ between languages.\n  en: ${slugs('en')}\n  ko: ${slugs('ko')}`);
+}
+
+// Resume: only linked once the PDF (without private details) is in public/.
+// Korean falls back to the English PDF, labeled as such, until /ko/resume.pdf exists.
+const pdfs = Object.keys(import.meta.glob('/public/**/resume.pdf', { query: '?url' })).map((p) => p.replace('/public', ''));
+const own = locale === 'ko' ? '/ko/resume.pdf' : '/resume.pdf';
+const resume = pdfs.includes(own)
+	? { url: own, label: t.resume }
+	: pdfs.includes('/resume.pdf')
+		? { url: '/resume.pdf', label: t.resumeFallback }
+		: undefined;
 ---
 
-<Hero {profile} {locale} {resumeUrl} />
+<Hero {profile} {locale} {resume} />
 <Projects {projects} {locale} />
 <Experience {profile} {locale} />
 <Skills {profile} {locale} />
 <About {profile} {locale} />
-<Contact {profile} {locale} {resumeUrl} />
+<Contact {profile} {locale} {resume} />

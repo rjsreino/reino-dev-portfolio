@@ -13,7 +13,6 @@
 	"hero": {
 		"role": "소프트웨어 엔지니어 (모바일·풀스택·AI)"
 	},
-	"soon": "준비 중입니다.",
 	"footer": {
 		"rights": "모든 권리 보유."
 	},
@@ -37,6 +36,7 @@
 		"languages": "언어",
 		"contactLead": "이메일로 연락 주시면 가장 빠르게 확인합니다.",
 		"email": "이메일",
-		"present": "현재"
+		"present": "현재",
+		"resumeFallback": "이력서 PDF (영문)"
 	}
 }

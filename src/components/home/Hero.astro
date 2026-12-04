@@ -2,18 +2,18 @@
 import type { Profile } from '../../data/profile';
 import { strings, type Locale } from '../../i18n/utils';
 
-interface Props { profile: Profile; locale: Locale; resumeUrl?: string }
-const { profile, locale, resumeUrl } = Astro.props;
+interface Props { profile: Profile; locale: Locale; resume?: { url: string; label: string } }
+const { profile, locale, resume } = Astro.props;
 const t = strings[locale].home;
 ---
 
 <section class="hero wrap" aria-labelledby="hero-name">
-	<h1 id="hero-name">{profile.name}</h1>
+	<h1 id="hero-name">{profile.name}{profile.nameAlt && <span class="alt">{profile.nameAlt}</span>}</h1>
 	<p class="role">{profile.role}</p>
 	<p class="positioning">{profile.positioning}</p>
 	<div class="actions">
-		{resumeUrl && <a class="btn" href={resumeUrl} download>{t.resume}</a>}
-		<a class={resumeUrl ? 'btn ghost' : 'btn'} href={profile.github}>GitHub</a>
+		{resume && <a class="btn" href={resume.url} download>{resume.label}</a>}
+		<a class={resume ? 'btn ghost' : 'btn'} href={profile.github}>GitHub</a>
 		<a class="btn ghost" href="#contact">{t.contactCta}</a>
 	</div>
 </section>
@@ -21,6 +21,7 @@ const t = strings[locale].home;
 <style>
 	.hero { padding-block: var(--space-8); }
 	h1 { max-width: 12ch; }
+	.alt { display: block; margin-top: var(--space-3); font-size: var(--text-h3); letter-spacing: -0.02em; color: var(--muted); }
 	.role { font-size: var(--text-lg); font-weight: 700; margin-top: var(--space-5); max-width: 34ch; }
 	.positioning { color: var(--muted); max-width: 60ch; }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }

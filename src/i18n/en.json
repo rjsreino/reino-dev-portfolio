@@ -13,7 +13,6 @@
 	"hero": {
 		"role": "Software engineer: mobile, full-stack and applied AI"
 	},
-	"soon": "Coming soon.",
 	"footer": {
 		"rights": "All rights reserved."
 	},
@@ -37,6 +36,7 @@
 		"languages": "Spoken languages",
 		"contactLead": "The fastest way to reach me is email.",
 		"email": "Email",
-		"present": "Present"
+		"present": "Present",
+		"resumeFallback": "Resume PDF (English)"
 	}
 }

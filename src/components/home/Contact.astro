@@ -2,8 +2,8 @@
 import type { Profile } from '../../data/profile';
 import { strings, type Locale } from '../../i18n/utils';
 
-interface Props { profile: Profile; locale: Locale; resumeUrl?: string }
-const { profile, locale, resumeUrl } = Astro.props;
+interface Props { profile: Profile; locale: Locale; resume?: { url: string; label: string } }
+const { profile, locale, resume } = Astro.props;
 const t = strings[locale];
 ---
 
@@ -15,7 +15,7 @@ const t = strings[locale];
 		<ul class="links">
 			<li><a href={profile.github}>GitHub</a></li>
 			<li><a href={profile.linkedin}>LinkedIn</a></li>
-			{resumeUrl && <li><a href={resumeUrl} download>{t.home.resume}</a></li>}
+			{resume && <li><a href={resume.url} download>{resume.label}</a></li>}
 		</ul>
 	</div>
 </section>

@@ -5,6 +5,8 @@ tier: notable
 order: 2
 role: Frontend & data integration; trained the FinBERT model
 team: Team of four
+start: 2025-11
+end: 2025-11
 stack: [React, TypeScript, Tailwind CSS, FastAPI, PyTorch, Hugging Face FinBERT]
 categories: [web, ai]
 ---

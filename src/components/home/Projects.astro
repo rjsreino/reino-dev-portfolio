@@ -1,0 +1,143 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { strings, formatPeriod, type Locale } from '../../i18n/utils';
+
+interface Props { projects: CollectionEntry<'projects'>[]; locale: Locale }
+const { projects, locale } = Astro.props;
+const t = strings[locale];
+const byOrder = (a: CollectionEntry<'projects'>, b: CollectionEntry<'projects'>) => a.data.order - b.data.order;
+const flagship = projects.filter((p) => p.data.tier === 'flagship').sort(byOrder);
+const notable = projects.filter((p) => p.data.tier === 'notable').sort(byOrder);
+const archive = projects.filter((p) => p.data.tier === 'archive').sort(byOrder);
+const slug = (p: CollectionEntry<'projects'>) => p.id.split('/').pop();
+const prefix = locale === 'ko' ? '/ko' : '';
+const linkLabels = { repo: t.home.repo, live: t.home.live, site: t.home.site } as const;
+const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.slice(0, 4) : '');
+---
+
+<section class="section" id="projects" aria-labelledby="projects-h">
+	<div class="wrap">
+		<h2 id="projects-h">{t.nav.projects}</h2>
+
+		<ol class="featured" aria-label={t.home.featured}>
+			{flagship.map((p, i) => (
+				<li class="feature">
+					<article aria-labelledby={`p-${slug(p)}`}>
+						<p class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+						<div class="feature-body">
+							<h3 id={`p-${slug(p)}`}>{p.data.title}</h3>
+							<p class="summary">{p.data.summary}</p>
+							{p.data.context && <p class="context muted">{p.data.context}</p>}
+							<dl class="meta">
+								<div><dt>{t.home.role}</dt><dd>{p.data.role}</dd></div>
+								{p.data.start && <div><dt>{t.home.period}</dt><dd>{formatPeriod(locale, p.data.start, p.data.end)}</dd></div>}
+							</dl>
+							<ul class="tags" aria-label={t.home.stack}>
+								{p.data.stack.slice(0, 5).map((s) => <li>{s}</li>)}
+							</ul>
+							<div class="links">
+								{p.data.caseStudy && <a class="btn" href={`${prefix}/projects/${slug(p)}`}>{t.home.caseStudy}</a>}
+								{Object.entries(p.data.links).map(([k, href]) => <a class="btn ghost" href={href}>{linkLabels[k as keyof typeof linkLabels]}</a>)}
+							</div>
+						</div>
+						{p.data.outcome && (
+							<p class="outcome">
+								<span class="value">{p.data.outcome.value}</span>
+								<span class="label">{p.data.outcome.label}</span>
+							</p>
+						)}
+					</article>
+				</li>
+			))}
+		</ol>
+
+		<h3 class="sub">{t.home.more}</h3>
+		<ul class="grid">
+			{notable.map((p) => (
+				<li class="card">
+					<h4>{p.data.title}</h4>
+					<p class="muted small">{[formatPeriod(locale, p.data.start, p.data.end), p.data.team].filter(Boolean).join(' · ')}</p>
+					<p>{p.data.summary}</p>
+					<p class="small"><strong>{t.home.role}:</strong> {p.data.role}</p>
+					<ul class="tags" aria-label={t.home.stack}>
+						{p.data.stack.slice(0, 5).map((s) => <li>{s}</li>)}
+					</ul>
+					{Object.keys(p.data.links).length > 0 && (
+						<p class="card-links small">
+							{Object.entries(p.data.links).map(([k, href]) => <a href={href}>{linkLabels[k as keyof typeof linkLabels]}</a>)}
+						</p>
+					)}
+				</li>
+			))}
+		</ul>
+
+		{archive.length > 0 && (
+			<>
+				<h3 class="sub">{t.home.archive}</h3>
+				<ul class="archive">
+					{archive.map((p) => (
+						<li>
+							<span class="a-name">{p.data.links.repo || p.data.links.live ? <a href={p.data.links.live ?? p.data.links.repo}>{p.data.title}</a> : p.data.title}</span>
+							<span class="a-year muted">{year(p)}</span>
+							<span class="a-stack muted">{p.data.stack.join(', ')}</span>
+						</li>
+					))}
+				</ul>
+			</>
+		)}
+	</div>
+</section>
+
+<style>
+	ol, ul { list-style: none; margin: 0; padding: 0; }
+	.featured { display: grid; gap: var(--space-5); }
+	.feature article {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-5);
+		padding: var(--space-6) var(--space-5);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface);
+	}
+	@media (min-width: 56rem) {
+		.feature article { grid-template-columns: 4rem 1fr 16rem; padding: var(--space-7) var(--space-6); }
+	}
+	.index { font-weight: 800; font-size: var(--text-lg); color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; }
+	.feature h3 { font-size: var(--text-h2); }
+	.summary { font-size: var(--text-lg); margin-top: var(--space-4); max-width: 46ch; }
+	.context { max-width: 60ch; }
+	.meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-5) 0; }
+	.meta dt { font-size: var(--text-sm); color: var(--muted); }
+	.meta dd { margin: 0; font-weight: 600; }
+	.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+	.tags li { font-size: var(--text-sm); padding: 0.15rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; }
+	.links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+	.outcome { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); align-self: end; }
+	.outcome .value { font-size: var(--text-h2); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+	.outcome .label { color: var(--muted); font-size: var(--text-sm); max-width: 22ch; }
+
+	.sub { font-size: var(--text-h3); margin: var(--space-8) 0 var(--space-5); }
+	.grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+	.card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); }
+	.card h4 { margin: 0; font-size: var(--text-lg); letter-spacing: -0.02em; }
+	.card p { margin: 0; }
+	.card .tags { margin-top: var(--space-2); }
+	.card-links { display: flex; gap: var(--space-4); margin-top: auto !important; padding-top: var(--space-3); }
+	.small { font-size: var(--text-sm); }
+
+	.archive li {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: var(--space-1) var(--space-4);
+		padding-block: var(--space-4);
+		border-top: 1px solid var(--border);
+	}
+	.archive li:last-child { border-bottom: 1px solid var(--border); }
+	.a-name { font-weight: 700; }
+	.a-stack { grid-column: 1 / -1; font-size: var(--text-sm); }
+	@media (min-width: 48rem) {
+		.archive li { grid-template-columns: 14rem 5rem 1fr; }
+		.a-stack { grid-column: auto; }
+	}
+</style>

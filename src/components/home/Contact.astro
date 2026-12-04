@@ -1,0 +1,28 @@
+---
+import type { Profile } from '../../data/profile';
+import { strings, type Locale } from '../../i18n/utils';
+
+interface Props { profile: Profile; locale: Locale; resumeUrl?: string }
+const { profile, locale, resumeUrl } = Astro.props;
+const t = strings[locale];
+---
+
+<section class="section" id="contact" aria-labelledby="contact-h">
+	<div class="wrap">
+		<h2 id="contact-h">{t.nav.contact}</h2>
+		<p class="lead">{t.home.contactLead}</p>
+		<p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+		<ul class="links">
+			<li><a href={profile.github}>GitHub</a></li>
+			<li><a href={profile.linkedin}>LinkedIn</a></li>
+			{resumeUrl && <li><a href={resumeUrl} download>{t.home.resume}</a></li>}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.lead { color: var(--muted); }
+	.mail { font-size: var(--text-h3); font-weight: 800; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+	.links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); list-style: none; margin: var(--space-5) 0 0; padding: 0; font-weight: 600; }
+	.links a { display: inline-block; padding-block: var(--space-2); }
+</style>

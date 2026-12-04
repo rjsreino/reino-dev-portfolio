@@ -1,0 +1,27 @@
+---
+import type { Profile } from '../../data/profile';
+import { strings, type Locale } from '../../i18n/utils';
+
+interface Props { profile: Profile; locale: Locale; resumeUrl?: string }
+const { profile, locale, resumeUrl } = Astro.props;
+const t = strings[locale].home;
+---
+
+<section class="hero wrap" aria-labelledby="hero-name">
+	<h1 id="hero-name">{profile.name}</h1>
+	<p class="role">{profile.role}</p>
+	<p class="positioning">{profile.positioning}</p>
+	<div class="actions">
+		{resumeUrl && <a class="btn" href={resumeUrl} download>{t.resume}</a>}
+		<a class={resumeUrl ? 'btn ghost' : 'btn'} href={profile.github}>GitHub</a>
+		<a class="btn ghost" href="#contact">{t.contactCta}</a>
+	</div>
+</section>
+
+<style>
+	.hero { padding-block: var(--space-8); }
+	h1 { max-width: 12ch; }
+	.role { font-size: var(--text-lg); font-weight: 700; margin-top: var(--space-5); max-width: 34ch; }
+	.positioning { color: var(--muted); max-width: 60ch; }
+	.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+</style>

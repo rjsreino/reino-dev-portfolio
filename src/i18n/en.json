@@ -1,14 +1,42 @@
 {
 	"siteName": "Reino",
 	"skip": "Skip to content",
-	"nav": { "projects": "Projects", "experience": "Experience", "skills": "Skills", "contact": "Contact", "label": "Main" },
+	"nav": {
+		"projects": "Projects",
+		"experience": "Experience",
+		"skills": "Skills",
+		"contact": "Contact",
+		"label": "Main"
+	},
 	"theme": "Toggle light and dark theme",
 	"langLabel": "한국어",
-	"langName": "Switch to Korean",
 	"hero": {
-		"role": "Software engineer: mobile, full-stack and applied AI",
-		"intro": "Placeholder for the positioning statement. Content arrives in step 3."
+		"role": "Software engineer: mobile, full-stack and applied AI"
 	},
 	"soon": "Coming soon.",
-	"footer": { "rights": "All rights reserved." }
+	"footer": {
+		"rights": "All rights reserved."
+	},
+	"home": {
+		"resume": "Resume PDF",
+		"contactCta": "Get in touch",
+		"featured": "Featured",
+		"more": "More projects",
+		"archive": "Archive",
+		"role": "Role",
+		"period": "Period",
+		"team": "Team",
+		"stack": "Stack",
+		"repo": "Code",
+		"live": "Live site",
+		"site": "Website",
+		"caseStudy": "Read case study",
+		"about": "About",
+		"experienceWork": "Work",
+		"experienceEdu": "Education",
+		"languages": "Spoken languages",
+		"contactLead": "The fastest way to reach me is email.",
+		"email": "Email",
+		"present": "Present"
+	}
 }

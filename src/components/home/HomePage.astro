@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import { profiles } from '../../data/profile';
+import type { Locale } from '../../i18n/utils';
+import Hero from './Hero.astro';
+import Projects from './Projects.astro';
+import Experience from './Experience.astro';
+import Skills from './Skills.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const profile = profiles[locale];
+if (!profile) throw new Error(`No profile content for locale "${locale}"`);
+const projects = await getCollection('projects', (p) => p.id.startsWith(`${locale}/`));
+
+// Only link the resume once the PDF (without private details) is in public/.
+const resumePath = locale === 'ko' ? '/ko/resume.pdf' : '/resume.pdf';
+const publicPdfs = Object.keys(import.meta.glob('/public/**/resume.pdf', { query: '?url' }));
+const resumeUrl = publicPdfs.includes(`/public${resumePath}`) ? resumePath : undefined;
+---
+
+<Hero {profile} {locale} {resumeUrl} />
+<Projects {projects} {locale} />
+<Experience {profile} {locale} />
+<Skills {profile} {locale} />
+<About {profile} {locale} />
+<Contact {profile} {locale} {resumeUrl} />

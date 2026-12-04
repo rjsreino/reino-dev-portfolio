@@ -1,14 +1,42 @@
 {
 	"siteName": "Reino",
 	"skip": "본문으로 건너뛰기",
-	"nav": { "projects": "프로젝트", "experience": "경력", "skills": "기술", "contact": "연락", "label": "주 메뉴" },
+	"nav": {
+		"projects": "프로젝트",
+		"experience": "경력",
+		"skills": "기술",
+		"contact": "연락",
+		"label": "주 메뉴"
+	},
 	"theme": "라이트/다크 테마 전환",
 	"langLabel": "EN",
-	"langName": "영어로 전환",
 	"hero": {
-		"role": "소프트웨어 엔지니어 (모바일·풀스택·AI)",
-		"intro": "소개 문구가 들어갈 자리입니다. 내용은 3단계에서 채워집니다."
+		"role": "소프트웨어 엔지니어 (모바일·풀스택·AI)"
 	},
 	"soon": "준비 중입니다.",
-	"footer": { "rights": "모든 권리 보유." }
+	"footer": {
+		"rights": "모든 권리 보유."
+	},
+	"home": {
+		"resume": "이력서 PDF",
+		"contactCta": "연락하기",
+		"featured": "대표 프로젝트",
+		"more": "그 외 프로젝트",
+		"archive": "아카이브",
+		"role": "역할",
+		"period": "기간",
+		"team": "팀",
+		"stack": "기술 스택",
+		"repo": "코드",
+		"live": "서비스 바로가기",
+		"site": "웹사이트",
+		"caseStudy": "자세히 보기",
+		"about": "소개",
+		"experienceWork": "경력",
+		"experienceEdu": "학력",
+		"languages": "언어",
+		"contactLead": "이메일로 연락 주시면 가장 빠르게 확인합니다.",
+		"email": "이메일",
+		"present": "현재"
+	}
 }

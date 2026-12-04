@@ -1,20 +1,8 @@
 ---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Portfolio of a software engineer: mobile, full-stack and applied AI." />
-		<title>Portfolio</title>
-	</head>
-	<body>
-		<main>
-			<h1>Portfolio</h1>
-			<p>Coming soon.</p>
-			<p><a href="/ko/">한국어</a></p>
-		</main>
-	</body>
-</html>
+<Base title="Reino · Software engineer" description="Portfolio of a software engineer: mobile, full-stack and applied AI.">
+	<Home />
+</Base>

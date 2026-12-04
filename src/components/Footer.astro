@@ -1,0 +1,24 @@
+---
+import { strings, getLocale } from '../i18n/utils';
+
+const t = strings[getLocale(Astro.url.pathname)];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="wrap row">
+		<p>© {year} {t.siteName}. {t.footer.rights}</p>
+		<ul>
+			<li><a href="https://github.com/rjsreino" rel="noopener">GitHub</a></li>
+			<li><a href="https://www.linkedin.com/in/reinojosephsetyawan/" rel="noopener">LinkedIn</a></li>
+		</ul>
+	</div>
+</footer>
+
+<style>
+	.site-footer { border-top: 1px solid var(--border); padding-block: var(--space-6); font-size: var(--text-sm); color: var(--muted); }
+	.row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+	p { margin: 0; }
+	ul { display: flex; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+	a { padding-block: var(--space-2); }
+</style>

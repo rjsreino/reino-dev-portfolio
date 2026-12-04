@@ -1,0 +1,31 @@
+---
+// Step 2 trial page: compare three accents side by side. Not linked, not indexed. Remove in step 6.
+import Base from '../layouts/Base.astro';
+const accents = ['blue', 'orange', 'lime'] as const;
+---
+
+<Base title="Accent trial" description="Accent color trial" noindex>
+	<div class="wrap trial">
+		<h1>Accents</h1>
+		<div class="grid">
+			{accents.map((a) => (
+				<section data-accent={a} class="card">
+					<div class="swatch"><span>{a}</span></div>
+					<h2>Anchord</h2>
+					<p>Mobile app shipped to iOS and Android. <a href="#">Read more</a></p>
+					<a class="btn" href="#">Resume PDF</a>
+					<a class="btn ghost" href="#">GitHub</a>
+				</section>
+			))}
+		</div>
+	</div>
+</Base>
+
+<style>
+	.trial { padding-block: var(--space-7); }
+	.grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: var(--space-6); }
+	.card { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-5); background: var(--surface); }
+	.card h2 { font-size: var(--text-h3); margin-block: var(--space-4) var(--space-3); }
+	.swatch { aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); display: grid; place-items: end start; padding: var(--space-3); font-weight: 700; }
+	.btn { margin: var(--space-2) var(--space-2) 0 0; }
+</style>

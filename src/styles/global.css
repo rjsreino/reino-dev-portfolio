@@ -1,0 +1,100 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-top: calc(var(--header-h) + var(--space-4));
+}
+@media (prefers-reduced-motion: no-preference) {
+	html { scroll-behavior: smooth; }
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	line-height: 1.6;
+	letter-spacing: -0.01em;
+	-webkit-font-smoothing: antialiased;
+}
+:lang(ko) { line-height: 1.7; word-break: keep-all; }
+
+main { flex: 1; }
+
+h1, h2, h3 { margin: 0; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800; }
+:lang(ko) :is(h1, h2, h3) { line-height: 1.2; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+p { margin: 0 0 var(--space-4); }
+
+a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+:focus-visible {
+	outline: 3px solid var(--fg);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.wrap {
+	width: 100%;
+	max-width: var(--max-width);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.skip-link {
+	position: absolute;
+	left: var(--space-4);
+	top: -4rem;
+	z-index: 20;
+	padding: var(--space-2) var(--space-4);
+	background: var(--fg);
+	color: var(--bg);
+	border-radius: var(--radius);
+}
+.skip-link:focus { top: var(--space-2); }
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0 var(--space-5);
+	border: 2px solid var(--fg);
+	border-radius: 999px;
+	background: var(--accent);
+	color: var(--accent-ink);
+	font: inherit;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: transform var(--dur) var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--fg); }
+
+.section { padding-block: var(--space-8); border-top: 1px solid var(--border); }
+.section h2 { margin-bottom: var(--space-5); }
+.muted { color: var(--muted); }
+
+/* Reduced motion: turn all motion off */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"siteName": "Reino",
+	"skip": "Skip to content",
+	"nav": { "projects": "Projects", "experience": "Experience", "skills": "Skills", "contact": "Contact", "label": "Main" },
+	"theme": "Toggle light and dark theme",
+	"langLabel": "한국어",
+	"langName": "Switch to Korean",
+	"hero": {
+		"role": "Software engineer: mobile, full-stack and applied AI",
+		"intro": "Placeholder for the positioning statement. Content arrives in step 3."
+	},
+	"soon": "Coming soon.",
+	"footer": { "rights": "All rights reserved." }
+}

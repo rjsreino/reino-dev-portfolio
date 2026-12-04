@@ -4,7 +4,8 @@ Bilingual personal portfolio. Full plan: `docs/PLAN.md`. Private source material
 
 ## Stack
 - Astro (latest) + TypeScript (strict), plain CSS with custom properties, content collections, `astro:assets` for images.
-- Pretendard self-hosted (dynamic subset), no Google Fonts, no tag managers, no third-party embeds.
+- Pretendard self-hosted, subset per language at build time by `integrations/font-subset.mjs` (one small woff2 per locale; keeps Korean fonts in budget). No Google Fonts, no tag managers, no third-party embeds.
+- Design tokens live in `src/styles/tokens.css`; UI strings in `src/i18n/en.json` and `ko.json`. Accent is monochrome until step 6; `/accents` (noindex) compares the trial accents.
 - Hosting: Cloudflare Pages (static output, `dist`). Lighthouse CI runs in GitHub Actions.
 - Avoid Next.js, Three.js, GSAP, video backgrounds. Client JS only in tiny islands (filter, toggle).
 

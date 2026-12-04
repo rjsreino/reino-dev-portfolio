@@ -44,6 +44,8 @@
 		"summaryLabel": "프로젝트 요약",
 		"architecture": "시스템 구조",
 		"links": "링크",
-		"otherCases": "다른 프로젝트 보기"
+		"otherCases": "다른 프로젝트 보기",
+		"screenshots": "스크린샷",
+		"comingSoon": "이미지 준비 중"
 	}
 }

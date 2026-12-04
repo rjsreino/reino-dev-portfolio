@@ -10,7 +10,7 @@ const month = z.string().regex(/^\d{4}-\d{2}$/, 'use YYYY-MM');
  */
 const projects = defineCollection({
 	loader: glob({ pattern: '*/*.md', base: './src/content/projects' }),
-	schema: z.object({
+	schema: ({ image }) => z.object({
 		title: z.string(),
 		summary: z.string(), // one-line problem / what it is
 		tier: z.enum(['flagship', 'notable', 'archive']),
@@ -30,6 +30,10 @@ const projects = defineCollection({
 		// Case study: the Markdown body holds its sections. Set true to publish /projects/<slug>/.
 		caseStudy: z.boolean().default(false),
 		diagram: z.enum(['vicky']).optional(), // architecture diagram component, see src/components/diagrams
+		// Case-study screenshots. Leave `image` out to show a placeholder frame; add it later, e.g.
+		// image: ../../../assets/projects/vicky/hud.png (path relative to this Markdown file)
+		todo: z.array(z.string()).optional(), // notes for the author: never rendered
+		gallery: z.array(z.object({ image: image().optional(), alt: z.string(), caption: z.string() })).default([]),
 	}),
 });
 

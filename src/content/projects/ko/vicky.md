@@ -3,6 +3,7 @@ title: VICKY
 summary: 시각장애인을 위한 엣지-클라우드 실내 내비게이션 보조 시스템. 세 가지 연산 구조를 패킷 손실·지연 조건에서 비교 측정
 tier: flagship
 order: 3
+team: 4인 팀
 role: 팀 리드
 start: 2026-03
 end: 2026-06
@@ -12,6 +13,9 @@ outcome: { value: "3", label: "비교한 연산 구조: 로컬, 클라우드, �
 links: { repo: "https://github.com/rjsreino/capstone-ai-smart-robot" }
 caseStudy: true
 diagram: vicky
+gallery:
+  - { alt: "VICKY 관제 HUD", caption: "브라우저 HUD: 실시간 영상, 조감도 장애물 뷰, 지연 시간 차트" }
+  - { alt: "VICKY 스마트폰 앱", caption: "스마트폰 앱: 음성 명령, 음성 안내, 실시간 지도" }
 ---
 
 ## 문제

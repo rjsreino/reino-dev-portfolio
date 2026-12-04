@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import { strings, formatPeriod, homePath, type Locale } from '../../i18n/utils';
 import VickyDiagram from '../diagrams/Vicky.astro';
 
@@ -42,6 +43,26 @@ const slug = (p: CollectionEntry<'projects'>) => p.id.split('/')[1];
 			<Content />
 		</div>
 	</div>
+
+	{d.gallery.length > 0 && (
+		<section class="wrap gallery" aria-labelledby="shots-h">
+			<h2 id="shots-h">{t.case.screenshots}</h2>
+			<div class="shots">
+				{d.gallery.map((g) => (
+					<figure>
+						{g.image ? (
+							<Picture src={g.image} alt={g.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 36rem, 100vw" loading="lazy" decoding="async" />
+						) : (
+							<div class="placeholder" role="img" aria-label={`${g.alt}: ${t.case.comingSoon}`}>
+								<span>{t.case.comingSoon}</span>
+							</div>
+						)}
+						<figcaption>{g.caption}</figcaption>
+					</figure>
+				))}
+			</div>
+		</section>
+	)}
 
 	{Diagram && (
 		<section class="wrap arch" aria-labelledby="arch-h">
@@ -93,6 +114,13 @@ const slug = (p: CollectionEntry<'projects'>) => p.id.split('/')[1];
 	.prose :global(strong) { font-weight: 700; }
 	.prose :global(code) { font-size: 0.9em; padding: 0.05em 0.35em; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); }
 
+	.gallery { padding-bottom: var(--space-8); }
+	.gallery h2 { font-size: var(--text-h3); margin-bottom: var(--space-5); }
+	.shots { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+	.shots figure { margin: 0; }
+	.shots :global(img) { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+	.placeholder { display: grid; place-items: center; aspect-ratio: 16 / 10; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+	figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
 	.arch { padding-bottom: var(--space-8); }
 	.arch h2 { font-size: var(--text-h3); margin-bottom: var(--space-5); }
 	.others { padding-block: var(--space-7) var(--space-8); border-top: 1px solid var(--border); }

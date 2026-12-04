@@ -44,6 +44,8 @@
 		"summaryLabel": "Project summary",
 		"architecture": "Architecture",
 		"links": "Links",
-		"otherCases": "More case studies"
+		"otherCases": "More case studies",
+		"screenshots": "Screenshots",
+		"comingSoon": "Image coming soon"
 	}
 }

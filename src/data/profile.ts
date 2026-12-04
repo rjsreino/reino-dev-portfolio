@@ -34,14 +34,16 @@ const shared = {
 export const profiles: Partial<Record<Locale, Profile>> = {
 	en: {
 		...shared,
-		name: 'Reino Joseph Setyawan',
+		name: 'Reino Joseph',
 		role: 'Software engineer: mobile, full-stack and applied AI',
 		positioning:
 			'I build software that ships: a live iOS and Android app, payments in a production Laravel platform, and edge AI for visually impaired users. I have worked in teams in the Netherlands, Indonesia and Korea.',
 		about: [
-			'I like owning a feature from the Figma file to the production deploy. At Sprockler, a student redesign of the platform turned into a job offer, and I then built it in production, along with Stripe payments and failsafes for unreliable networks.',
-			'I use AI coding agents such as Cursor and Antigravity every day, and I have also trained and deployed models myself, from FinBERT to custom YOLOv8 detectors.',
-			'I am now looking for a software engineering role in Korea where I can ship products people use.',
+			'I am a recent Computer Science graduate from Sejong University in Seoul. My work spans front-end, UI/UX, back-end, data analysis and AI engineering, for clients in the Netherlands, Indonesia and Korea as well as my own projects.',
+			'I like owning a feature from the Figma file to the production deploy. At Sprockler, a student redesign of the platform turned into a job offer, and I then built it in production, along with Stripe payments and failsafes for unreliable networks. I use AI coding agents such as Cursor and Antigravity every day, and I have trained models myself, from FinBERT to custom YOLOv8 detectors.',
+			'Beyond code, I have done financial research at EY-Parthenon and analyzed 20,000+ job postings at PINTAR, and I want to keep working where tech meets consulting, finance and economics.',
+			'Away from the keyboard I train for endurance: I finished the 2026 JTBC Seoul Marathon and I am working toward becoming a triathlete.',
+			'I am looking for a software engineering role in Korea, and I am open to freelance and research projects.',
 		],
 		experience: [
 			{ kind: 'education', title: 'BSc Computer Science', org: 'Sejong University', place: 'Seoul', start: '2022-09', end: '2026-08', impact: 'Foreign Scholarship for academic excellence, kept for all 8 semesters.' },
@@ -59,6 +61,6 @@ export const profiles: Partial<Record<Locale, Profile>> = {
 			{ group: 'AI & data', items: ['PyTorch', 'Hugging Face Transformers', 'YOLOv8', 'scikit-learn', 'Pandas'] },
 			{ group: 'Infra & tools', items: ['Docker', 'Linux', 'NGINX', 'Redis', 'Git', 'Cursor', 'Antigravity'] },
 		],
-		languages: 'English (fluent, IELTS 8.0) · Korean (conversational) · Indonesian (native)',
+		languages: 'English (fluent, IELTS 8.0) · Indonesian (native) · Korean (conversational) · Mandarin Chinese (basic)',
 	},
 };

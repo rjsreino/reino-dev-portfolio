@@ -64,10 +64,10 @@ const links = [
 		display: inline-block;
 		padding-block: var(--space-2);
 		text-decoration: none;
-		background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+		background: linear-gradient(var(--accent-line), var(--accent-line)) left bottom / 0 3px no-repeat;
 		transition: background-size var(--dur) var(--ease);
 	}
-	nav a:hover { background-size: 100% 2px; }
+	nav a:hover, nav a:focus-visible { background-size: 100% 3px; }
 	.tools { display: flex; align-items: center; gap: var(--space-3); }
 	.lang { font-weight: 700; text-decoration: none; padding: var(--space-2); }
 	/* Other-language label uses the system font so it doesn't pull extra Pretendard subsets */

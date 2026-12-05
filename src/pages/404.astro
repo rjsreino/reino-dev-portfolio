@@ -1,0 +1,35 @@
+---
+// Shared 404 for both languages (Cloudflare Pages serves 404.html for any missing path).
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found · Reino Joseph" description="This page does not exist." noindex alternates={false}>
+	<section class="wrap nf">
+		<p class="code" aria-hidden="true">404</p>
+		<h1>Page not found</h1>
+		<p class="lead">The page you are looking for does not exist or has moved.</p>
+		<p class="lead" lang="ko">찾으시는 페이지가 없거나 주소가 바뀌었습니다.</p>
+		<div class="actions">
+			<a class="btn" href="/">Home (English)</a>
+			<a class="btn ghost" href="/ko/" lang="ko">홈 (한국어)</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.nf { padding-block: var(--space-8) var(--space-9); }
+	.code {
+		display: inline-block;
+		margin: 0 0 var(--space-5);
+		padding: 0.1rem 0.7rem;
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--accent-ink);
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
+	}
+	h1 { max-width: 10ch; }
+	.lead { font-size: var(--text-lg); color: var(--muted); max-width: 46ch; margin-top: var(--space-4); }
+	.lead + .lead { margin-top: 0; }
+	.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+</style>

@@ -5,7 +5,7 @@ Bilingual personal portfolio. Full plan: `docs/PLAN.md`. Private source material
 ## Stack
 - Astro (latest) + TypeScript (strict), plain CSS with custom properties, content collections, `astro:assets` for images.
 - Pretendard self-hosted, subset per language at build time by `integrations/font-subset.mjs` (one small woff2 per locale; keeps Korean fonts in budget). No Google Fonts, no tag managers, no third-party embeds.
-- Design tokens live in `src/styles/tokens.css`; UI strings in `src/i18n/en.json` and `ko.json`. Accent decided 2026-12-04: lime (`#c6f432`, dark ink on it). Apply it site-wide in step 6 and delete `/accents` then; on the light theme, use lime for fills only, not thin lines or text, since it has low contrast on off-white.
+- Design tokens live in `src/styles/tokens.css`; UI strings in `src/i18n/en.json` and `ko.json`. Accent: lime (`--accent` #c6f432, dark `--accent-ink` on it) for fills only: buttons, badges, the active filter, text selection. Thin lines such as underlines use `--accent-line` (dark olive on the light theme, lime on dark), since lime has too little contrast on off-white.
 - Hosting: Cloudflare Pages (static output, `dist`). Lighthouse CI runs in GitHub Actions.
 - Avoid Next.js, Three.js, GSAP, video backgrounds. Client JS only in tiny islands (filter, toggle).
 
@@ -23,7 +23,7 @@ Bilingual personal portfolio. Full plan: `docs/PLAN.md`. Private source material
 - Check on every deploy. Do not merge changes that break the budget.
 
 ## Motion
-- No animation libraries. CSS transitions and the native View Transitions API only.
+- No animation libraries. CSS transitions and native cross-document View Transitions (`@view-transition` in `global.css`, no JS router). A featured card title and its case-study heading share `view-transition-name: case-<slug>`.
 - Honor `prefers-reduced-motion` by turning all motion off.
 - No WebGL, autoplay video, custom cursors, preloaders, scroll-jacking or letter-by-letter text.
 

@@ -8,8 +8,9 @@ interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
+	alternates?: boolean; // false for pages without a twin in the other language (404)
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, alternates = true } = Astro.props;
 const locale = getLocale(Astro.url.pathname);
 const t = strings[locale];
 const path = Astro.url.pathname;
@@ -26,10 +27,14 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{noindex && <meta name="robots" content="noindex" />}
-		<link rel="canonical" href={abs(path)} />
-		<link rel="alternate" hreflang="en" href={abs(enPath)} />
-		<link rel="alternate" hreflang="ko" href={abs(koPath)} />
-		<link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+		{alternates && (
+			<>
+				<link rel="canonical" href={abs(path)} />
+				<link rel="alternate" hreflang="en" href={abs(enPath)} />
+				<link rel="alternate" hreflang="ko" href={abs(koPath)} />
+				<link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+			</>
+		)}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<!-- Pretendard (SIL OFL 1.1), subset per language at build time by integrations/font-subset.mjs -->

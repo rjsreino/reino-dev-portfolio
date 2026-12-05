@@ -47,5 +47,16 @@
 		"otherCases": "다른 프로젝트 보기",
 		"screenshots": "스크린샷",
 		"comingSoon": "이미지 준비 중"
+	},
+	"filter": {
+		"label": "유형별 프로젝트 필터",
+		"all": "전체",
+		"web": "웹",
+		"mobile": "모바일",
+		"backend": "백엔드",
+		"ai": "AI",
+		"data": "데이터",
+		"status": "프로젝트 {n}개 표시",
+		"statusOne": "프로젝트 1개 표시"
 	}
 }

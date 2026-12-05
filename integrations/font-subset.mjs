@@ -14,6 +14,7 @@ const SOURCE = fileURLToPath(new URL('../node_modules/pretendard/dist/web/variab
 // Always include printable ASCII and common punctuation so small copy edits never fall back.
 const BASE_CHARS = String.fromCharCode(...Array.from({ length: 95 }, (_, i) => i + 32)) + '·–—‘’“”…©→←↗•×';
 const WEIGHTS = { min: 400, max: 800 };
+const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힣]/;
 
 async function htmlFiles(dir) {
 	const out = [];
@@ -61,7 +62,13 @@ export default function fontSubset() {
 				for (const page of pages) {
 					page.lang = (page.html.match(/<html[^>]*\blang="([^"]+)"/i) || [, 'en'])[1];
 					const set = byLang.get(page.lang) ?? new Set(BASE_CHARS);
-					for (const ch of visibleText(page.html)) if (!/\s/.test(ch)) set.add(ch);
+					for (const ch of visibleText(page.html)) {
+						if (/\s/.test(ch)) continue;
+						// Hangul only goes into the Korean font. Korean snippets on English pages
+						// (the language link, the 404 line) fall back to the system font.
+						if (page.lang !== 'ko' && HANGUL.test(ch)) continue;
+						set.add(ch);
+					}
 					byLang.set(page.lang, set);
 				}
 

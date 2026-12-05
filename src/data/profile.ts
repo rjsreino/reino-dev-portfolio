@@ -37,7 +37,7 @@ export const profiles: Record<Locale, Profile> = {
 		name: 'Reino Joseph',
 		role: 'Software engineer: mobile, full-stack and applied AI',
 		positioning:
-			'I build software that ships: a live iOS and Android app, payments in a production Laravel platform, and edge AI for visually impaired users. I have worked in teams in the Netherlands, Indonesia and Korea.',
+			'I build software that ships: a cross-platform app already in early use, payments in a production Laravel platform, and edge AI for visually impaired users. I have worked in teams in the Netherlands, Indonesia and Korea.',
 		about: [
 			'I am a recent Computer Science graduate from Sejong University in Seoul. My work spans front-end, UI/UX, back-end, data analysis and AI engineering, for clients in the Netherlands, Indonesia and Korea as well as my own projects.',
 			'I like owning a feature from the Figma file to the production deploy. At Sprockler, a student redesign of the platform turned into a job offer, and I then built it in production, along with Stripe payments and failsafes for unreliable networks. I use AI coding agents such as Cursor and Antigravity every day, and I have trained models myself, from FinBERT to custom YOLOv8 detectors.',
@@ -69,7 +69,7 @@ export const profiles: Record<Locale, Profile> = {
 		nameAlt: '레이노 조셉',
 		role: '소프트웨어 엔지니어 (모바일·풀스택·AI)',
 		positioning:
-			'출시까지 책임지는 개발자입니다. iOS·Android에 출시한 앱, 운영 중인 Laravel 플랫폼의 결제 기능, 시각장애인을 위한 엣지 AI를 만들었습니다. 네덜란드·인도네시아·한국의 팀과 함께 일했습니다.',
+			'출시까지 책임지는 개발자입니다. 초기 사용자가 쓰고 있는 크로스플랫폼 앱, 운영 중인 Laravel 플랫폼의 결제 기능, 시각장애인을 위한 엣지 AI를 만들었습니다. 네덜란드·인도네시아·한국의 팀과 함께 일했습니다.',
 		about: [
 			'세종대학교 컴퓨터공학과를 졸업했습니다. 프론트엔드, UI/UX, 백엔드, 데이터 분석, AI 엔지니어링을 두루 다루며 네덜란드·인도네시아·한국의 고객사 프로젝트와 개인 프로젝트를 진행해 왔습니다.',
 			'Figma 디자인부터 실제 배포까지 기능 하나를 끝까지 맡는 일을 좋아합니다. Sprockler에서는 학생 프로젝트로 진행한 플랫폼 리디자인이 채용 제안으로 이어졌고, 입사 후 그 디자인을 실제 서비스에 구현하면서 Stripe 결제와 네트워크 장애에 대비한 안전장치도 개발했습니다. Cursor, Antigravity 같은 AI 코딩 에이전트를 매일 사용하며, FinBERT부터 커스텀 YOLOv8 탐지 모델까지 직접 학습시켜 본 경험이 있습니다.',

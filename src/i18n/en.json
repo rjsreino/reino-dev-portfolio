@@ -47,5 +47,16 @@
 		"otherCases": "More case studies",
 		"screenshots": "Screenshots",
 		"comingSoon": "Image coming soon"
+	},
+	"filter": {
+		"label": "Filter projects by type",
+		"all": "All",
+		"web": "Web",
+		"mobile": "Mobile",
+		"backend": "Backend",
+		"ai": "AI",
+		"data": "Data",
+		"status": "{n} projects shown",
+		"statusOne": "1 project shown"
 	}
 }

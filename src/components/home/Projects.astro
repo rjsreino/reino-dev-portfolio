@@ -13,6 +13,11 @@ const slug = (p: CollectionEntry<'projects'>) => p.id.split('/').pop();
 const prefix = locale === 'ko' ? '/ko' : '';
 const linkLabels = { repo: t.home.repo, live: t.home.live, site: t.home.site } as const;
 const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.slice(0, 4) : '');
+// Filter buttons: only categories that appear in the filterable lists, in a fixed order.
+const order = ['web', 'mobile', 'backend', 'ai', 'data'] as const;
+const present = new Set([...notable, ...archive].flatMap((p) => p.data.categories));
+const filters = order.filter((c) => present.has(c));
+const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 ---
 
 <section class="section" id="projects" aria-labelledby="projects-h">
@@ -25,7 +30,7 @@ const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.sl
 					<article aria-labelledby={`p-${slug(p)}`}>
 						<p class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
 						<div class="feature-body">
-							<h3 id={`p-${slug(p)}`}>{p.data.title}</h3>
+							<h3 id={`p-${slug(p)}`} style={p.data.caseStudy ? `view-transition-name: case-${slug(p)}` : undefined}>{p.data.title}</h3>
 							<p class="summary">{p.data.summary}</p>
 							{p.data.context && <p class="context muted">{p.data.context}</p>}
 							<dl class="meta">
@@ -52,9 +57,16 @@ const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.sl
 		</ol>
 
 		<h3 class="sub">{t.home.more}</h3>
+		<div data-filter-root>
+		<div class="filter" role="group" aria-label={t.filter.label} data-filter-bar hidden>
+			<button type="button" data-filter="all" aria-pressed="true">{t.filter.all}</button>
+			{filters.map((c) => <button type="button" data-filter={c} aria-pressed="false">{t.filter[c]}</button>)}
+			<p class="visually-hidden" aria-live="polite" data-filter-status data-template={t.filter.status} data-template-one={t.filter.statusOne}></p>
+		</div>
+		<div data-filter-group>
 		<ul class="grid">
 			{notable.map((p) => (
-				<li class="card">
+				<li class="card" data-cats={cats(p)}>
 					<h4>{p.data.title}</h4>
 					<p class="muted small">{[formatPeriod(locale, p.data.start, p.data.end), p.data.team].filter(Boolean).join(' · ')}</p>
 					<p>{p.data.summary}</p>
@@ -70,23 +82,51 @@ const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.sl
 				</li>
 			))}
 		</ul>
+		</div>
 
 		{archive.length > 0 && (
-			<>
+			<div data-filter-group>
 				<h3 class="sub">{t.home.archive}</h3>
 				<ul class="archive">
 					{archive.map((p) => (
-						<li>
+						<li data-cats={cats(p)}>
 							<span class="a-name">{p.data.links.repo || p.data.links.live ? <a href={p.data.links.live ?? p.data.links.repo}>{p.data.title}</a> : p.data.title}</span>
 							<span class="a-year muted">{year(p)}</span>
 							<span class="a-stack muted">{p.data.stack.join(', ')}</span>
 						</li>
 					))}
 				</ul>
-			</>
+			</div>
 		)}
+		</div>
 	</div>
 </section>
+
+<script>
+	// Project filter island (~1 KB). Without JS the bar stays hidden and every project shows.
+	for (const root of document.querySelectorAll<HTMLElement>('[data-filter-root]')) {
+		const bar = root.querySelector<HTMLElement>('[data-filter-bar]');
+		const status = root.querySelector<HTMLElement>('[data-filter-status]');
+		if (!bar || !status) continue;
+		const items = [...root.querySelectorAll<HTMLElement>('[data-cats]')];
+		const groups = [...root.querySelectorAll<HTMLElement>('[data-filter-group]')];
+		bar.hidden = false;
+		bar.addEventListener('click', (e) => {
+			const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-filter]');
+			if (!btn) return;
+			const f = btn.dataset.filter;
+			for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === btn));
+			let shown = 0;
+			for (const item of items) {
+				const show = f === 'all' || (item.dataset.cats ?? '').split(' ').includes(f ?? '');
+				item.hidden = !show;
+				if (show) shown++;
+			}
+			for (const g of groups) g.hidden = !g.querySelector('[data-cats]:not([hidden])');
+			status.textContent = shown === 1 ? (status.dataset.templateOne ?? '') : (status.dataset.template ?? '').replace('{n}', String(shown));
+		});
+	}
+</script>
 
 <style>
 	ol, ul { list-style: none; margin: 0; padding: 0; }
@@ -103,7 +143,20 @@ const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.sl
 	@media (min-width: 56rem) {
 		.feature article { grid-template-columns: 4rem 1fr 16rem; padding: var(--space-7) var(--space-6); }
 	}
-	.index { font-weight: 800; font-size: var(--text-lg); color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; }
+	.feature article { transition: border-color var(--dur) var(--ease); }
+	.feature article:hover { border-color: var(--fg); }
+	.index {
+		justify-self: start;
+		align-self: start;
+		margin: 0;
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--accent-ink);
+		font-weight: 800;
+		font-size: var(--text-sm);
+		font-variant-numeric: tabular-nums;
+	}
 	.feature h3 { font-size: var(--text-h2); }
 	.summary { font-size: var(--text-lg); margin-top: var(--space-4); max-width: 46ch; }
 	.context { max-width: 60ch; }
@@ -119,7 +172,25 @@ const year = (p: CollectionEntry<'projects'>) => (p.data.start ? p.data.start.sl
 
 	.sub { font-size: var(--text-h3); margin: var(--space-8) 0 var(--space-5); }
 	.grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
-	.card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); }
+	.card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+	.card:hover { border-color: var(--fg); transform: translateY(-2px); }
+
+	.filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+	.filter button {
+		min-height: 2.5rem;
+		padding: 0 var(--space-4);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--fg);
+		font: inherit;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+	}
+	.filter button:hover { border-color: var(--fg); }
+	.filter button[aria-pressed='true'] { background: var(--accent); border-color: var(--fg); color: var(--accent-ink); }
 	.card h4 { margin: 0; font-size: var(--text-lg); letter-spacing: -0.02em; }
 	.card p { margin: 0; }
 	.card .tags { margin-top: var(--space-2); }

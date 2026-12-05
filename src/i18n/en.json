@@ -59,5 +59,11 @@
 		"status": "{n} projects shown",
 		"statusOne": "1 project shown"
 	},
-	"newTab": "(opens in a new tab)"
+	"newTab": "(opens in a new tab)",
+	"og": {
+		"portfolio": "Portfolio",
+		"caseStudy": "Case study",
+		"footerHome": "Projects · Experience · Contact",
+		"imageAlt": "Preview card for {title}"
+	}
 }

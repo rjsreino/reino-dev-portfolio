@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import fontSubset from './integrations/font-subset.mjs';
 
 // https://astro.build/config
@@ -11,5 +12,12 @@ export default defineConfig({
 		locales: ['en', 'ko'],
 		routing: { prefixDefaultLocale: false },
 	},
-	integrations: [fontSubset()],
+	integrations: [
+		// Sitemap with en/ko alternates for each page pair; the 404 page is left out.
+		sitemap({
+			i18n: { defaultLocale: 'en', locales: { en: 'en', ko: 'ko' } },
+			filter: (page) => !page.includes('/404'),
+		}),
+		fontSubset(),
+	],
 });

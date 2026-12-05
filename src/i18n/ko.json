@@ -59,5 +59,11 @@
 		"status": "프로젝트 {n}개 표시",
 		"statusOne": "프로젝트 1개 표시"
 	},
-	"newTab": "(새 탭에서 열림)"
+	"newTab": "(새 탭에서 열림)",
+	"og": {
+		"portfolio": "포트폴리오",
+		"caseStudy": "프로젝트 상세",
+		"footerHome": "프로젝트 · 경력 · 연락처",
+		"imageAlt": "{title} 미리보기 이미지"
+	}
 }

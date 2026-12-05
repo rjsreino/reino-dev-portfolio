@@ -1,11 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import HomePage from '../components/home/HomePage.astro';
+import { profiles } from '../data/profile';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: profiles.en.name,
+	alternateName: '레이노 조셉',
+	jobTitle: profiles.en.role,
+	url: new URL('/', Astro.site).href,
+	email: `mailto:${profiles.en.email}`,
+	sameAs: [profiles.en.github, profiles.en.linkedin],
+	alumniOf: { '@type': 'CollegeOrUniversity', name: 'Sejong University' },
+	knowsLanguage: ['en', 'id', 'ko', 'zh'],
+};
 ---
 
 <Base
 	title="Reino Joseph · Software engineer"
 	description="Software engineer: mobile, full-stack and applied AI. Projects, experience and contact for Reino Joseph."
+	{jsonLd}
 >
 	<HomePage locale="en" />
 </Base>

@@ -3,20 +3,26 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { strings, getLocale, otherLocalePath } from '../i18n/utils';
+import { verification } from '../data/site';
 
 interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
 	alternates?: boolean; // false for pages without a twin in the other language (404)
+	ogKey?: string; // which /og/<key>.png to use; defaults to the locale's home card
+	ogType?: 'website' | 'article';
+	jsonLd?: Record<string, unknown>; // structured data (schema.org)
 }
-const { title, description, noindex = false, alternates = true } = Astro.props;
+const { title, description, noindex = false, alternates = true, ogKey, ogType = 'website', jsonLd } = Astro.props;
 const locale = getLocale(Astro.url.pathname);
 const t = strings[locale];
 const path = Astro.url.pathname;
 const enPath = locale === 'en' ? path : otherLocalePath(path);
 const koPath = locale === 'ko' ? path : otherLocalePath(path);
 const abs = (p: string) => new URL(p, Astro.site).href;
+const ogImage = abs(`/og/${ogKey ?? locale}.png`);
+const ogLocale = { en: 'en_US', ko: 'ko_KR' } as const;
 ---
 
 <!doctype html>
@@ -35,6 +41,22 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 				<link rel="alternate" hreflang="x-default" href={abs(enPath)} />
 			</>
 		)}
+		<meta property="og:site_name" content="Reino Joseph" />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={abs(path)} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={t.og.imageAlt.replace('{title}', title)} />
+		<meta property="og:locale" content={ogLocale[locale]} />
+		{alternates && <meta property="og:locale:alternate" content={ogLocale[locale === 'en' ? 'ko' : 'en']} />}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImage} />
+		{verification.google && <meta name="google-site-verification" content={verification.google} />}
+		{verification.naver && <meta name="naver-site-verification" content={verification.naver} />}
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<!-- Pretendard (SIL OFL 1.1), subset per language at build time by integrations/font-subset.mjs -->

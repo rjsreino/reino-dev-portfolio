@@ -1,11 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HomePage from '../../components/home/HomePage.astro';
+import { profiles } from '../../data/profile';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: profiles.ko.name,
+	alternateName: '레이노 조셉',
+	jobTitle: profiles.ko.role,
+	url: new URL('/ko/', Astro.site).href,
+	email: `mailto:${profiles.ko.email}`,
+	sameAs: [profiles.ko.github, profiles.ko.linkedin],
+	alumniOf: { '@type': 'CollegeOrUniversity', name: '세종대학교' },
+	knowsLanguage: ['en', 'id', 'ko', 'zh'],
+};
 ---
 
 <Base
 	title="Reino Joseph · 소프트웨어 엔지니어"
 	description="모바일·풀스택·AI 소프트웨어 엔지니어 Reino Joseph(레이노 조셉)의 프로젝트, 경력, 연락처"
+	{jsonLd}
 >
 	<HomePage locale="ko" />
 </Base>

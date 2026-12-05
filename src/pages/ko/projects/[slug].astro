@@ -7,6 +7,6 @@ export const getStaticPaths = () => caseStudyPaths('ko');
 const { entry, others } = Astro.props;
 ---
 
-<Base title={`${entry.data.title} · Reino Joseph`} description={entry.data.summary}>
+<Base title={`${entry.data.title} · Reino Joseph`} description={entry.data.summary} ogKey={`ko-${entry.id.split('/')[1]}`} ogType="article">
 	<CaseStudy {entry} {others} locale="ko" />
 </Base>

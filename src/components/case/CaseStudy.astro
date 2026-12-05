@@ -31,7 +31,7 @@ const slug = (p: CollectionEntry<'projects'>) => p.id.split('/')[1];
 				<div><dt>{t.home.role}</dt><dd>{d.role}</dd></div>
 				<div><dt>{t.home.stack}</dt><dd><ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
 				{Object.keys(d.links).length > 0 && (
-					<div><dt>{t.case.links}</dt><dd><ul class="links">{Object.entries(d.links).map(([k, href]) => <li><a href={href}>{linkLabels[k as keyof typeof linkLabels]} ↗</a></li>)}</ul></dd></div>
+					<div><dt>{t.case.links}</dt><dd><ul class="links">{Object.entries(d.links).map(([k, href]) => <li><a href={href} target="_blank" rel="noopener noreferrer">{linkLabels[k as keyof typeof linkLabels]} ↗<span class="visually-hidden"> {t.newTab}</span></a></li>)}</ul></dd></div>
 				)}
 			</dl>
 			{d.outcome && (

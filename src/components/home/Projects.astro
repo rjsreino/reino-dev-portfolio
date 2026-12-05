@@ -42,7 +42,7 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 							</ul>
 							<div class="links">
 								{p.data.caseStudy && <a class="btn" href={`${prefix}/projects/${slug(p)}/`}>{t.home.caseStudy.replace("{title}", p.data.title)}</a>}
-								{Object.entries(p.data.links).map(([k, href]) => <a class="btn ghost" href={href}>{linkLabels[k as keyof typeof linkLabels]}</a>)}
+								{Object.entries(p.data.links).map(([k, href]) => <a class="btn ghost" href={href} target="_blank" rel="noopener noreferrer">{linkLabels[k as keyof typeof linkLabels]}<span class="visually-hidden"> {t.newTab}</span></a>)}
 							</div>
 						</div>
 						{p.data.outcome && (
@@ -76,7 +76,7 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 					</ul>
 					{Object.keys(p.data.links).length > 0 && (
 						<p class="card-links small">
-							{Object.entries(p.data.links).map(([k, href]) => <a href={href}>{linkLabels[k as keyof typeof linkLabels]}</a>)}
+							{Object.entries(p.data.links).map(([k, href]) => <a href={href} target="_blank" rel="noopener noreferrer">{linkLabels[k as keyof typeof linkLabels]}<span class="visually-hidden"> {t.newTab}</span></a>)}
 						</p>
 					)}
 				</li>
@@ -90,7 +90,7 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 				<ul class="archive">
 					{archive.map((p) => (
 						<li data-cats={cats(p)}>
-							<span class="a-name">{p.data.links.repo || p.data.links.live ? <a href={p.data.links.live ?? p.data.links.repo}>{p.data.title}</a> : p.data.title}</span>
+							<span class="a-name">{p.data.links.repo || p.data.links.live ? <a href={p.data.links.live ?? p.data.links.repo} target="_blank" rel="noopener noreferrer">{p.data.title}<span class="visually-hidden"> {t.newTab}</span></a> : p.data.title}</span>
 							<span class="a-year muted">{year(p)}</span>
 							<span class="a-stack muted">{p.data.stack.join(', ')}</span>
 						</li>

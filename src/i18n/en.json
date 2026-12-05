@@ -58,5 +58,6 @@
 		"data": "Data",
 		"status": "{n} projects shown",
 		"statusOne": "1 project shown"
-	}
+	},
+	"newTab": "(opens in a new tab)"
 }

@@ -13,8 +13,8 @@ const t = strings[locale];
 		<p class="lead">{t.home.contactLead}</p>
 		<p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
 		<ul class="links">
-			<li><a href={profile.github}>GitHub</a></li>
-			<li><a href={profile.linkedin}>LinkedIn</a></li>
+			<li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> {t.newTab}</span></a></li>
+			<li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> {t.newTab}</span></a></li>
 			{resume && <li><a href={resume.url} download>{resume.label}</a></li>}
 		</ul>
 	</div>

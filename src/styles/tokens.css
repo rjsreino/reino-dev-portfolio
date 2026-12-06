@@ -15,6 +15,7 @@
 	--accent: #c6f432;
 	--accent-ink: #0b0b0c;
 	--accent-line: #4f6e00;
+	--cursor-blend: multiply; /* lime ring over light page keeps text readable */
 
 	--font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 
@@ -54,6 +55,7 @@
 		--muted: #a2a2aa;
 		--border: #2c2c31;
 		--accent-line: #c6f432;
+		--cursor-blend: screen;
 	}
 }
 :root[data-theme='dark'] {
@@ -64,6 +66,7 @@
 	--muted: #a2a2aa;
 	--border: #2c2c31;
 	--accent-line: #c6f432;
+	--cursor-blend: screen;
 }
 :root[data-theme='light'] {
 	color-scheme: light;

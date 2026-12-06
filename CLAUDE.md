@@ -7,7 +7,7 @@ Bilingual personal portfolio. Full plan: `docs/PLAN.md`. Private source material
 - Pretendard self-hosted, subset per language at build time by `integrations/font-subset.mjs` (one small woff2 per locale; keeps Korean fonts in budget). No Google Fonts, no tag managers, no third-party embeds.
 - Design tokens live in `src/styles/tokens.css`; UI strings in `src/i18n/en.json` and `ko.json`. Accent: lime (`--accent` #c6f432, dark `--accent-ink` on it) for fills only: buttons, badges, the active filter, text selection. Thin lines such as underlines use `--accent-line` (dark olive on the light theme, lime on dark), since lime has too little contrast on off-white.
 - Hosting: Cloudflare Pages (static output, `dist`). Lighthouse CI runs in GitHub Actions.
-- Avoid Next.js, Three.js, GSAP, video backgrounds. Client JS only in tiny islands (filter, toggle).
+- Avoid Next.js, Three.js, video backgrounds. On the `animations` branch, GSAP and Lenis are allowed (see Motion); `main` stays library-free until that branch is merged.
 
 ## Languages
 - English at `/`, Korean at `/ko/`, matching paths. Astro i18n: `defaultLocale: 'en'`, `locales: ['en','ko']`, `prefixDefaultLocale: false`.
@@ -17,16 +17,18 @@ Bilingual personal portfolio. Full plan: `docs/PLAN.md`. Private source material
 
 ## Performance budget (home page, mobile)
 - Lighthouse Performance / Accessibility / SEO: 95+ each
-- LCP < 1.5 s on fast 4G, CLS < 0.05
-- HTML + CSS + JS < 100 KB compressed, JS < 15 KB, fonts on first load < 150 KB
+- LCP < 1.5 s on fast 4G, CLS < 0.05 (`animations` branch: LCP < 2.5 s, because the hero name is painted by its intro animation; Lighthouse 90+ for Performance)
+- HTML + CSS + JS < 100 KB compressed (`animations` branch: < 160 KB), JS < 15 KB (`animations` branch: < 80 KB for GSAP + Lenis), fonts on first load < 150 KB
 - Above-the-fold images < 200 KB, total page weight < 1 MB
 - Check on every deploy. Do not merge changes that break the budget.
 - Measuring LCP: Lighthouse's default mobile run simulates slow 4G, not fast 4G. Local LHCI (`npx @lhci/cli autorun`, served from `dist`) skips real network latency. For the budget, test the live site with `--throttling.rttMs=60 --throttling.throughputKbps=9000`. On 2026-12-06 the live LCP was 0.65–0.70 s on fast 4G and 1.58–1.78 s on the default slow 4G.
 
 ## Motion
-- No animation libraries. CSS transitions and native cross-document View Transitions (`@view-transition` in `global.css`, no JS router). A featured card title and its case-study heading share `view-transition-name: case-<slug>`.
-- Honor `prefers-reduced-motion` by turning all motion off.
-- No WebGL, autoplay video, custom cursors, preloaders, scroll-jacking or letter-by-letter text.
+- Page-to-page: native cross-document View Transitions (`@view-transition` in `global.css`, no JS router). A featured card title and its case-study heading share `view-transition-name: case-<slug>`.
+- `animations` branch (decided 2026-12-06: UI and motion matter more than raw speed here): GSAP (ScrollTrigger, SplitText) + Lenis in `src/scripts/motion.ts`. Effects: hero letter reveal, masked heading line reveals, fade-up content, count-up numbers, hero parallax/scale, stacking sticky featured cards (desktop), velocity-driven marquee bands (`src/components/Marquee.astro`), magnetic buttons and a follower cursor ring (mouse only, native cursor stays).
+- Progressive enhancement is mandatory: the page must be complete with JS off. The head script adds `html.motion` only when motion is allowed, and drops it after 3 s if `motion.ts` never adds `motion-ready`. Only `[data-hero]` children are pre-hidden by CSS.
+- Honor `prefers-reduced-motion` by turning all motion off (motion.ts does nothing, marquees stay still).
+- Still no WebGL, autoplay video, preloaders or hiding the native cursor.
 
 ## Privacy: never publish personal details
 - `docs/CONTENT.md` is a private superset. Never copy it wholesale into the site or any public file.

@@ -65,5 +65,22 @@
 		"caseStudy": "프로젝트 상세",
 		"footerHome": "프로젝트 · 경력 · 연락처",
 		"imageAlt": "{title} 미리보기 이미지"
+	},
+	"marquee": {
+		"skills": [
+			"모바일",
+			"풀스택",
+			"AI",
+			"React Native",
+			"TypeScript",
+			"Laravel",
+			"FastAPI",
+			"YOLOv8"
+		],
+		"open": [
+			"소프트웨어 엔지니어 채용 문의 환영",
+			"프리랜서",
+			"연구 프로젝트"
+		]
 	}
 }

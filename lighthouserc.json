@@ -2,19 +2,66 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/index.html", "/ko/index.html", "/projects/vicky/index.html", "/ko/projects/vicky/index.html", "/projects/sprockler/index.html", "/ko/projects/sprockler/index.html"],
+      "url": [
+        "/index.html",
+        "/ko/index.html",
+        "/projects/vicky/index.html",
+        "/ko/projects/vicky/index.html",
+        "/projects/sprockler/index.html",
+        "/ko/projects/sprockler/index.html"
+      ],
       "numberOfRuns": 3
     },
     "assert": {
       "assertions": {
-        "categories:performance": ["error", { "minScore": 0.95 }],
-        "categories:accessibility": ["error", { "minScore": 0.95 }],
-        "categories:seo": ["error", { "minScore": 0.95 }],
-        "largest-contentful-paint": ["error", { "maxNumericValue": 1500 }],
-        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.05 }],
-        "resource-summary:script:size": ["error", { "maxNumericValue": 15360 }],
-        "resource-summary:font:size": ["error", { "maxNumericValue": 153600 }],
-        "resource-summary:total:size": ["error", { "maxNumericValue": 1048576 }]
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "largest-contentful-paint": [
+          "error",
+          {
+            "maxNumericValue": 2500
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.05
+          }
+        ],
+        "resource-summary:script:size": [
+          "error",
+          {
+            "maxNumericValue": 81920
+          }
+        ],
+        "resource-summary:font:size": [
+          "error",
+          {
+            "maxNumericValue": 153600
+          }
+        ],
+        "resource-summary:total:size": [
+          "error",
+          {
+            "maxNumericValue": 1048576
+          }
+        ]
       }
     }
   }

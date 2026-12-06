@@ -1,0 +1,22 @@
+---
+// Decorative looping text band (animations branch). Static without JS or with reduced motion.
+interface Props { items: string[]; reverse?: boolean }
+const { items, reverse = false } = Astro.props;
+const run = [...items, ...items]; // two copies make a seamless -50% loop
+---
+
+<div class="marquee" data-marquee={reverse ? 'reverse' : 'forward'} aria-hidden="true">
+	<div class="marquee-track">
+		{[0, 1].map(() => (
+			<ul>{run.map((s) => <li>{s}<span class="sep">✳</span></li>)}</ul>
+		))}
+	</div>
+</div>
+
+<style>
+	.marquee { overflow: hidden; background: var(--accent); color: var(--accent-ink); border-block: 2px solid var(--fg); padding-block: var(--space-3); }
+	.marquee-track { display: flex; width: max-content; }
+	ul { display: flex; margin: 0; padding: 0; list-style: none; }
+	li { display: flex; align-items: center; font-size: clamp(2.25rem, 1.5rem + 4vw, 5.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; white-space: nowrap; }
+	.sep { display: inline-block; margin-inline: 0.45em; font-size: 0.55em; }
+</style>

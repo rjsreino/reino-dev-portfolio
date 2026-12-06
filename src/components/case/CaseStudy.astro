@@ -17,7 +17,7 @@ const slug = (p: CollectionEntry<'projects'>) => p.id.split('/')[1];
 ---
 
 <article class="case">
-	<header class="wrap head">
+	<header class="wrap head" data-hero>
 		<p><a class="back" href={`${homePath(locale)}#projects`}>← {t.case.back}</a></p>
 		<h1 style={`view-transition-name: case-${slug(entry)}`}>{d.title}</h1>
 		<p class="summary">{d.summary}</p>

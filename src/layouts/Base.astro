@@ -75,6 +75,11 @@ const ogLocale = { en: 'en_US', ko: 'ko_KR' } as const;
 			(function () {
 				var root = document.documentElement;
 				try { var s = localStorage.getItem('theme'); if (s) root.dataset.theme = s; } catch (e) {}
+				// Motion: flag only when allowed; drop the flag if the motion module never starts.
+				if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					root.classList.add('motion');
+					setTimeout(function () { if (!root.classList.contains('motion-ready')) root.classList.remove('motion'); }, 3000);
+				}
 				document.addEventListener('click', function (e) {
 					var b = e.target.closest && e.target.closest('[data-theme-toggle]');
 					if (!b) return;
@@ -91,5 +96,8 @@ const ogLocale = { en: 'en_US', ko: 'ko_KR' } as const;
 		<Header />
 		<main id="main"><slot /></main>
 		<Footer />
+		<script>
+			import '../scripts/motion';
+		</script>
 	</body>
 </html>

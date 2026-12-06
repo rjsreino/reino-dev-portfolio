@@ -1,0 +1,184 @@
+// Motion layer for the animations branch: GSAP (ScrollTrigger, SplitText) + Lenis.
+// Progressive enhancement: the page is complete without this file. A head script adds
+// `html.motion` only when the visitor allows motion; this module adds `motion-ready`
+// once it runs (the head script removes `motion` after 3 s if it never does).
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import Lenis from 'lenis';
+
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+if (root.classList.contains('motion') && !reduce.matches) {
+	gsap.registerPlugin(ScrollTrigger, SplitText);
+	root.classList.add('motion-ready');
+	const ease = 'expo.out';
+
+	// --- Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync ---
+	const lenis = new Lenis({ anchors: { offset: -72 }, lerp: 0.1 });
+	lenis.on('scroll', ScrollTrigger.update);
+	gsap.ticker.add((t) => lenis.raf(t * 1000));
+	gsap.ticker.lagSmoothing(0);
+
+	// Layout changes (project filter) need fresh trigger positions.
+	document.addEventListener('layoutchange', () => ScrollTrigger.refresh());
+
+	const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+
+	fontsReady.then(() => {
+		// --- Hero intro: name rises letter by letter from behind a mask, the rest follows ---
+		for (const hero of document.querySelectorAll<HTMLElement>('[data-hero]')) {
+			const title = hero.querySelector<HTMLElement>('h1');
+			const rest = [...hero.children].filter((el) => el !== title);
+			const tl = gsap.timeline({ defaults: { ease } });
+			gsap.set(hero.children, { autoAlpha: 1 });
+			if (title) {
+				SplitText.create(title, {
+					type: 'chars,lines',
+					mask: 'lines',
+					autoSplit: true,
+					onSplit: (self) => tl.from(self.chars, { yPercent: 115, duration: 1.1, stagger: 0.035 }, 0),
+				});
+			}
+			if (rest.length) tl.from(rest, { y: 28, autoAlpha: 0, duration: 1, stagger: 0.09 }, 0.35);
+		}
+
+		// --- Headings: lines slide up from a mask when they enter the viewport ---
+		const headings = document.querySelectorAll<HTMLElement>('main h2, .feature h3, .sub, .prose h3');
+		for (const el of headings) {
+			SplitText.create(el, {
+				type: 'lines',
+				mask: 'lines',
+				autoSplit: true,
+				onSplit: (self) =>
+					gsap.from(self.lines, {
+						yPercent: 110,
+						duration: 1.1,
+						stagger: 0.08,
+						ease,
+						scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+					}),
+			});
+		}
+
+		// --- Body content: fade and rise in batches as it scrolls into view ---
+		const fadeTargets = [
+			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
+			'.card', '.archive li', '.filter', '.timeline li', '.groups > div', '#about .text p',
+			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
+		].join(',');
+		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
+		gsap.set(fades, { autoAlpha: 0, y: 32 });
+		ScrollTrigger.batch(fades, {
+			start: 'top 90%',
+			once: true,
+			onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease, overwrite: true }),
+		});
+
+		// --- Outcome numbers count up (each number in "40–50", "100+" counts separately) ---
+		for (const el of document.querySelectorAll<HTMLElement>('.outcome .value')) {
+			const text = el.textContent ?? '';
+			const parts = text.split(/(\d+)/);
+			const nums = parts.map((p) => (/^\d+$/.test(p) ? Number(p) : null));
+			const state = { p: 0 };
+			gsap.to(state, {
+				p: 1,
+				duration: 1.6,
+				ease: 'power3.out',
+				scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+				onUpdate: () => {
+					el.textContent = parts.map((p, i) => (nums[i] === null ? p : String(Math.round((nums[i] as number) * state.p)))).join('');
+				},
+			});
+		}
+
+		// --- Parallax and scale ---
+		const mm = gsap.matchMedia();
+		mm.add('(min-width: 0px)', () => {
+			// Hero shrinks and drifts up as you scroll away from it.
+			for (const hero of document.querySelectorAll<HTMLElement>('[data-hero]')) {
+				const title = hero.querySelector('h1');
+				const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+				if (title) gsap.to(title, { yPercent: -18, scale: 0.9, transformOrigin: 'left top', ease: 'none', scrollTrigger: st });
+				gsap.to([...hero.children].filter((c) => c !== title), { y: -60, ease: 'none', scrollTrigger: st });
+			}
+		});
+
+		mm.add('(min-width: 56rem) and (min-height: 640px)', () => {
+			// Featured cards stack (CSS sticky); each card sinks back as the next slides over it.
+			const cards = gsap.utils.toArray<HTMLElement>('.featured .feature');
+			cards.forEach((card, i) => {
+				const next = cards[i + 1];
+				if (!next) return;
+				// Opaque card + page-colored overlay (--dim), so cards underneath never show through.
+				gsap.to(card.querySelector('article'), {
+					scale: 0.94,
+					'--dim': 0.65,
+					ease: 'none',
+					scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
+				});
+			});
+			// Outcome blocks and number badges drift against the scroll.
+			for (const el of document.querySelectorAll<HTMLElement>('.feature .outcome, .feature .index')) {
+				gsap.fromTo(el, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+			}
+		});
+
+		// --- Marquee bands: loop forever; scrolling speeds them up and sets their direction ---
+		for (const band of document.querySelectorAll<HTMLElement>('[data-marquee]')) {
+			const track = band.querySelector<HTMLElement>('.marquee-track');
+			if (!track) continue;
+			const dir = band.dataset.marquee === 'reverse' ? -1 : 1;
+			const loop = gsap.fromTo(track, { xPercent: dir === 1 ? 0 : -50 }, { xPercent: dir === 1 ? -50 : 0, duration: 32, ease: 'none', repeat: -1 });
+			// Start deep in the repeat timeline so playing backwards (scrolling up) never hits the start and stops.
+			loop.totalTime(loop.duration() * 1000);
+			ScrollTrigger.create({
+				trigger: band,
+				start: 'top bottom',
+				end: 'bottom top',
+				onUpdate: (self) => {
+					const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 5);
+					gsap.to(loop, { timeScale: boost * self.direction, duration: 0.2, overwrite: true });
+					gsap.to(loop, { timeScale: self.direction, duration: 1.2, delay: 0.2, ease: 'power2.out' });
+				},
+			});
+		}
+
+		ScrollTrigger.refresh();
+	});
+
+	// --- Pointer flourishes: desktop with a mouse only ---
+	if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+		// Follower ring; the native cursor stays visible.
+		const ring = document.createElement('div');
+		ring.className = 'cursor-ring';
+		ring.setAttribute('aria-hidden', 'true');
+		document.body.append(ring);
+		gsap.set(ring, { xPercent: -50, yPercent: -50 });
+		const toX = gsap.quickTo(ring, 'x', { duration: 0.35, ease: 'power3' });
+		const toY = gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3' });
+		addEventListener('pointermove', (e) => {
+			ring.classList.add('is-visible');
+			toX(e.clientX);
+			toY(e.clientY);
+		});
+		document.addEventListener('pointerleave', () => ring.classList.remove('is-visible'));
+		const interactive = 'a, button, [role="button"]';
+		document.addEventListener('pointerover', (e) => ring.classList.toggle('is-active', !!(e.target as Element).closest(interactive)));
+
+		// Magnetic buttons: pulled toward the pointer, spring back on leave.
+		for (const el of document.querySelectorAll<HTMLElement>('.btn, .filter button, .site-header .theme, .site-header .lang')) {
+			const mx = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3' });
+			const my = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3' });
+			el.addEventListener('pointermove', (e) => {
+				const r = el.getBoundingClientRect();
+				mx((e.clientX - (r.left + r.width / 2)) * 0.35);
+				my((e.clientY - (r.top + r.height / 2)) * 0.35);
+			});
+			el.addEventListener('pointerleave', () => {
+				gsap.to(el, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+			});
+		}
+	}
+}

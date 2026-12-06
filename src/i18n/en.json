@@ -65,5 +65,22 @@
 		"caseStudy": "Case study",
 		"footerHome": "Projects · Experience · Contact",
 		"imageAlt": "Preview card for {title}"
+	},
+	"marquee": {
+		"skills": [
+			"Mobile",
+			"Full-stack",
+			"Applied AI",
+			"React Native",
+			"TypeScript",
+			"Laravel",
+			"FastAPI",
+			"YOLOv8"
+		],
+		"open": [
+			"Open to software engineering roles",
+			"Freelance",
+			"Research projects"
+		]
 	}
 }

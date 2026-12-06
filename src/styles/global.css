@@ -108,6 +108,31 @@ a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
 .section h2 { margin-bottom: var(--space-5); }
 .muted { color: var(--muted); }
 
+/* Motion layer (animations branch) */
+html.motion [data-hero] > * { visibility: hidden; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+html.motion-ready .btn { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+html.motion-ready .btn:hover { transform: none; }
+
+.cursor-ring {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 50;
+	width: 2rem;
+	height: 2rem;
+	border: 1.5px solid var(--fg);
+	border-radius: 50%;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 200ms var(--ease), width 250ms var(--ease), height 250ms var(--ease), background-color 250ms var(--ease), border-color 250ms var(--ease);
+	mix-blend-mode: var(--cursor-blend);
+}
+.cursor-ring.is-visible { opacity: 1; }
+.cursor-ring.is-active { width: 3.75rem; height: 3.75rem; background: var(--accent); border-color: var(--accent); }
+
 /* Page-to-page transitions: native cross-document View Transitions, no JS.
    A featured card's title morphs into the case-study heading (matching view-transition-name). */
 @media (prefers-reduced-motion: no-preference) {

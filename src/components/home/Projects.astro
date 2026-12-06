@@ -26,7 +26,7 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 
 		<ol class="featured" aria-label={t.home.featured}>
 			{flagship.map((p, i) => (
-				<li class="feature">
+				<li class="feature" style={`--i: ${i}`}>
 					<article aria-labelledby={`p-${slug(p)}`}>
 						<p class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
 						<div class="feature-body">
@@ -123,6 +123,7 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 				if (show) shown++;
 			}
 			for (const g of groups) g.hidden = !g.querySelector('[data-cats]:not([hidden])');
+			document.dispatchEvent(new CustomEvent('layoutchange'));
 			status.textContent = shown === 1 ? (status.dataset.templateOne ?? '') : (status.dataset.template ?? '').replace('{n}', String(shown));
 		});
 	}
@@ -144,6 +145,12 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 		.feature article { grid-template-columns: 4rem 1fr 16rem; padding: var(--space-7) var(--space-6); }
 	}
 	.feature article { transition: border-color var(--dur) var(--ease); }
+	@media (min-width: 56rem) and (min-height: 640px) {
+		/* Each card sticks a little lower than the last, so earlier cards peek out like a deck. */
+		:global(html.motion-ready) .feature { position: sticky; top: calc(var(--header-h) + var(--space-6) + var(--i, 0) * 1.5rem); }
+		.feature article { position: relative; transform-origin: center top; }
+		.feature article::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; background: var(--bg); opacity: var(--dim, 0); pointer-events: none; }
+	}
 	.feature article:hover { border-color: var(--fg); }
 	.index {
 		justify-self: start;

@@ -7,7 +7,7 @@ const { profile, locale, resume } = Astro.props;
 const t = strings[locale].home;
 ---
 
-<section class="hero wrap" aria-labelledby="hero-name">
+<section class="hero wrap" aria-labelledby="hero-name" data-hero>
 	<h1 id="hero-name">{profile.name}{profile.nameAlt && <span class="alt">{profile.nameAlt}</span>}</h1>
 	<p class="role">{profile.role}</p>
 	<p class="positioning">{profile.positioning}</p>

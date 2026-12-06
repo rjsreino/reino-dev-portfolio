@@ -8,11 +8,13 @@ import Experience from './Experience.astro';
 import Skills from './Skills.astro';
 import About from './About.astro';
 import Contact from './Contact.astro';
+import Marquee from '../Marquee.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const profile = profiles[locale];
 const t = strings[locale].home;
+const tAll = strings[locale];
 
 const all = await getCollection('projects');
 const projects = all.filter((p) => p.id.startsWith(`${locale}/`));
@@ -35,8 +37,10 @@ const resume = pdfs.includes(own)
 ---
 
 <Hero {profile} {locale} {resume} />
+<Marquee items={tAll.marquee.skills} />
 <Projects {projects} {locale} />
 <Experience {profile} {locale} />
 <Skills {profile} {locale} />
 <About {profile} {locale} />
+<Marquee items={tAll.marquee.open} reverse />
 <Contact {profile} {locale} {resume} />

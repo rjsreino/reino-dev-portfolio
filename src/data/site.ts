@@ -7,6 +7,6 @@
  * - Naver Search Advisor (서치어드바이저): 사이트 등록 → "HTML 태그".
  */
 export const verification = {
-	google: '',
-	naver: '',
+	google: 'G1EGks-jgWBwkpvORsDkko_jmyaKNoftThisrR-kj9c',
+	naver: '694a12ae640882b151e48011b58c53a8d2019da8',
 };

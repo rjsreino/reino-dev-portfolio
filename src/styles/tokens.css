@@ -17,6 +17,14 @@
 	--accent-line: #4f6e00;
 	--cursor-blend: multiply; /* lime ring over light page keeps text readable */
 
+	/* Ambience (animations branch): backdrop glows, grain, hero particles, outlined words */
+	--glow-1: rgb(198 244 50 / 0.3);
+	--glow-2: rgb(170 225 30 / 0.2);
+	--grain-opacity: 0.05;
+	--particle: 79 110 0;
+	--ghost-stroke: #cfcfc6;
+	--spot: rgb(198 244 50 / 0.28);
+
 	--font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 
 	/* Type scale (body 17-18px) */
@@ -56,6 +64,12 @@
 		--border: #2c2c31;
 		--accent-line: #c6f432;
 		--cursor-blend: screen;
+		--glow-1: rgb(198 244 50 / 0.12);
+		--glow-2: rgb(110 150 10 / 0.16);
+		--grain-opacity: 0.07;
+		--particle: 198 244 50;
+		--ghost-stroke: #34343a;
+		--spot: rgb(198 244 50 / 0.07);
 	}
 }
 :root[data-theme='dark'] {
@@ -67,6 +81,12 @@
 	--border: #2c2c31;
 	--accent-line: #c6f432;
 	--cursor-blend: screen;
+	--glow-1: rgb(198 244 50 / 0.12);
+	--glow-2: rgb(110 150 10 / 0.16);
+	--grain-opacity: 0.07;
+	--particle: 198 244 50;
+	--ghost-stroke: #34343a;
+	--spot: rgb(198 244 50 / 0.07);
 }
 :root[data-theme='light'] {
 	color-scheme: light;

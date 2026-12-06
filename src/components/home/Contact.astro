@@ -8,6 +8,8 @@ const t = strings[locale];
 ---
 
 <section class="section" id="contact" aria-labelledby="contact-h">
+	<span class="ghost-word" aria-hidden="true">{t.nav.contact}</span>
+	<div class="blobs" aria-hidden="true"><span></span><span></span></div>
 	<div class="wrap">
 		<h2 id="contact-h">{t.nav.contact}</h2>
 		<p class="lead">{t.home.contactLead}</p>
@@ -21,6 +23,15 @@ const t = strings[locale];
 </section>
 
 <style>
+	/* Closing glow: two soft lime blobs slowly orbit at the bottom right (transform-only CSS
+	   animation; the global reduced-motion rule stops it). */
+	.blobs { position: absolute; z-index: -1; right: -10vmax; bottom: -30vmax; width: 70vmax; aspect-ratio: 1; pointer-events: none; }
+	.blobs span { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, var(--glow-1), transparent); animation: orbit 22s linear infinite; }
+	.blobs span:last-child { inset: 15% -10% -5% 25%; background: radial-gradient(closest-side, var(--glow-2), transparent); animation-duration: 30s; animation-direction: reverse; }
+	@keyframes orbit {
+		from { transform: rotate(0turn) translateX(6%) scale(1, 0.85); }
+		to { transform: rotate(1turn) translateX(6%) scale(1, 0.85); }
+	}
 	.lead { color: var(--muted); }
 	.mail { font-size: var(--text-h3); font-weight: 800; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 	.links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); list-style: none; margin: var(--space-5) 0 0; padding: 0; font-weight: 600; }

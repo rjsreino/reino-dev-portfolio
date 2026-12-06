@@ -3,6 +3,8 @@
 /* Stacking-card dim amount, animated by motion.ts. Not inherited, so animating it restyles
    only the card and not its whole subtree. */
 @property --dim { syntax: '<number>'; inherits: false; initial-value: 0; }
+/* Timeline rule length (0 to 1), drawn in by motion.ts; full without JS. */
+@property --draw { syntax: '<number>'; inherits: false; initial-value: 1; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -110,6 +112,27 @@ a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
 
 .section { padding-block: var(--space-8); border-top: 1px solid var(--border); }
 .section h2 { margin-bottom: var(--space-5); }
+
+/* Giant outlined section word running down the empty right edge (decorative, aria-hidden).
+   Vertical, so it never crosses the text. Static without JS; motion.ts drifts it with the scroll. */
+.section:has(> .ghost-word) { position: relative; isolation: isolate; overflow: clip; }
+.ghost-word {
+	position: absolute;
+	z-index: -1;
+	top: var(--space-7);
+	right: max(0px, calc((100% - var(--max-width)) / 2 - 2rem));
+	writing-mode: vertical-rl;
+	font-size: clamp(4.5rem, 2rem + 10vw, 13rem);
+	font-weight: 800;
+	line-height: 0.85;
+	letter-spacing: -0.04em;
+	white-space: nowrap;
+	color: transparent;
+	-webkit-text-stroke: 1.5px var(--ghost-stroke);
+	pointer-events: none;
+	user-select: none;
+}
+:lang(ko) .ghost-word { letter-spacing: 0.02em; text-orientation: upright; }
 .muted { color: var(--muted); }
 
 /* Motion layer (animations branch) */

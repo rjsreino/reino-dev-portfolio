@@ -7,7 +7,9 @@ const { profile, locale, resume } = Astro.props;
 const t = strings[locale].home;
 ---
 
-<section class="hero wrap" aria-labelledby="hero-name" data-hero>
+<section class="hero-band" aria-labelledby="hero-name">
+	<canvas class="field" aria-hidden="true" data-field></canvas>
+	<div class="hero wrap" data-hero>
 	<h1 id="hero-name">{profile.name}{profile.nameAlt && <span class="alt">{profile.nameAlt}</span>}</h1>
 	<p class="role">{profile.role}</p>
 	<p class="positioning">{profile.positioning}</p>
@@ -16,10 +18,14 @@ const t = strings[locale].home;
 		<a class={resume ? 'btn ghost' : 'btn'} href={profile.github} target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> {strings[locale].newTab}</span></a>
 		<a class="btn ghost" href="#contact">{t.contactCta}</a>
 	</div>
+	</div>
 </section>
 
 <style>
-	.hero { padding-block: var(--space-8); }
+	/* Full-bleed band so the particle field (motion.ts) can span the viewport; empty without JS. */
+	.hero-band { position: relative; overflow: clip; }
+	.field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+	.hero { position: relative; padding-block: var(--space-8); }
 	h1 { max-width: 12ch; }
 	.alt { display: block; margin-top: var(--space-3); font-size: var(--text-h3); letter-spacing: -0.02em; color: var(--muted); }
 	.role { font-size: var(--text-lg); font-weight: 700; margin-top: var(--space-5); max-width: 34ch; }

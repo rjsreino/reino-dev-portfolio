@@ -15,6 +15,7 @@ const groups = [
 ---
 
 <section class="section" id="experience" aria-labelledby="experience-h">
+	<span class="ghost-word" aria-hidden="true">{t.nav.experience}</span>
 	<div class="wrap">
 		<h2 id="experience-h">{t.nav.experience}</h2>
 		{groups.map((g) => (
@@ -41,7 +42,9 @@ const groups = [
 	.group + .group { margin-top: var(--space-7); }
 	h3 { font-size: var(--text-h3); margin-bottom: var(--space-4); }
 	.timeline { list-style: none; margin: 0; padding: 0; }
-	li { display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-5); border-top: 1px solid var(--border); }
+	li { position: relative; display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-5); }
+	/* Top rule: a lime tip leads the gray line as motion.ts draws it in (--draw 0 to 1). */
+	li::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, var(--border) calc(100% - 4rem), var(--accent-line)); transform: scaleX(var(--draw, 1)); transform-origin: left; }
 	@media (min-width: 48rem) { li { grid-template-columns: 13rem 1fr; } }
 	.when { margin: 0; font-variant-numeric: tabular-nums; }
 	h4 { margin: 0; font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.3; }

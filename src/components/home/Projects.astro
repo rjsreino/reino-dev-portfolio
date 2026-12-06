@@ -145,6 +145,8 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 		.feature article { grid-template-columns: 4rem 1fr 16rem; padding: var(--space-7) var(--space-6); }
 	}
 	.feature article { transition: border-color var(--dur) var(--ease); }
+	/* Pointer spotlight (motion.ts sets --mx/--my, mouse only). */
+	.feature article, .card { background-image: radial-gradient(26rem circle at var(--mx, -60rem) var(--my, -60rem), var(--spot), transparent 70%); }
 	/* Stacking cards (motion only). An opaque card plus a page-colored overlay (--dim), so
 	   cards underneath never show through. */
 	.feature article { position: relative; }

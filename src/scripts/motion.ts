@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { startField } from './field';
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,6 +26,61 @@ if (root.classList.contains('motion') && !reduce.matches) {
 	document.addEventListener('layoutchange', () => ScrollTrigger.refresh());
 
 	const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+
+	// Ambience (glows, outlined words, skill tags, timeline rules, particles) is set up in its own
+	// idle task after load, so it never lengthens the startup work. All of it sits below the fold
+	// except the particles, which are decoration.
+	const ambience = () => {
+		// --- Skill tags pop in, staggered per group ---
+		for (const group of document.querySelectorAll<HTMLElement>('.groups > div')) {
+			const tags = group.querySelectorAll('li');
+			if (!tags.length) continue;
+			gsap.from(tags, {
+				scale: 0.6,
+				autoAlpha: 0,
+				duration: 0.6,
+				stagger: 0.035,
+				ease: 'back.out(2)',
+				scrollTrigger: { trigger: group, start: 'top 88%', once: true },
+			});
+		}
+
+		// --- Timeline rules draw in from the left ---
+		for (const li of document.querySelectorAll<HTMLElement>('.timeline li')) {
+			gsap.fromTo(li, { '--draw': 0 }, { '--draw': 1, duration: 1.4, ease, scrollTrigger: { trigger: li, start: 'top 92%', once: true } });
+		}
+
+		// --- Ambience: backdrop glows travel across the page as you scroll, and breathe ---
+		const glowA = document.querySelector('[data-glow="a"]');
+		const glowB = document.querySelector('[data-glow="b"]');
+		const page = { start: 0, end: 'max', scrub: 1.5 };
+		if (glowA) {
+			gsap.to(glowA, { xPercent: -70, yPercent: 60, ease: 'none', scrollTrigger: page });
+			gsap.to(glowA, { scale: 1.15, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+		}
+		if (glowB) {
+			gsap.to(glowB, { xPercent: 60, yPercent: -45, ease: 'none', scrollTrigger: page });
+			gsap.to(glowB, { scale: 0.85, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+		}
+
+		// --- Outlined section words drift against the scroll ---
+		for (const el of document.querySelectorAll<HTMLElement>('.ghost-word')) {
+			gsap.fromTo(
+				el,
+				{ yPercent: 12 },
+				{ yPercent: -12, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } },
+			);
+		}
+
+		// --- Hero particle field ---
+		const field = document.querySelector<HTMLCanvasElement>('[data-field]');
+		if (field) startField(field);
+		ScrollTrigger.refresh();
+	};
+	const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 600));
+	const afterLoad = () => idle(() => fontsReady.then(ambience));
+	if (document.readyState === 'complete') afterLoad();
+	else addEventListener('load', afterLoad, { once: true });
 
 	fontsReady.then(() => {
 		// --- Hero intro: name rises letter by letter from behind a mask, the rest follows ---
@@ -65,7 +121,7 @@ if (root.classList.contains('motion') && !reduce.matches) {
 		// --- Body content: fade and rise in batches as it scrolls into view ---
 		const fadeTargets = [
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
-			'.card', '.archive li', '.filter', '.timeline li', '.groups > div', '#about .text p',
+			'.card', '.archive li', '.filter', '.timeline li', '.groups dt', '.groups dd p', '#about .text p',
 			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
 		].join(',');
 		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
@@ -190,6 +246,16 @@ if (root.classList.contains('motion') && !reduce.matches) {
 		document.addEventListener('pointerleave', () => ring.classList.remove('is-visible'));
 		const interactive = 'a, button, [role="button"]';
 		document.addEventListener('pointerover', (e) => ring.classList.toggle('is-active', !!(e.target as Element).closest(interactive)));
+
+		// Spotlight: a soft lime glow follows the pointer across project cards.
+		for (const el of document.querySelectorAll<HTMLElement>('.feature article, .card')) {
+			el.addEventListener('pointermove', (e) => {
+				const r = el.getBoundingClientRect();
+				el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+				el.style.setProperty('--my', `${e.clientY - r.top}px`);
+			});
+			el.addEventListener('pointerleave', () => { el.style.removeProperty('--mx'); el.style.removeProperty('--my'); });
+		}
 
 		// Magnetic buttons: pulled toward the pointer, spring back on leave.
 		for (const el of document.querySelectorAll<HTMLElement>('.btn, .filter button, .site-header .theme, .site-header .lang')) {

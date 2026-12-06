@@ -21,6 +21,7 @@ Bilingual personal portfolio. Full plan: `docs/PLAN.md`. Private source material
 - HTML + CSS + JS < 100 KB compressed, JS < 15 KB, fonts on first load < 150 KB
 - Above-the-fold images < 200 KB, total page weight < 1 MB
 - Check on every deploy. Do not merge changes that break the budget.
+- Measuring LCP: Lighthouse's default mobile run simulates slow 4G, not fast 4G. Local LHCI (`npx @lhci/cli autorun`, served from `dist`) skips real network latency. For the budget, test the live site with `--throttling.rttMs=60 --throttling.throughputKbps=9000`. On 2026-12-06 the live LCP was 0.65–0.70 s on fast 4G and 1.58–1.78 s on the default slow 4G.
 
 ## Motion
 - No animation libraries. CSS transitions and native cross-document View Transitions (`@view-transition` in `global.css`, no JS router). A featured card title and its case-study heading share `view-transition-name: case-<slug>`.

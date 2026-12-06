@@ -1,5 +1,9 @@
 @import './tokens.css';
 
+/* Stacking-card dim amount, animated by motion.ts. Not inherited, so animating it restyles
+   only the card and not its whole subtree. */
+@property --dim { syntax: '<number>'; inherits: false; initial-value: 0; }
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 

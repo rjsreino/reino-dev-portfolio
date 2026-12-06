@@ -145,11 +145,21 @@ const cats = (p: CollectionEntry<'projects'>) => p.data.categories.join(' ');
 		.feature article { grid-template-columns: 4rem 1fr 16rem; padding: var(--space-7) var(--space-6); }
 	}
 	.feature article { transition: border-color var(--dur) var(--ease); }
+	/* Stacking cards (motion only). An opaque card plus a page-colored overlay (--dim), so
+	   cards underneath never show through. */
+	.feature article { position: relative; }
+	.feature article::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; background: var(--bg); opacity: var(--dim, 0); pointer-events: none; }
 	@media (min-width: 56rem) and (min-height: 640px) {
 		/* Each card sticks a little lower than the last, so earlier cards peek out like a deck. */
 		:global(html.motion-ready) .feature { position: sticky; top: calc(var(--header-h) + var(--space-6) + var(--i, 0) * 1.5rem); }
-		.feature article { position: relative; transform-origin: center top; }
-		.feature article::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; background: var(--bg); opacity: var(--dim, 0); pointer-events: none; }
+		.feature article { transform-origin: center top; }
+	}
+	@media not ((min-width: 56rem) and (min-height: 640px)) {
+		/* Phones: cards are taller than the screen, so each one sticks by its bottom edge.
+		   You read the whole card, then it holds while the next slides over it.
+		   --h is the card's height, measured by motion.ts; min() keeps short cards below the header. */
+		:global(html.motion-ready) .feature { position: sticky; top: min(calc(var(--header-h) + var(--space-4)), calc(100svh - var(--h, 100svh) - var(--space-4))); }
+		.feature article { transform-origin: center bottom; }
 	}
 	.feature article:hover { border-color: var(--fg); }
 	.index {

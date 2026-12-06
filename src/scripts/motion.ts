@@ -125,6 +125,30 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			}
 		});
 
+		mm.add('(max-width: 55.99rem), (max-height: 639.98px)', () => {
+			// Phones: cards are taller than the screen, so CSS sticks each one by its bottom edge,
+			// which needs its height (--h). Measured on resize only, never per frame.
+			const cards = gsap.utils.toArray<HTMLElement>('.featured .feature');
+			const ro = new ResizeObserver((entries) => {
+				for (const e of entries) (e.target as HTMLElement).style.setProperty('--h', `${(e.target as HTMLElement).offsetHeight}px`);
+			});
+			for (const card of cards) ro.observe(card);
+			cards.forEach((card, i) => {
+				const next = cards[i + 1];
+				if (!next) return;
+				gsap.to(card.querySelector('article'), {
+					scale: 0.95,
+					'--dim': 0.6,
+					ease: 'none',
+					scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true },
+				});
+			});
+			return () => {
+				ro.disconnect();
+				for (const card of cards) card.style.removeProperty('--h');
+			};
+		});
+
 		// --- Marquee bands: loop forever; scrolling speeds them up and sets their direction ---
 		for (const band of document.querySelectorAll<HTMLElement>('[data-marquee]')) {
 			const track = band.querySelector<HTMLElement>('.marquee-track');

@@ -13,8 +13,7 @@
 	"theme": "Toggle light and dark theme",
 	"langLabel": "한국어",
 	"hero": {
-		"role": "Software engineer: mobile, full-stack and applied AI",
-		"route": "JTBC Seoul Marathon"
+		"role": "Software engineer: mobile, full-stack and applied AI"
 	},
 	"footer": {
 		"rights": "All rights reserved."

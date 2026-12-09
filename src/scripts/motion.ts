@@ -199,20 +199,6 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			gsap.fromTo(band, { '--curve': '16vw' }, { '--curve': '2vw', ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 20%', scrub: true } });
 		}
 
-		// --- Hero route: a first stretch draws in after the intro, the rest follows the scroll ---
-		const routeLine = document.querySelector<SVGPathElement>('[data-hero-route]');
-		if (routeLine) {
-			const st = { intro: 0, scroll: 0 };
-			const render = () => { routeLine.style.strokeDashoffset = String(1 - Math.max(st.intro, 0.18 + 0.82 * st.scroll)); };
-			gsap.to(st, { intro: 0.18, duration: 1.4, ease: 'power2.out', delay: 1.2, onUpdate: render });
-			ScrollTrigger.create({
-				trigger: routeLine.closest('.hero-band'),
-				start: 'top top',
-				end: 'bottom 20%',
-				onUpdate: (self) => { st.scroll = self.progress; render(); },
-			});
-		}
-
 		// --- Hand-drawn strokes: the swoosh under the name draws after the intro, each loop around an
 		// outcome number after its count-up. (pathLength=1, so the dash offset runs 1 to 0.)
 		for (const path of document.querySelectorAll<SVGPathElement>('.swoosh path')) {

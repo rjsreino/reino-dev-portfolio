@@ -5,8 +5,7 @@
 #   2. python -I tools/routes/build.py
 #
 # Writes public/routes/lanes.svg (lane lines), public/routes/marks-{en,ko}.svg (5 km bars, numbers,
-# route labels; separate so they can be drawn a little stronger) and src/data/routes.json (the
-# glint paths and the hero route). The SVGs are CSS masks, so their color comes from the theme.
+# route labels; separate so they can be drawn a little stronger) and src/data/routes.json (the glint paths). The SVGs are CSS masks, so their color comes from the theme.
 import json, math, os
 from shapely.geometry import LineString, Point, box
 from shapely import affinity
@@ -83,7 +82,7 @@ for n, sc, ang, cx, cy in BANDS:
 head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">'
 os.makedirs(os.path.join(ROOT, "public", "routes"), exist_ok=True)
 open(os.path.join(ROOT, "public", "routes", "lanes.svg"), "w", encoding="utf-8").write(
-    head + f'<path d="{"".join(lanes)}" fill="none" stroke="#000" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>')
+    head + f'<path d="{"".join(lanes)}" fill="none" stroke="#000" stroke-width="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>')
 for lang in ("en", "ko"):
     defs = "".join(f'<path id="l{i}" d="{d}"/>' for i, (_, d) in enumerate(label_paths))
     labels = "".join(f'<text class="l"><textPath href="#l{i}">{LABELS[lang][n]}</textPath></text>' for i, (n, _) in enumerate(label_paths))
@@ -93,14 +92,6 @@ for lang in ("en", "ko"):
         f'<path d="{"".join(ticks)}" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
         f'{"".join(numbers)}{labels}</svg>')
 
-# Hero: the marathon alone, as an open band of four lane lines around a centerline to draw
-h = route("marathon"); hl = []
-for k in (-13.5, -4.5, 4.5, 13.5):
-    g = h.offset_curve(k, join_style="round", quad_segs=6)
-    for s in (g.geoms if hasattr(g, "geoms") else [g]):
-        if s.length > 30: hl.append(fmt(s.simplify(0.8).coords))
-x0, y0, x1, y1 = h.bounds
-data = {"glint": glint, "hero": {"viewBox": f"{x0 - 40:.0f} {y0 - 40:.0f} {x1 - x0 + 80:.0f} {y1 - y0 + 80:.0f}",
-        "center": fmt(h.simplify(1.5).coords), "lanes": "".join(hl)}}
+data = {"glint": glint}
 json.dump(data, open(os.path.join(ROOT, "src", "data", "routes.json"), "w"), separators=(",", ":"))
 print("bands", len(BANDS), "labels", len(label_paths), "ticks", len(ticks))

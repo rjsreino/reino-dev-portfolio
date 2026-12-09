@@ -1,7 +1,6 @@
 ---
 import type { Profile } from '../../data/profile';
 import { strings, type Locale } from '../../i18n/utils';
-import routes from '../../data/routes.json';
 
 interface Props { profile: Profile; locale: Locale; resume?: { url: string; label: string } }
 const { profile, locale, resume } = Astro.props;
@@ -20,30 +19,10 @@ const t = strings[locale].home;
 		<a class="btn ghost" href="#contact">{t.contactCta}</a>
 	</div>
 	</div>
-	<!-- My JTBC Seoul Marathon route (privacy-trimmed). motion.ts draws the lime line as you scroll;
-	     without JS or with reduced motion it is simply drawn. -->
-	<figure class="route" aria-hidden="true">
-		<svg viewBox={routes.hero.viewBox} focusable="false">
-			<path class="route-lanes" d={routes.hero.lanes} />
-			<path class="route-line" d={routes.hero.center} pathLength="1" data-hero-route />
-		</svg>
-		<figcaption>{strings[locale].hero.route} · <b>42.195 km</b></figcaption>
-	</figure>
 </section>
 
 <style>
 	.hero-band { position: relative; overflow: clip; }
-	/* Route: the empty right side on wide screens, its own block under the buttons on phones. */
-	.route { margin: 0 auto var(--space-7); width: min(86%, 26rem); pointer-events: none; }
-	.route svg { display: block; width: 100%; height: auto; overflow: visible; }
-	.route-lanes { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: 0.45; vector-effect: non-scaling-stroke; }
-	.route-line { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
-	figcaption { margin-top: var(--space-3); text-align: center; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-	figcaption b { color: var(--fg); }
-	@media (min-width: 56rem) {
-		.route { position: absolute; right: max(var(--gutter), calc((100% - var(--max-width)) / 2)); bottom: var(--space-8); width: min(26vw, 24rem); margin: 0; }
-		figcaption { text-align: right; }
-	}
 	.hero { position: relative; padding-block: var(--space-8); }
 	h1 { max-width: 12ch; }
 	/* Hand-drawn lime swoosh under the name; motion.ts draws it in after the intro. */

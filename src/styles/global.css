@@ -186,6 +186,9 @@ html.motion-ready .btn:hover { transform: none; }
 .wipe-line { position: relative; width: fit-content; }
 .wipe-block { position: absolute; inset: 0.08em -0.12em; background: var(--wipe); transform: scaleX(0); visibility: hidden; pointer-events: none; }
 
+/* Typed labels (motion.ts): the newest letter is a solid block until the next one appears. */
+.type-head { background: var(--wipe); color: transparent; }
+
 /* Text roll (motion.ts, mouse only): letters slide up one line, the text-shadow copy rolls in. */
 .roll-chars { display: inline-block; overflow: clip; vertical-align: top; }
 .roll-chars > span {

@@ -136,6 +136,23 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			});
 		}
 
+		// --- Small labels (dates, meta labels) type themselves out, a block running just ahead ---
+		const labels = document.querySelectorAll<HTMLElement>('.timeline .when, .feature .meta dt, .archive .a-year, .card > p.muted.small:first-of-type');
+		for (const el of labels) {
+			const { chars } = SplitText.create(el, { type: 'words,chars' });
+			gsap.set(chars, { autoAlpha: 0 });
+			const step = Math.min(0.035, 0.6 / chars.length);
+			const tl = gsap.timeline({ delay: 0.35, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+			chars.forEach((c, i) => {
+				tl.call(() => {
+					gsap.set(c, { autoAlpha: 1 });
+					c.classList.add('type-head');
+					chars[i - 1]?.classList.remove('type-head');
+				}, [], i * step);
+			});
+			tl.call(() => chars[chars.length - 1]?.classList.remove('type-head'), [], chars.length * step + 0.08);
+		}
+
 		// --- Body content: fade and rise in batches as it scrolls into view ---
 		const fadeTargets = [
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',

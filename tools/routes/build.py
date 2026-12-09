@@ -5,7 +5,7 @@
 #   2. python -I tools/routes/build.py
 #
 # Writes public/routes/lanes.svg (lane lines), public/routes/marks-{en,ko}.svg (5 km bars, numbers,
-# route labels; separate so they can be drawn a little stronger) and src/data/routes.json (the glint paths). The SVGs are CSS masks, so their color comes from the theme.
+# route labels; separate so they can be drawn a little stronger). The SVGs are CSS masks, so their color comes from the theme.
 import json, math, os
 from shapely.geometry import LineString, Point, box
 from shapely import affinity
@@ -21,7 +21,7 @@ LABELS = {
     "ko": {"marathon": "JTBC 서울마라톤 · 42.195 KM", "hanriver": "한강 장거리 런 · 32.1 KM"},
 }
 FONTS = {"en": "Arial,Helvetica,sans-serif", "ko": "'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"}
-# (route, scale, rotation, centre x, centre y); the first two bands carry labels, markers and the glint
+# (route, scale, rotation, centre x, centre y); the large bands carry labels and markers
 BANDS = [("marathon", 1.5, 8, 900, 420), ("hanriver", 1.9, -14, 600, 790), ("hanriver", 1.15, 168, 1300, 140),
          ("marathon", 0.8, 200, 250, 230), ("hanriver", 1.0, 40, 1350, 880)]
 
@@ -44,7 +44,7 @@ def placer(n, sc, ang, cx, cy):
         return affinity.translate(affinity.rotate(g, ang, origin=(0, 0)), cx, cy)
     return f
 
-lanes, ticks, numbers, glint = [], [], [], []
+lanes, ticks, numbers = [], [], []
 label_paths = []  # (route, d) per labelled band
 for n, sc, ang, cx, cy in BANDS:
     f = placer(n, sc, ang, cx, cy)
@@ -54,7 +54,6 @@ for n, sc, ang, cx, cy in BANDS:
         for g in (b.geoms if hasattr(b, "geoms") else [b]):
             if g.length > 10: lanes.append(fmt(g.simplify(1.0).coords))
     if sc < 1.1: continue  # small, tangled bands: lanes only
-    glint.append(fmt(line.simplify(2).coords))
     for k, x, y in R[n]["marks"]:
         if k % 5: continue
         s = line.project(f(Point(x, y)))
@@ -92,6 +91,4 @@ for lang in ("en", "ko"):
         f'<path d="{"".join(ticks)}" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
         f'{"".join(numbers)}{labels}</svg>')
 
-data = {"glint": glint}
-json.dump(data, open(os.path.join(ROOT, "src", "data", "routes.json"), "w"), separators=(",", ":"))
 print("bands", len(BANDS), "labels", len(label_paths), "ticks", len(ticks))

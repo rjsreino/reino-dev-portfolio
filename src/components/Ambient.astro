@@ -5,7 +5,6 @@
 // Pure CSS, so it shows without JS too; motion.ts drifts the map and glows with the scroll.
 // Gradients rather than filter: blur, so the layer stays cheap to paint on phones.
 import { getLocale } from '../i18n/utils';
-import routes from '../data/routes.json';
 const locale = getLocale(Astro.url.pathname);
 ---
 
@@ -13,13 +12,7 @@ const locale = getLocale(Astro.url.pathname);
 	<div class="glow glow-a" data-glow="a"></div>
 	<div class="glow glow-b" data-glow="b"></div>
 	<div class="route-map" data-route-map>
-		<!-- Lane lines. The glint (a short lime light running along two bands) lives inside, so the
-		     lane mask clips it to the lines; it only runs once motion.ts is ready. -->
-		<div class="lanes">
-			<svg class="glint" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-				{routes.glint.map((d) => <path d={d} pathLength="1" />)}
-			</svg>
-		</div>
+		<div class="lanes"></div>
 		<!-- 5 km bars, numbers and route labels, a little stronger than the lanes -->
 		<div class="marks" style={`--marks: url(/routes/marks-${locale}.svg)`}></div>
 	</div>
@@ -58,22 +51,6 @@ const locale = getLocale(Astro.url.pathname);
 	.lanes, .marks { position: absolute; inset: 0; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: cover; mask-size: cover; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 	.lanes { background: var(--route); -webkit-mask-image: url(/routes/lanes.svg); mask-image: url(/routes/lanes.svg); }
 	.marks { background: var(--route-strong); -webkit-mask-image: var(--marks); mask-image: var(--marks); }
-	.glint { position: absolute; inset: 0; width: 100%; height: 100%; }
-	.glint path { fill: none; stroke: var(--accent); stroke-width: 90; stroke-linecap: round; stroke-dasharray: 0.018 1.2; stroke-dashoffset: 0.018; }
-	/* Desktop with a mouse only: on phones, repainting the full-screen masked layer costs frames. */
-	.glint { display: none; }
-	@media (min-width: 56rem) and (hover: hover) and (pointer: fine) {
-		.glint { display: block; }
-		:global(html.motion-ready) .glint path { animation: glint 14s linear infinite; }
-		:global(html.motion-ready) .glint path:nth-child(2) { animation-duration: 18s; animation-delay: -7s; }
-		:global(html.motion-ready) .glint path:nth-child(3) { animation-duration: 23s; animation-delay: -15s; }
-	}
-	/* One short light (gap longer than the path) enters before the start and leaves past the end, then
-	   loops straight round: it never parks on the route ends, which sit near the hero. */
-	@keyframes glint {
-		from { stroke-dashoffset: 0.018; }
-		to { stroke-dashoffset: -1; }
-	}
 	/* Static grain: SVG fractal noise, tiled. Breaks up banding in the gradients. */
 	.grain {
 		position: absolute;

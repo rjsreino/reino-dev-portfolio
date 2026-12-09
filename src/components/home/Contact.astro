@@ -7,85 +7,33 @@ const { profile, locale, resume } = Astro.props;
 const t = strings[locale];
 ---
 
-<section class="section contact" id="contact" aria-labelledby="contact-h">
+<section class="section" id="contact" aria-labelledby="contact-h">
+	<span class="ghost-word" aria-hidden="true">{t.nav.contact}</span>
+	<div class="blobs" aria-hidden="true"><span></span><span></span></div>
 	<div class="wrap">
-		<!-- Closing panel: always dark, with a folder tab holding the heading, floating on a lime halo.
-		     motion.ts lifts it into place as it scrolls in; static without JS. -->
-		<div class="panel" data-panel>
-			<h2 id="contact-h" class="tab">{t.nav.contact}</h2>
-			<div class="ghost-clip" aria-hidden="true"><span class="ghost-word">{t.nav.contact}</span></div>
-			<p class="lead">{t.home.contactLead}</p>
-			<p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-			<ul class="links">
-				<li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> {t.newTab}</span></a></li>
-				<li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> {t.newTab}</span></a></li>
-				{resume && <li><a href={resume.url} download>{resume.label}</a></li>}
-			</ul>
-		</div>
+		<h2 id="contact-h">{t.nav.contact}</h2>
+		<p class="lead">{t.home.contactLead}</p>
+		<p class="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+		<ul class="links">
+			<li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> {t.newTab}</span></a></li>
+			<li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> {t.newTab}</span></a></li>
+			{resume && <li><a href={resume.url} download>{resume.label}</a></li>}
+		</ul>
 	</div>
 </section>
 
 <style>
-	.contact { border-top: 0; padding-top: calc(var(--space-8) + var(--space-6)); overflow-x: clip; }
-	.panel {
-		/* Local dark palette, the same in both themes */
-		--bg: var(--panel);
-		--fg: #f5f5f2;
-		--muted: #a8a8a0;
-		--border: #2e2f2a;
-		--accent-line: var(--accent);
-		--wipe: var(--accent);
-		--ghost-stroke: #2f312a;
-		--tab-r: 1.25rem;
-		position: relative;
-		isolation: isolate;
-		padding: var(--space-7) clamp(var(--space-5), 5vw, var(--space-8)) var(--space-8);
-		border-radius: 0 var(--tab-r) var(--tab-r) var(--tab-r);
-		background: var(--bg);
-		color: var(--fg);
-		transform-origin: center bottom;
+	/* Closing glow: two soft lime blobs slowly orbit at the bottom right (transform-only CSS
+	   animation; the global reduced-motion rule stops it). */
+	.blobs { position: absolute; z-index: -1; right: -10vmax; bottom: -30vmax; width: 70vmax; aspect-ratio: 1; pointer-events: none; }
+	.blobs span { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, var(--glow-1), transparent); animation: orbit 22s linear infinite; }
+	.blobs span:last-child { inset: 15% -10% -5% 25%; background: radial-gradient(closest-side, var(--glow-2), transparent); animation-duration: 30s; animation-direction: reverse; }
+	@keyframes orbit {
+		from { transform: rotate(0turn) translateX(6%) scale(1, 0.85); }
+		to { transform: rotate(1turn) translateX(6%) scale(1, 0.85); }
 	}
-	/* Lime halo behind the panel */
-	.panel::before {
-		content: '';
-		position: absolute;
-		z-index: -3;
-		inset: -18% -12% -30%;
-		background: radial-gradient(closest-side, rgb(198 244 50 / 0.55), rgb(198 244 50 / 0.18) 55%, transparent);
-		pointer-events: none;
-	}
-	.panel::after {
-		/* Panel face above the halo; the outlined word (z -1) sits on it, under the text */
-		content: '';
-		position: absolute;
-		z-index: -2;
-		inset: 0;
-		border-radius: inherit;
-		background: var(--bg);
-	}
-	/* Folder tab: sits on the panel's top-left edge, with an inverted corner where it meets the top. */
-	.tab {
-		position: absolute;
-		left: 0;
-		bottom: calc(100% - 1px);
-		margin: 0;
-		padding: var(--space-4) clamp(var(--space-5), 5vw, var(--space-8)) var(--space-2);
-		border-radius: var(--tab-r) var(--tab-r) 0 0;
-		background: var(--bg);
-	}
-	.tab::after {
-		content: '';
-		position: absolute;
-		left: 100%;
-		bottom: 0;
-		width: var(--tab-r);
-		height: var(--tab-r);
-		background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - 0.5px), var(--bg) var(--tab-r));
-	}
-	.ghost-clip { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-	@media (max-width: 40rem) { .ghost-clip { display: none; } }
 	.lead { color: var(--muted); }
-	.mail { font-size: clamp(1.6rem, 1rem + 3vw, 3.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; overflow-wrap: anywhere; margin-block: var(--space-5); }
+	.mail { font-size: var(--text-h3); font-weight: 800; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 	.links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); list-style: none; margin: var(--space-5) 0 0; padding: 0; font-weight: 600; }
 	.links a { display: inline-block; padding-block: var(--space-2); }
 </style>

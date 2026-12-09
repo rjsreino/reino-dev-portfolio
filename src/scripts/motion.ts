@@ -203,11 +203,6 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			gsap.fromTo(band, { '--curve': '16vw' }, { '--curve': '2vw', ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 20%', scrub: true } });
 		}
 
-		// --- Contact panel rises and settles into place as it scrolls in ---
-		for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
-			gsap.fromTo(panel, { y: 90, scale: 0.94 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 45%', scrub: true } });
-		}
-
 		// --- Hand-drawn strokes: the swoosh under the name draws after the intro, each loop around an
 		// outcome number after its count-up. (pathLength=1, so the dash offset runs 1 to 0.)
 		for (const path of document.querySelectorAll<SVGPathElement>('.swoosh path')) {

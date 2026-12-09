@@ -127,7 +127,7 @@ a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
 	--ghost-stroke: #2f312a;
 	--curve: clamp(1.5rem, 5vw, 5rem);
 	margin-block: var(--space-6);
-	padding-block: calc(var(--space-8) + var(--curve) * 0.5);
+	padding-block: calc(var(--space-8) + clamp(0.75rem, 2.5vw, 2.5rem)); /* fixed: must not follow the animated --curve, or trigger positions go stale */
 	border-top: 0;
 	border-radius: 50% / var(--curve);
 	background: var(--bg);

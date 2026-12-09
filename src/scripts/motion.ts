@@ -17,7 +17,8 @@ if (root.classList.contains('motion') && !reduce.matches) {
 	const ease = 'expo.out';
 
 	// --- Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync ---
-	const lenis = new Lenis({ anchors: { offset: -72 }, lerp: 0.1 });
+	// anchors: true, not an offset: scroll-padding-top (global.css) already clears the sticky header.
+	const lenis = new Lenis({ anchors: true, lerp: 0.1 });
 	lenis.on('scroll', ScrollTrigger.update);
 	gsap.ticker.add((t) => lenis.raf(t * 1000));
 	gsap.ticker.lagSmoothing(0);

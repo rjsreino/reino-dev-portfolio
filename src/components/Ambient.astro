@@ -1,5 +1,6 @@
 ---
-// Fixed, decorative backdrop (animations branch): two soft lime glows and a film grain.
+// Fixed, decorative backdrop (animations branch): two soft lime glows, a topographic contour map
+// (public/topo.svg, generated from a seeded random terrain) and a film grain.
 // Pure CSS, so it shows without JS too; motion.ts only drifts the glows with the scroll.
 // Gradients rather than filter: blur, so the layer stays cheap to paint on phones.
 ---
@@ -7,6 +8,7 @@
 <div class="ambient" aria-hidden="true">
 	<div class="glow glow-a" data-glow="a"></div>
 	<div class="glow glow-b" data-glow="b"></div>
+	<div class="topo" data-topo></div>
 	<div class="grain"></div>
 </div>
 
@@ -35,6 +37,16 @@
 		bottom: -38vmax;
 		left: -30vmax;
 		background: radial-gradient(closest-side, var(--glow-2), transparent);
+	}
+	/* Contour lines: the SVG is a mask, so their color follows the theme (--topo). Taller than the
+	   viewport so motion.ts can drift it with the scroll. */
+	.topo {
+		position: absolute;
+		inset: -12% 0;
+		background: var(--topo);
+		-webkit-mask: url(/topo.svg) center / cover no-repeat;
+		mask: url(/topo.svg) center / cover no-repeat;
+		will-change: transform;
 	}
 	/* Static grain: SVG fractal noise, tiled. Breaks up banding in the gradients. */
 	.grain {

@@ -21,6 +21,7 @@
 	--glow-1: rgb(198 244 50 / 0.3);
 	--glow-2: rgb(170 225 30 / 0.2);
 	--grain-opacity: 0.05;
+	--topo: rgb(79 110 0 / 0.13);
 	--particle: 79 110 0;
 	--ghost-stroke: #cfcfc6;
 	--spot: rgb(198 244 50 / 0.28);
@@ -69,6 +70,8 @@
 		--glow-1: rgb(198 244 50 / 0.12);
 		--glow-2: rgb(110 150 10 / 0.16);
 		--grain-opacity: 0.07;
+	--topo: rgb(198 244 50 / 0.06);
+		--topo: rgb(198 244 50 / 0.06);
 		--particle: 198 244 50;
 		--ghost-stroke: #34343a;
 		--spot: rgb(198 244 50 / 0.07);

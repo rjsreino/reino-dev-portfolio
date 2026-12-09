@@ -63,6 +63,10 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			gsap.to(glowB, { scale: 0.85, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 		}
 
+		// --- Contour map drifts up slowly over the whole page ---
+		const topo = document.querySelector('[data-topo]');
+		if (topo) gsap.to(topo, { yPercent: -9, ease: 'none', scrollTrigger: page });
+
 		// --- Outlined section words drift against the scroll ---
 		for (const el of document.querySelectorAll<HTMLElement>('.ghost-word')) {
 			gsap.fromTo(

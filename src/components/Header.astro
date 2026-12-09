@@ -33,7 +33,7 @@ const links = [
 	</div>
 	<!-- Phone menu (motion-independent; needs JS). Without JS the inline nav row stays instead. -->
 	<div class="menu" id="site-menu" data-menu>
-		<nav aria-label={t.nav.label}>
+		<nav aria-label={t.nav.label} tabindex="-1">
 			<ol>
 				{links.map(([id, label], i) => <li style={`--i: ${i}`}><a href={`${home}#${id}`} data-menu-link><span class="menu-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{label}</a></li>)}
 			</ol>
@@ -58,7 +58,8 @@ const links = [
 			root.classList.toggle('menu-open', open);
 			for (const el of outside()) el.inert = open;
 			document.dispatchEvent(new CustomEvent('menu:toggle', { detail: open }));
-			if (open) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+			// Focus the panel's nav (no ring on tap); the next Tab reaches the first link.
+			if (open) menu.querySelector<HTMLElement>('nav')?.focus({ preventScroll: true });
 			else if (focusBack) btn.focus({ preventScroll: true });
 		};
 		btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
@@ -163,6 +164,7 @@ const links = [
 		.is-open .lang, .is-open .theme, .is-open .brand { color: #f5f5f2; }
 		:global(html.menu-open) { overflow: hidden; }
 	}
+	.menu nav:focus { outline: none; }
 	.menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 	.menu li { opacity: 0; transform: translateY(1.5rem); transition: opacity 300ms var(--ease), transform 450ms var(--ease); }
 	.is-open .menu li { opacity: 1; transform: none; transition-delay: calc(380ms + var(--i) * 60ms); }

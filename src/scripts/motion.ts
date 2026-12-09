@@ -168,6 +168,11 @@ if (root.classList.contains('motion') && !reduce.matches) {
 				}),
 		});
 
+		// --- Dark band: its curved edges flatten as it scrolls up to fill the screen ---
+		for (const band of document.querySelectorAll<HTMLElement>('[data-band]')) {
+			gsap.fromTo(band, { '--curve': '16vw' }, { '--curve': '2vw', ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 20%', scrub: true } });
+		}
+
 		// --- Contact panel rises and settles into place as it scrolls in ---
 		for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
 			gsap.fromTo(panel, { y: 90, scale: 0.94 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 45%', scrub: true } });

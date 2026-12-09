@@ -115,6 +115,26 @@ a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
 .section { padding-block: var(--space-8); border-top: 1px solid var(--border); }
 .section h2 { margin-bottom: var(--space-5); }
 
+/* Dark band (animations branch): one section turns into an always-dark panel whose top and bottom
+   edges curve like a lens. motion.ts flattens the curve (--curve) as the band fills the screen. */
+.dark-band {
+	--bg: var(--panel);
+	--fg: #f5f5f2;
+	--muted: #a8a8a0;
+	--border: #2e2f2a;
+	--accent-line: var(--accent);
+	--wipe: var(--accent);
+	--ghost-stroke: #2f312a;
+	--curve: clamp(1.5rem, 5vw, 5rem);
+	margin-block: var(--space-6);
+	padding-block: calc(var(--space-8) + var(--curve) * 0.5);
+	border-top: 0;
+	border-radius: 50% / var(--curve);
+	background: var(--bg);
+	color: var(--fg);
+}
+.dark-band + .section { border-top: 0; }
+
 /* Giant outlined section word running down the empty right edge (decorative, aria-hidden).
    Vertical, so it never crosses the text. Static without JS; motion.ts drifts it with the scroll. */
 .section:has(> .ghost-word) { position: relative; isolation: isolate; overflow: clip; }

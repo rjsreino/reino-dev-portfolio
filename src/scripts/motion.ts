@@ -6,7 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { startField } from './field';
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -109,9 +108,9 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			gsap.to(glowB, { scale: 0.85, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 		}
 
-		// --- Contour map drifts up slowly over the whole page ---
-		const topo = document.querySelector('[data-topo]');
-		if (topo) gsap.to(topo, { yPercent: -9, ease: 'none', scrollTrigger: page });
+		// --- Route map drifts up slowly over the whole page ---
+		const map = document.querySelector('[data-route-map]');
+		if (map) gsap.to(map, { yPercent: -9, ease: 'none', scrollTrigger: page });
 
 		// --- Outlined section words drift against the scroll ---
 		for (const el of document.querySelectorAll<HTMLElement>('.ghost-word')) {
@@ -122,9 +121,6 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			);
 		}
 
-		// --- Hero particle field ---
-		const field = document.querySelector<HTMLCanvasElement>('[data-field]');
-		if (field) startField(field);
 		ScrollTrigger.refresh();
 	};
 	const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 600));
@@ -201,6 +197,20 @@ if (root.classList.contains('motion') && !reduce.matches) {
 		// --- Dark band: its curved edges flatten as it scrolls up to fill the screen ---
 		for (const band of document.querySelectorAll<HTMLElement>('[data-band]')) {
 			gsap.fromTo(band, { '--curve': '16vw' }, { '--curve': '2vw', ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 20%', scrub: true } });
+		}
+
+		// --- Hero route: a first stretch draws in after the intro, the rest follows the scroll ---
+		const routeLine = document.querySelector<SVGPathElement>('[data-hero-route]');
+		if (routeLine) {
+			const st = { intro: 0, scroll: 0 };
+			const render = () => { routeLine.style.strokeDashoffset = String(1 - Math.max(st.intro, 0.18 + 0.82 * st.scroll)); };
+			gsap.to(st, { intro: 0.18, duration: 1.4, ease: 'power2.out', delay: 1.2, onUpdate: render });
+			ScrollTrigger.create({
+				trigger: routeLine.closest('.hero-band'),
+				start: 'top top',
+				end: 'bottom 20%',
+				onUpdate: (self) => { st.scroll = self.progress; render(); },
+			});
 		}
 
 		// --- Hand-drawn strokes: the swoosh under the name draws after the intro, each loop around an

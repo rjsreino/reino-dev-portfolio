@@ -159,6 +159,8 @@ a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
 
 /* Motion layer (animations branch) */
 html.motion [data-hero] > * { visibility: hidden; }
+/* The hero route starts undrawn while motion is on (motion.ts draws it); fully drawn otherwise. */
+html.motion [data-hero-route] { stroke-dashoffset: 1; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }

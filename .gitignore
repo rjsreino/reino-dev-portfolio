@@ -29,3 +29,6 @@ pnpm-debug.log*
 
 # private source material, never commit
 docs/CONTENT.md
+
+# raw GPS tracks (private: home start/end points) - only trimmed shapes in tools/routes/shapes are committed
+*.gpx

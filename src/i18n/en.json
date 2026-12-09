@@ -6,7 +6,9 @@
 		"experience": "Experience",
 		"skills": "Skills",
 		"contact": "Contact",
-		"label": "Main"
+		"label": "Main",
+		"menu": "Menu",
+		"close": "Close"
 	},
 	"theme": "Toggle light and dark theme",
 	"langLabel": "한국어",

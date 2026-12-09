@@ -24,6 +24,8 @@ if (root.classList.contains('motion') && !reduce.matches) {
 
 	// Layout changes (project filter) need fresh trigger positions.
 	document.addEventListener('layoutchange', () => ScrollTrigger.refresh());
+	// The phone menu locks the page while open.
+	document.addEventListener('menu:toggle', (e) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start()));
 
 	const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
 

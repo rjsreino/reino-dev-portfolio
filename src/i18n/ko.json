@@ -6,7 +6,9 @@
 		"experience": "경력",
 		"skills": "기술",
 		"contact": "연락",
-		"label": "주 메뉴"
+		"label": "주 메뉴",
+		"menu": "메뉴",
+		"close": "닫기"
 	},
 	"theme": "라이트/다크 테마 전환",
 	"langLabel": "EN",

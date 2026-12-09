@@ -22,13 +22,52 @@ const links = [
 			</ul>
 		</nav>
 		<div class="tools">
+			<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" data-menu-btn data-label-open={t.nav.menu} data-label-close={t.nav.close}>
+				<span class="menu-label">{t.nav.menu}</span><span class="menu-icon" aria-hidden="true"></span>
+			</button>
 			<a class="lang" href={other} hreflang={locale === 'ko' ? 'en' : 'ko'} lang={locale === 'ko' ? 'en' : 'ko'}>{t.langLabel}</a>
 			<button type="button" class="theme" data-theme-toggle aria-label={t.theme}>
 				<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
 			</button>
 		</div>
 	</div>
+	<!-- Phone menu (motion-independent; needs JS). Without JS the inline nav row stays instead. -->
+	<div class="menu" id="site-menu" data-menu>
+		<nav aria-label={t.nav.label}>
+			<ol>
+				{links.map(([id, label], i) => <li style={`--i: ${i}`}><a href={`${home}#${id}`} data-menu-link><span class="menu-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{label}</a></li>)}
+			</ol>
+		</nav>
+	</div>
 </header>
+
+<script>
+	// Phone menu (~1 KB). Marks <html> so CSS swaps the inline nav row for the Menu button.
+	const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+	const menu = document.querySelector<HTMLElement>('[data-menu]');
+	const header = document.querySelector<HTMLElement>('.site-header');
+	if (btn && menu && header) {
+		const root = document.documentElement;
+		root.classList.add('menu-ready');
+		const label = btn.querySelector('.menu-label');
+		const outside = () => [...document.querySelectorAll<HTMLElement>('body > :not(.site-header)')];
+		const set = (open: boolean, focusBack = true) => {
+			btn.setAttribute('aria-expanded', String(open));
+			if (label) label.textContent = (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '';
+			header.classList.toggle('is-open', open);
+			root.classList.toggle('menu-open', open);
+			for (const el of outside()) el.inert = open;
+			document.dispatchEvent(new CustomEvent('menu:toggle', { detail: open }));
+			if (open) menu.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+			else if (focusBack) btn.focus({ preventScroll: true });
+		};
+		btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+		document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) set(false); });
+		for (const a of menu.querySelectorAll('[data-menu-link]')) a.addEventListener('click', () => set(false, false));
+		// Leaving the phone layout closes it.
+		matchMedia('(min-width: 40.01rem)').addEventListener('change', (e) => { if (e.matches) set(false, false); });
+	}
+</script>
 
 <style>
 	.site-header {
@@ -82,10 +121,49 @@ const links = [
 		color: inherit;
 		cursor: pointer;
 	}
-	/* Small screens: brand + tools on row one, nav on row two */
+	/* Small screens: brand + tools on row one, nav on row two (the no-JS layout) */
 	@media (max-width: 40rem) {
 		.brand { order: 1; }
 		.tools { order: 2; }
-		nav { order: 3; width: 100%; }
+		.bar > nav { order: 3; width: 100%; }
 	}
+
+	/* Phone menu. With JS on phones the nav row gives way to a Menu button that drops an always-dark
+	   panel with a curved bottom edge; links slide in one after another. */
+	.menu-btn { display: none; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding: 0 var(--space-2); border: 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+	.menu-icon { position: relative; width: 1.25rem; height: 2px; background: currentColor; transition: background-color 200ms var(--ease); }
+	.menu-icon::before, .menu-icon::after { content: ''; position: absolute; left: 0; width: 100%; height: 2px; background: currentColor; transition: transform 300ms var(--ease); }
+	.menu-icon::before { transform: translateY(-6px); }
+	.menu-icon::after { transform: translateY(6px); }
+	.is-open .menu-icon { background-color: transparent; }
+	.is-open .menu-icon::before { transform: rotate(45deg); }
+	.is-open .menu-icon::after { transform: rotate(-45deg); }
+	.menu { display: none; }
+	@media (max-width: 40rem) {
+		:global(html.menu-ready) .bar > nav { display: none; }
+		:global(html.menu-ready) .menu-btn { display: inline-flex; }
+		:global(html.menu-ready) .menu {
+			display: block;
+			position: fixed;
+			z-index: -1;
+			inset: 0 0 auto;
+			min-height: 86svh;
+			padding: calc(var(--header-h) + var(--space-7)) var(--gutter) var(--space-8);
+			border-radius: 0 0 50% 50% / 0 0 2.5rem 2.5rem;
+			background: var(--panel);
+			color: #f5f5f2;
+			transform: translateY(-102%);
+			visibility: hidden;
+			transition: transform 550ms cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 550ms;
+		}
+		.is-open .menu { transform: none; visibility: visible; transition: transform 550ms cubic-bezier(0.7, 0, 0.2, 1); }
+		.is-open { border-bottom-color: transparent; background: transparent; color: #f5f5f2; }
+		.is-open .lang, .is-open .theme, .is-open .brand { color: #f5f5f2; }
+		:global(html.menu-open) { overflow: hidden; }
+	}
+	.menu ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+	.menu li { opacity: 0; transform: translateY(1.5rem); transition: opacity 300ms var(--ease), transform 450ms var(--ease); }
+	.is-open .menu li { opacity: 1; transform: none; transition-delay: calc(200ms + var(--i) * 60ms); }
+	.menu a { display: flex; align-items: baseline; gap: var(--space-3); padding-block: var(--space-2); font-size: clamp(2.25rem, 11vw, 3.25rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; text-decoration: none; }
+	.menu-num { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
 </style>

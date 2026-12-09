@@ -178,8 +178,17 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			gsap.fromTo(panel, { y: 90, scale: 0.94 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 45%', scrub: true } });
 		}
 
+		// --- Hand-drawn strokes: the swoosh under the name draws after the intro, each loop around an
+		// outcome number after its count-up. (pathLength=1, so the dash offset runs 1 to 0.)
+		for (const path of document.querySelectorAll<SVGPathElement>('.swoosh path')) {
+			gsap.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', delay: 1.1 });
+		}
+		for (const path of document.querySelectorAll<SVGPathElement>('.loop path')) {
+			gsap.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', delay: 0.9, scrollTrigger: { trigger: path.closest('.outcome'), start: 'top 90%', once: true } });
+		}
+
 		// --- Outcome numbers count up (each number in "40–50", "100+" counts separately) ---
-		for (const el of document.querySelectorAll<HTMLElement>('.outcome .value')) {
+		for (const el of document.querySelectorAll<HTMLElement>('.outcome .num')) {
 			const text = el.textContent ?? '';
 			const parts = text.split(/(\d+)/);
 			const nums = parts.map((p) => (/^\d+$/.test(p) ? Number(p) : null));

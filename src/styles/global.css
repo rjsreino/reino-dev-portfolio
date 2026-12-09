@@ -162,6 +162,10 @@ html.motion-ready .btn:hover { transform: none; }
 .cursor-ring.is-visible { opacity: 1; }
 .cursor-ring.is-active { width: 3.75rem; height: 3.75rem; background: var(--accent); border-color: var(--accent); }
 
+/* Block wipe (motion.ts): split lines hug their text so each block is as wide as its line. */
+.wipe-line { position: relative; width: fit-content; }
+.wipe-block { position: absolute; inset: 0.08em -0.12em; background: var(--wipe); transform: scaleX(0); visibility: hidden; pointer-events: none; }
+
 /* Text roll (motion.ts, mouse only): letters slide up one line, the text-shadow copy rolls in. */
 .roll-chars { display: inline-block; overflow: clip; vertical-align: top; }
 .roll-chars > span {

@@ -100,21 +100,35 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			if (rest.length) tl.from(rest, { y: 28, autoAlpha: 0, duration: 1, stagger: 0.09 }, 0.35);
 		}
 
-		// --- Headings: lines slide up from a mask when they enter the viewport ---
-		const headings = document.querySelectorAll<HTMLElement>('main h2, .feature h3, .sub, .prose h3');
+		// --- Headings: block wipe. A block grows across each line from the left, the text appears
+		// under it, then the block pulls away to the right, line after line (dark on light, lime on dark).
+		const headings = document.querySelectorAll<HTMLElement>('main h2, .feature h3, .sub, .prose h3, #contact .mail');
 		for (const el of headings) {
 			SplitText.create(el, {
 				type: 'lines',
-				mask: 'lines',
+				linesClass: 'wipe-line',
 				autoSplit: true,
-				onSplit: (self) =>
-					gsap.from(self.lines, {
-						yPercent: 110,
-						duration: 1.1,
-						stagger: 0.08,
-						ease,
-						scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-					}),
+				onSplit: (self) => {
+					const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+					self.lines.forEach((line, i) => {
+						const text = document.createElement('span');
+						text.className = 'wipe-text';
+						text.append(...line.childNodes);
+						const block = document.createElement('span');
+						block.className = 'wipe-block';
+						block.setAttribute('aria-hidden', 'true');
+						line.append(text, block);
+						gsap.set(text, { autoAlpha: 0 });
+						const t = i * 0.1;
+						// Hidden while idle: a zero-width composited layer can still paint as a 1px line.
+						tl.set(block, { visibility: 'visible' }, t)
+							.fromTo(block, { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.42, ease: 'power3.in', force3D: false }, t)
+							.set(text, { autoAlpha: 1 }, t + 0.42)
+							.to(block, { scaleX: 0, transformOrigin: 'right center', duration: 0.5, ease: 'power3.out', force3D: false }, t + 0.42)
+							.set(block, { visibility: 'hidden' });
+					});
+					return tl;
+				},
 			});
 		}
 
@@ -122,7 +136,7 @@ if (root.classList.contains('motion') && !reduce.matches) {
 		const fadeTargets = [
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
 			'.card', '.filter', '.groups dt', '.groups dd p', '#about .text p',
-			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
+			'#contact .lead', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
 		].join(',');
 		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
 		gsap.set(fades, { autoAlpha: 0, y: 32 });

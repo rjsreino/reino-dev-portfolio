@@ -121,7 +121,7 @@ if (root.classList.contains('motion') && !reduce.matches) {
 		// --- Body content: fade and rise in batches as it scrolls into view ---
 		const fadeTargets = [
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
-			'.card', '.archive li', '.filter', '.timeline li', '.groups dt', '.groups dd p', '#about .text p',
+			'.card', '.filter', '.groups dt', '.groups dd p', '#about .text p',
 			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
 		].join(',');
 		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
@@ -130,6 +130,24 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			start: 'top 90%',
 			once: true,
 			onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease, overwrite: true }),
+		});
+
+		// --- Rows (Experience, Archive): each is uncovered by a bar that wipes off to the right ---
+		const rows = gsap.utils.toArray<HTMLElement>('.timeline li, .archive li');
+		gsap.set(rows, { '--bar': 1 });
+		ScrollTrigger.batch(rows, {
+			start: 'top 92%',
+			once: true,
+			onEnter: (batch) =>
+				gsap.to(batch, {
+					'--bar': 0,
+					duration: 0.75,
+					ease: 'power3.inOut',
+					stagger: 0.08,
+					overwrite: 'auto', // 'auto', not true: the timeline rule's --draw tween runs on the same rows
+					// Hand --bar back to the stylesheet, which uses it for the hover fill.
+					onComplete: () => { for (const r of batch as HTMLElement[]) r.style.removeProperty('--bar'); },
+				}),
 		});
 
 		// --- Outcome numbers count up (each number in "40–50", "100+" counts separately) ---
@@ -246,6 +264,34 @@ if (root.classList.contains('motion') && !reduce.matches) {
 		document.addEventListener('pointerleave', () => ring.classList.remove('is-visible'));
 		const interactive = 'a, button, [role="button"]';
 		document.addEventListener('pointerover', (e) => ring.classList.toggle('is-active', !!(e.target as Element).closest(interactive)));
+
+		// Text roll: on hover each letter slides up and an identical copy (a text-shadow one line
+		// below) rolls in, letter by letter. Screen readers get the plain label; the letters are aria-hidden.
+		for (const el of document.querySelectorAll<HTMLElement>('.site-header nav a, .btn, .filter button')) {
+			for (const node of [...el.childNodes]) {
+				const raw = node.nodeType === Node.TEXT_NODE ? node.textContent ?? '' : '';
+				const label = raw.trim();
+				if (!label) continue;
+				const wrap = document.createElement('span');
+				wrap.className = 'roll';
+				const sr = document.createElement('span');
+				sr.className = 'visually-hidden';
+				sr.textContent = label;
+				const chars = document.createElement('span');
+				chars.className = 'roll-chars';
+				chars.setAttribute('aria-hidden', 'true');
+				[...label].forEach((ch, i) => {
+					const c = document.createElement('span');
+					c.textContent = ch;
+					c.style.setProperty('--ci', String(i));
+					chars.append(c);
+				});
+				wrap.append(sr, chars);
+				const lead = raw.slice(0, raw.indexOf(label[0]));
+				const trail = raw.slice(raw.lastIndexOf(label[label.length - 1]) + 1);
+				node.replaceWith(...[lead, wrap, trail].filter((x) => x !== ''));
+			}
+		}
 
 		// Spotlight: a soft lime glow follows the pointer across project cards.
 		for (const el of document.querySelectorAll<HTMLElement>('.feature article, .card')) {

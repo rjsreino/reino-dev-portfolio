@@ -21,9 +21,12 @@ LABELS = {
     "ko": {"marathon": "JTBC 서울마라톤 · 42.195 KM", "hanriver": "한강 장거리 런 · 32.1 KM"},
 }
 FONTS = {"en": "Arial,Helvetica,sans-serif", "ko": "'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"}
-# (route, scale, rotation, centre x, centre y); the large bands carry labels and markers
-BANDS = [("marathon", 1.5, 8, 900, 420), ("hanriver", 1.9, -14, 600, 790), ("hanriver", 1.15, 168, 1300, 140),
-         ("marathon", 0.8, 200, 250, 230), ("hanriver", 1.0, 40, 1350, 880)]
+# (route, scale, rotation, centre x, centre y); the large bands carry labels and markers.
+# Placed by a coverage search (2026-12-09) so the part of the map that is on screen (desktop
+# x 155-1445, phones the centre strip) has lanes near ~94% of it with little overlap.
+BANDS = [("marathon", 1.7, 0, 815, 293), ("hanriver", 1.8, -25, 996, 560),
+         ("hanriver", 1.02, -67, 627, 354), ("marathon", 0.81, 111, 601, 358),
+         ("hanriver", 0.77, 6, 593, 224), ("marathon", 0.77, -67, 1042, 570)]
 
 def chaikin(c, n=3):
     for _ in range(n):

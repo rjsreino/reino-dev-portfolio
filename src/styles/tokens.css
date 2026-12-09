@@ -24,6 +24,7 @@
 	--particle: 79 110 0;
 	--ghost-stroke: #cfcfc6;
 	--spot: rgb(198 244 50 / 0.28);
+	--panel: #121310; /* dark panels (contact, the dark section, the phone menu) in both themes */
 	--wipe: var(--fg); /* reveal bars: dark on light, lime on dark (as on landonorris.com) */
 
 	--font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -72,6 +73,7 @@
 		--ghost-stroke: #34343a;
 		--spot: rgb(198 244 50 / 0.07);
 		--wipe: var(--accent);
+		--panel: #17181a;
 	}
 }
 :root[data-theme='dark'] {
@@ -90,6 +92,7 @@
 	--ghost-stroke: #34343a;
 	--spot: rgb(198 244 50 / 0.07);
 	--wipe: var(--accent);
+	--panel: #17181a;
 }
 :root[data-theme='light'] {
 	color-scheme: light;

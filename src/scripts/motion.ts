@@ -164,6 +164,11 @@ if (root.classList.contains('motion') && !reduce.matches) {
 				}),
 		});
 
+		// --- Contact panel rises and settles into place as it scrolls in ---
+		for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
+			gsap.fromTo(panel, { y: 90, scale: 0.94 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 45%', scrub: true } });
+		}
+
 		// --- Outcome numbers count up (each number in "40–50", "100+" counts separately) ---
 		for (const el of document.querySelectorAll<HTMLElement>('.outcome .value')) {
 			const text = el.textContent ?? '';

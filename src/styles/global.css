@@ -201,6 +201,24 @@ html.motion-ready .btn:hover { transform: none; }
 @media (prefers-reduced-motion: no-preference) {
 	@view-transition { navigation: auto; }
 	::view-transition-group(*) { animation-duration: 280ms; animation-timing-function: var(--ease); }
+
+	/* Lime sweep (animations branch, after landonorris.com): a slanted lime band crosses the screen
+	   right to left; the old page is cut away ahead of it and the new page follows behind it.
+	   No hold screen, so it is not a preloader: about 0.7 s in all. The card-title morph above
+	   still plays on top. Revert this block to go back to the plain crossfade. */
+	::view-transition { background: var(--accent); }
+	::view-transition-old(root),
+	::view-transition-new(root) { mix-blend-mode: normal; animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); animation-fill-mode: both; }
+	::view-transition-old(root) { animation-name: vt-cut; animation-duration: 520ms; }
+	::view-transition-new(root) { animation-name: vt-follow; animation-duration: 520ms; animation-delay: 170ms; }
+	@keyframes vt-cut {
+		from { clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%); }
+		to { clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%); }
+	}
+	@keyframes vt-follow {
+		from { clip-path: polygon(125% 0, 100% 0, 100% 100%, 100% 100%); }
+		to { clip-path: polygon(0 0, 100% 0, 100% 100%, -25% 100%); }
+	}
 }
 
 /* Reduced motion: turn all motion off */

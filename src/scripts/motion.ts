@@ -34,6 +34,49 @@ if (root.classList.contains('motion') && !reduce.matches) {
 	// idle task after load, so it never lengthens the startup work. All of it sits below the fold
 	// except the particles, which are decoration.
 	const ambience = () => {
+		// --- Rows (Experience, Archive): each is uncovered by a bar that wipes off to the right ---
+		const rows = gsap.utils.toArray<HTMLElement>('.timeline li, .archive li');
+		gsap.set(rows, { '--bar': 1 });
+		ScrollTrigger.batch(rows, {
+			start: 'top 92%',
+			once: true,
+			onEnter: (batch) =>
+				gsap.to(batch, {
+					'--bar': 0,
+					duration: 0.75,
+					ease: 'power3.inOut',
+					stagger: 0.08,
+					overwrite: 'auto', // 'auto', not true: the timeline rule's --draw tween runs on the same rows
+					// Hand --bar back to the stylesheet, which uses it for the hover fill.
+					onComplete: () => { for (const r of batch as HTMLElement[]) r.style.removeProperty('--bar'); },
+				}),
+		});
+
+		// --- Small labels (dates, meta labels) type themselves out, a block running just ahead ---
+		const labels = document.querySelectorAll<HTMLElement>('.timeline .when, .feature .meta dt, .archive .a-year, .card > p.muted.small:first-of-type');
+		for (const el of labels) {
+			// Screen readers get a plain copy; only an aria-hidden visual copy is split into letters.
+			const sr = document.createElement('span');
+			sr.className = 'visually-hidden';
+			sr.textContent = el.textContent;
+			const vis = document.createElement('span');
+			vis.setAttribute('aria-hidden', 'true');
+			vis.append(...el.childNodes);
+			el.append(sr, vis);
+			const { chars } = SplitText.create(vis, { type: 'words,chars', aria: 'none' });
+			gsap.set(chars, { autoAlpha: 0 });
+			const step = Math.min(0.035, 0.6 / chars.length);
+			const tl = gsap.timeline({ delay: 0.35, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+			chars.forEach((c, i) => {
+				tl.call(() => {
+					gsap.set(c, { autoAlpha: 1 });
+					c.classList.add('type-head');
+					chars[i - 1]?.classList.remove('type-head');
+				}, [], i * step);
+			});
+			tl.call(() => chars[chars.length - 1]?.classList.remove('type-head'), [], chars.length * step + 0.08);
+		}
+
 		// --- Skill tags pop in, staggered per group ---
 		for (const group of document.querySelectorAll<HTMLElement>('.groups > div')) {
 			const tags = group.querySelectorAll('li');
@@ -109,7 +152,9 @@ if (root.classList.contains('motion') && !reduce.matches) {
 
 		// --- Headings: block wipe. A block grows across each line from the left, the text appears
 		// under it, then the block pulls away to the right, line after line (dark on light, lime on dark).
-		const headings = document.querySelectorAll<HTMLElement>('main h2, .feature h3, .sub, .prose h3, #contact .mail');
+		// Headings only: SplitText names the element with aria-label and hides the lines, which is fine on
+		// a heading but would hide links (and is not allowed) on a plain <p>.
+		const headings = document.querySelectorAll<HTMLElement>('main h2, .feature h3, .sub, .prose h3');
 		for (const el of headings) {
 			SplitText.create(el, {
 				type: 'lines',
@@ -139,28 +184,11 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			});
 		}
 
-		// --- Small labels (dates, meta labels) type themselves out, a block running just ahead ---
-		const labels = document.querySelectorAll<HTMLElement>('.timeline .when, .feature .meta dt, .archive .a-year, .card > p.muted.small:first-of-type');
-		for (const el of labels) {
-			const { chars } = SplitText.create(el, { type: 'words,chars' });
-			gsap.set(chars, { autoAlpha: 0 });
-			const step = Math.min(0.035, 0.6 / chars.length);
-			const tl = gsap.timeline({ delay: 0.35, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
-			chars.forEach((c, i) => {
-				tl.call(() => {
-					gsap.set(c, { autoAlpha: 1 });
-					c.classList.add('type-head');
-					chars[i - 1]?.classList.remove('type-head');
-				}, [], i * step);
-			});
-			tl.call(() => chars[chars.length - 1]?.classList.remove('type-head'), [], chars.length * step + 0.08);
-		}
-
 		// --- Body content: fade and rise in batches as it scrolls into view ---
 		const fadeTargets = [
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
 			'.card', '.filter', '.groups dt', '.groups dd p', '#about .text p',
-			'#contact .lead', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
+			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
 		].join(',');
 		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
 		gsap.set(fades, { autoAlpha: 0, y: 32 });
@@ -168,24 +196,6 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			start: 'top 90%',
 			once: true,
 			onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease, overwrite: true }),
-		});
-
-		// --- Rows (Experience, Archive): each is uncovered by a bar that wipes off to the right ---
-		const rows = gsap.utils.toArray<HTMLElement>('.timeline li, .archive li');
-		gsap.set(rows, { '--bar': 1 });
-		ScrollTrigger.batch(rows, {
-			start: 'top 92%',
-			once: true,
-			onEnter: (batch) =>
-				gsap.to(batch, {
-					'--bar': 0,
-					duration: 0.75,
-					ease: 'power3.inOut',
-					stagger: 0.08,
-					overwrite: 'auto', // 'auto', not true: the timeline rule's --draw tween runs on the same rows
-					// Hand --bar back to the stylesheet, which uses it for the hover fill.
-					onComplete: () => { for (const r of batch as HTMLElement[]) r.style.removeProperty('--bar'); },
-				}),
 		});
 
 		// --- Dark band: its curved edges flatten as it scrolls up to fill the screen ---

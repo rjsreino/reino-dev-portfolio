@@ -155,6 +155,15 @@ a:hover { text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
 	user-select: none;
 }
 :lang(ko) .ghost-word { letter-spacing: 0.02em; text-orientation: upright; }
+/* Kept in the right margin so it never crosses the text column or row dividers:
+   hidden where the margin is too narrow, sized to the margin's width above that. */
+@media (max-width: 87.49rem) { .ghost-word { display: none; } }
+@media (min-width: 87.5rem) {
+	.ghost-word {
+		font-size: clamp(4.5rem, (100vw - var(--max-width)) / 2 * 0.95, 13rem);
+		right: max(0px, calc((100% - var(--max-width)) / 2 - 0.9em));
+	}
+}
 .muted { color: var(--muted); }
 
 /* Motion layer (animations branch) */

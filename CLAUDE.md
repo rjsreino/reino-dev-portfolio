@@ -38,8 +38,8 @@ Bilingual personal portfolio. Full plan: `docs/PLAN.md`. Private source material
 ## Privacy: never publish personal details
 - `docs/CONTENT.md` is a private superset. Never copy it wholesale into the site or any public file.
 - Never publish: phone number, home address, birth date, visa details, GPA or percentage conversion, transcript info, family info, or anything from its "Facts for application forms" section.
-- Public contact is only email, GitHub, LinkedIn, blog, and a resume PDF without those details.
-- Don't claim what CONTENT.md marks as unconfirmed (e.g. Anchord or EveryBeday ownership, hackathon placement). Sprockler is freelance/contract, described by the platform's reach, not personal numbers.
+- Public contact is only email, GitHub, LinkedIn, blog, and the CV PDF (`public/CV_Reino Joseph_General.pdf`; `/resume.pdf` 301s to it). The CV may show the GPA (decided 2026-12-10); the site's own pages never do. The CV must still leave out phone, address, birth date and visa details.
+- Don't claim what CONTENT.md marks as unconfirmed (e.g. Anchord or EveryBeday ownership, hackathon placement). EveryBeday co-developer is confirmed (2026-12-10). Sprockler is freelance/contract, described by the platform's reach, not personal numbers.
 
 ## Working rules
 - Build one milestone from the build order in `docs/PLAN.md` at a time, and stop after its deploy.

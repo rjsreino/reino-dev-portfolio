@@ -25,15 +25,10 @@ if (slugs('en') !== slugs('ko')) {
 	throw new Error(`Project files differ between languages.\n  en: ${slugs('en')}\n  ko: ${slugs('ko')}`);
 }
 
-// Resume: only linked once the PDF (without private details) is in public/.
-// Korean falls back to the English PDF, labeled as such, until /ko/resume.pdf exists.
-const pdfs = Object.keys(import.meta.glob('/public/**/resume.pdf', { query: '?url' })).map((p) => p.replace('/public', ''));
-const own = locale === 'ko' ? '/ko/resume.pdf' : '/resume.pdf';
-const resume = pdfs.includes(own)
-	? { url: own, label: t.resume }
-	: pdfs.includes('/resume.pdf')
-		? { url: '/resume.pdf', label: t.resumeFallback }
-		: undefined;
+// Resume: one English CV (without private details) in public/, for both languages.
+// /resume.pdf redirects here (public/_redirects). Korean labels it as English.
+const cvFile = 'CV_Reino Joseph_General.pdf';
+const resume = { url: `/${encodeURIComponent(cvFile)}`, file: cvFile, label: locale === 'ko' ? t.resumeFallback : t.resume };
 ---
 
 <Hero {profile} {locale} {resume} />

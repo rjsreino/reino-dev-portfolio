@@ -8,5 +8,6 @@ start: 2026-05
 end: present
 stack: [Expo, React Native, Expo Router, TypeScript, EAS Build, FCM]
 categories: [mobile]
+links: { site: "https://www.theanchord.com/" }
 outcome: { value: "40–50", label: "초기 사용자 수 (현재 웹 버전)" }
 ---

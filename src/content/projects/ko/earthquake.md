@@ -1,6 +1,6 @@
 ---
 title: 지진 위험 예측
-summary: 지진 데이터 9만여 건을 처리하는 ML 파이프라인. 낮 시간대 소음이 미소지진 탐지를 가리는 '주간 편향(diurnal bias)' 발견
+summary: 지진 데이터 9만여 건을 처리하는 ML 파이프라인. 낮의 소음이 미소지진 탐지를 가리는 '낮 시간대 편향(diurnal bias)' 발견
 tier: notable
 order: 3
 role: 팀 리드

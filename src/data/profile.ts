@@ -39,11 +39,11 @@ export const profiles: Record<Locale, Profile> = {
 		positioning:
 			'I build software that ships: a cross-platform app already in early use, payments in a production Laravel platform, and edge AI for visually impaired users. I have worked in teams in the Netherlands, Indonesia and Korea.',
 		about: [
-			'I am a recent Computer Science graduate from Sejong University in Seoul. My work spans front-end, UI/UX, back-end, data analysis and AI engineering, for clients in the Netherlands, Indonesia and Korea as well as my own projects.',
+			'I am a recent Computer Science graduate from Sejong University in Seoul. My work spans front-end, UI/UX, back-end, data analysis and AI engineering, for clients in the Netherlands and Indonesia, in teams in Korea, and on my own projects.',
 			'I like owning a feature from the Figma file to the production deploy. At Sprockler, a student redesign of the platform turned into a job offer, and I then built it in production, along with Stripe payments and failsafes for unreliable networks. I use AI coding agents such as Cursor and Antigravity every day, and I have trained models myself, from FinBERT to custom YOLOv8 detectors.',
 			'Beyond code, I have done financial research at EY-Parthenon and analyzed 20,000+ job postings at PINTAR, and I want to keep working where tech meets consulting, finance and economics.',
 			'Away from the keyboard I train for endurance: I finished the 2026 JTBC Seoul Marathon and I am working toward becoming a triathlete.',
-			'I am looking for a software engineering role in Korea, and I am open to freelance and research projects.',
+			'I am based in Seoul and open to software engineering roles in Korea and abroad, as well as freelance and research projects.',
 		],
 		experience: [
 			{ kind: 'education', title: 'BSc Computer Science', org: 'Sejong University', place: 'Seoul', start: '2022-09', end: '2026-08', impact: 'Foreign Scholarship for academic excellence, kept for all 8 semesters.' },
@@ -71,8 +71,8 @@ export const profiles: Record<Locale, Profile> = {
 		positioning:
 			'출시까지 책임지는 개발자입니다. 초기 사용자가 쓰고 있는 크로스플랫폼 앱, 운영 중인 Laravel 플랫폼의 결제 기능, 시각장애인을 위한 엣지 AI를 만들었습니다. 네덜란드·인도네시아·한국의 팀과 함께 일했습니다.',
 		about: [
-			'세종대학교 컴퓨터공학과를 졸업했습니다. 프론트엔드, UI/UX, 백엔드, 데이터 분석, AI 엔지니어링을 두루 다루며 네덜란드·인도네시아·한국의 고객사 프로젝트와 개인 프로젝트를 진행해 왔습니다.',
-			'Figma 디자인부터 실제 배포까지 기능 하나를 끝까지 맡는 일을 좋아합니다. Sprockler에서는 학생 프로젝트로 진행한 플랫폼 리디자인이 채용 제안으로 이어졌고, 입사 후 그 디자인을 실제 서비스에 구현하면서 Stripe 결제와 네트워크 장애에 대비한 안전장치도 개발했습니다. Cursor, Antigravity 같은 AI 코딩 에이전트를 매일 사용하며, FinBERT부터 커스텀 YOLOv8 탐지 모델까지 직접 학습시켜 본 경험이 있습니다.',
+			'세종대학교 컴퓨터공학과를 졸업했습니다. 프론트엔드, UI/UX, 백엔드, 데이터 분석, AI 엔지니어링을 두루 다루며 네덜란드·인도네시아 고객사 프로젝트, 한국에서의 팀 프로젝트, 개인 프로젝트를 진행해 왔습니다.',
+			'Figma 디자인부터 실제 배포까지 기능 하나를 끝까지 맡는 일을 좋아합니다. Sprockler에서는 학생 프로젝트로 진행한 플랫폼 리디자인이 채용 제안으로 이어졌고, 합류 후 그 디자인을 실제 서비스에 구현하면서 Stripe 결제와 네트워크 장애에 대비한 안전장치도 개발했습니다. Cursor, Antigravity 같은 AI 코딩 에이전트를 매일 사용하며, FinBERT부터 커스텀 YOLOv8 탐지 모델까지 직접 학습시켜 본 경험이 있습니다.',
 			'개발 외에도 EY-Parthenon에서 금융 리서치를, PINTAR에서 채용 공고 2만여 건 분석을 맡았습니다. 앞으로도 기술과 컨설팅·금융·경제가 만나는 영역에서 일하고 싶습니다.',
 			'일과 별개로 지구력 운동을 꾸준히 합니다. 2026 JTBC 서울마라톤 풀코스를 완주했고, 지금은 트라이애슬론에 도전하기 위해 훈련하고 있습니다.',
 			'한국에서 소프트웨어 엔지니어로 일할 기회를 찾고 있으며, 프리랜서와 연구 프로젝트 제안도 환영합니다.',

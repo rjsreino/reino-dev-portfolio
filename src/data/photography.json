@@ -4,24 +4,24 @@
 			"en": "Events",
 			"ko": "행사",
 			"intro": {
-				"en": "Live events, from the stage to the crowd.",
-				"ko": "무대에서 객석까지, 현장의 순간들."
+				"en": "Church retreats and summer camps: the whole group on the banner shot, and the moments around it.",
+				"ko": "교회 수련회와 여름 캠프. 다 함께 모인 단체 사진부터 그 사이사이의 순간까지."
 			}
 		},
 		"people": {
 			"en": "People",
 			"ko": "인물",
 			"intro": {
-				"en": "Portraits and candid moments.",
-				"ko": "인물 사진과 자연스러운 순간들."
+				"en": "Speakers mid-sentence, friends between sessions, strangers on the street. Mostly unposed.",
+				"ko": "말씀을 전하는 연사, 쉬는 시간의 친구들, 길 위의 낯선 사람들. 대부분 연출 없이 찍었습니다."
 			}
 		},
 		"details": {
 			"en": "Details",
 			"ko": "디테일",
 			"intro": {
-				"en": "The small things that set the mood.",
-				"ko": "분위기를 만드는 작은 것들."
+				"en": "Sermon notes, a raised hand, morning light over a rice field. The small things that set the mood.",
+				"ko": "설교 노트, 들어 올린 손, 논 위로 내리는 아침 햇살. 분위기를 만드는 작은 것들."
 			}
 		},
 		"competition": {
@@ -47,39 +47,301 @@
 		}
 	],
 	"photos": {
-		"placeholder-stage.jpg": {
+		"events/01-revive-group.jpg": {
 			"alt": {
-				"en": "Placeholder: lime and dark gradient standing in for a stage photo",
-				"ko": "자리표시 이미지: 무대 사진 대신 들어간 라임색 그라데이션"
+				"en": "About sixty people on a lawn under pine trees make the “I love you” hand sign behind a red banner reading Revive, GBI Seoul 8th Retreat.",
+				"ko": "소나무 아래 잔디밭에서 60여 명이 ‘Revive, GBI Seoul 8th Retreat’ 빨간 현수막 뒤에 모여 손으로 사랑해 표시를 하고 있다."
 			},
 			"caption": {
-				"en": "Keynote stage, opening session",
-				"ko": "기조연설 무대, 개막 세션"
+				"en": "The whole retreat, last day",
+				"ko": "수련회 마지막 날, 다 함께"
 			},
-			"event": "Placeholder Conference 2026",
+			"event": {
+				"en": "Revive retreat",
+				"ko": "Revive 수련회"
+			},
+			"date": {
+				"en": "Oct 2025",
+				"ko": "2025년 10월"
+			},
 			"featured": true,
-			"date": "2026"
-		},
-		"placeholder-portrait.jpg": {
-			"caption": {
-				"en": "Speaker portrait",
-				"ko": "연사 인물 사진"
-			},
 			"order": 1
 		},
-		"placeholder-worship-night.jpg": {
-			"event": "Placeholder Worship Night",
-			"date": {
-				"en": "Easter 2026",
-				"ko": "2026 부활절"
-			}
-		},
-		"placeholder-speaker.jpg": {
-			"event": "Placeholder Conference 2026",
+		"events/02-revive-worship.jpg": {
+			"alt": {
+				"en": "A worship team leads a session at the front of a meeting room while rows of people listen from their chairs.",
+				"ko": "회의실 앞쪽에서 찬양팀이 예배를 인도하고, 사람들이 줄지어 앉아 듣고 있다."
+			},
 			"caption": {
-				"en": "Guest speaker",
-				"ko": "초청 연사"
-			}
+				"en": "Morning worship",
+				"ko": "아침 예배"
+			},
+			"event": {
+				"en": "Revive retreat",
+				"ko": "Revive 수련회"
+			},
+			"date": {
+				"en": "Oct 2025",
+				"ko": "2025년 10월"
+			},
+			"order": 2
+		},
+		"events/03-arise-group-forest.jpg": {
+			"alt": {
+				"en": "The retreat group stands on a wooden stage in the forest under a music-note sculpture, holding an Arise and Shine banner.",
+				"ko": "숲속 나무 무대 위, 음표 조형물 아래에서 ‘Arise and Shine’ 현수막을 들고 선 수련회 참가자들."
+			},
+			"caption": {
+				"en": "Group photo in the forest",
+				"ko": "숲속 단체 사진"
+			},
+			"event": {
+				"en": "Arise and Shine retreat",
+				"ko": "Arise and Shine 수련회"
+			},
+			"date": {
+				"en": "Sept 2024",
+				"ko": "2024년 9월"
+			},
+			"order": 3
+		},
+		"events/04-arise-group-hearts.jpg": {
+			"alt": {
+				"en": "Indoors under the retreat banner, the group sits and kneels on the floor, every person making a heart with their hands.",
+				"ko": "실내 수련회 현수막 아래 바닥에 둘러앉은 참가자들이 모두 손으로 하트를 만들고 있다."
+			},
+			"caption": {
+				"en": "Hearts after the evening session",
+				"ko": "저녁 집회를 마치고 손 하트"
+			},
+			"event": {
+				"en": "Arise and Shine retreat",
+				"ko": "Arise and Shine 수련회"
+			},
+			"date": {
+				"en": "Sept 2024",
+				"ko": "2024년 9월"
+			},
+			"order": 4
+		},
+		"events/05-arise-steps.jpg": {
+			"alt": {
+				"en": "Campers in black T-shirts rest on wooden steps and benches in the shade of two big umbrellas on a sunny afternoon.",
+				"ko": "화창한 오후, 검은 티셔츠를 입은 참가자들이 커다란 파라솔 그늘 아래 나무 계단과 벤치에서 쉬고 있다."
+			},
+			"caption": {
+				"en": "Between games",
+				"ko": "게임 사이 쉬는 시간"
+			},
+			"event": {
+				"en": "Arise and Shine retreat",
+				"ko": "Arise and Shine 수련회"
+			},
+			"date": {
+				"en": "Sept 2024",
+				"ko": "2024년 9월"
+			},
+			"order": 5
+		},
+		"events/06-arise-bench.jpg": {
+			"alt": {
+				"en": "Eight young men in matching black T-shirts and lanyards pose around a picnic table in the woods, fists and thumbs up.",
+				"ko": "숲속 피크닉 테이블에 검은 티셔츠와 명찰 차림의 남자 여덟 명이 주먹과 엄지를 들고 포즈를 취하고 있다."
+			},
+			"caption": {
+				"en": "Team photo",
+				"ko": "팀 사진"
+			},
+			"event": {
+				"en": "Arise and Shine retreat",
+				"ko": "Arise and Shine 수련회"
+			},
+			"date": {
+				"en": "Sept 2024",
+				"ko": "2024년 9월"
+			},
+			"order": 6
+		},
+		"events/07-arise-water-guns.jpg": {
+			"alt": {
+				"en": "Friends still wet from a water fight pose on wooden steps with water guns and peace signs.",
+				"ko": "물총 싸움 뒤 젖은 채로 나무 계단에 모인 친구들이 물총을 들고 브이를 하고 있다."
+			},
+			"caption": {
+				"en": "After the water fight",
+				"ko": "물총 싸움이 끝나고"
+			},
+			"event": {
+				"en": "Arise and Shine retreat",
+				"ko": "Arise and Shine 수련회"
+			},
+			"date": {
+				"en": "Sept 2024",
+				"ko": "2024년 9월"
+			},
+			"order": 7
+		},
+		"events/08-arise-friends.jpg": {
+			"alt": {
+				"en": "Five friends goof around on a sunny lawn: two stand arm in arm, two crouch in front, one leans in laughing.",
+				"ko": "햇살 가득한 잔디밭에서 장난치는 친구 다섯 명. 둘은 어깨동무를 하고, 둘은 앞에 쪼그려 앉고, 한 명은 웃으며 몸을 기울였다."
+			},
+			"caption": {
+				"en": "Camp friends",
+				"ko": "캠프 친구들"
+			},
+			"event": {
+				"en": "Arise and Shine retreat",
+				"ko": "Arise and Shine 수련회"
+			},
+			"date": {
+				"en": "Sept 2024",
+				"ko": "2024년 9월"
+			},
+			"order": 8
+		},
+		"people/01-easter-speaker.jpg": {
+			"alt": {
+				"en": "A pastor in a clerical collar laughs mid-sermon at a lectern, Indonesian sermon slides behind and the audience blurred in the foreground.",
+				"ko": "성직자 칼라를 한 목사가 설교 중 강대상에서 활짝 웃고 있다. 뒤로는 인도네시아어 설교 슬라이드, 앞으로는 흐릿한 청중."
+			},
+			"caption": {
+				"en": "Easter sermon",
+				"ko": "부활절 설교"
+			},
+			"event": {
+				"en": "Easter service",
+				"ko": "부활절 예배"
+			},
+			"date": "2023",
+			"order": 1
+		},
+		"people/02-arise-peace-sign.jpg": {
+			"alt": {
+				"en": "A man in sunglasses flashes a peace sign from a bench while the friend beside him looks away.",
+				"ko": "선글라스를 쓴 남자가 벤치에 앉아 브이를 하고, 옆의 친구는 다른 곳을 보고 있다."
+			},
+			"caption": {
+				"en": "Peace",
+				"ko": "브이"
+			},
+			"event": {
+				"en": "Arise and Shine retreat",
+				"ko": "Arise and Shine 수련회"
+			},
+			"date": {
+				"en": "Sept 2024",
+				"ko": "2024년 9월"
+			},
+			"order": 2
+		},
+		"people/03-beach-dog.jpg": {
+			"alt": {
+				"en": "On an empty beach, a person with a backpack bends toward a small dog running across the sand.",
+				"ko": "한적한 해변에서 배낭을 멘 사람이 모래 위를 달려오는 작은 개를 향해 몸을 숙이고 있다."
+			},
+			"caption": {
+				"en": "Come here",
+				"ko": "이리 와"
+			},
+			"date": "2025",
+			"order": 3
+		},
+		"people/04-run-to-blessing-speaker.jpg": {
+			"alt": {
+				"en": "A speaker smiles at the lectern in front of a lime-green banner reading Run to BLESSing, the audience blurred in the foreground.",
+				"ko": "‘Run to BLESSing’ 연두색 현수막 앞, 강대상에 선 연사가 웃고 있다. 앞쪽에는 흐릿한 청중."
+			},
+			"caption": {
+				"en": "Run to BLESSing",
+				"ko": "Run to BLESSing"
+			},
+			"event": "GBI Seoul",
+			"date": {
+				"en": "Mar 2026",
+				"ko": "2026년 3월"
+			},
+			"order": 4
+		},
+		"people/05-forest-walk.jpg": {
+			"alt": {
+				"en": "Two people walk hand in hand down a gravel path at the edge of a forest, one in a blue jacket, one in a long red coat.",
+				"ko": "숲 가장자리 자갈길을 손잡고 걷는 두 사람. 한 명은 파란 재킷, 한 명은 긴 빨간 코트를 입었다."
+			},
+			"caption": {
+				"en": "Spring walk",
+				"ko": "봄 산책"
+			},
+			"date": "2025",
+			"order": 5
+		},
+		"people/06-street-conversation.jpg": {
+			"alt": {
+				"en": "Two people talk on a sunlit old-town street: one smiles behind sunglasses, the other is seen from behind.",
+				"ko": "햇살 드는 구시가지 거리에서 이야기를 나누는 두 사람. 선글라스를 쓴 한 명은 웃고 있고, 다른 한 명은 뒷모습이다."
+			},
+			"caption": {
+				"en": "Catching up",
+				"ko": "근황 이야기"
+			},
+			"date": "2025",
+			"order": 6
+		},
+		"details/01-rice-field-farmer.jpg": {
+			"alt": {
+				"en": "A farmer in a straw hat works a rice field in early morning light, dark trees behind.",
+				"ko": "이른 아침 햇살 속, 밀짚모자를 쓴 농부가 짙은 나무를 배경으로 논에서 일하고 있다."
+			},
+			"caption": {
+				"en": "Early start",
+				"ko": "이른 아침의 일"
+			},
+			"date": "2025",
+			"order": 1
+		},
+		"details/02-rice-field-morning.jpg": {
+			"alt": {
+				"en": "A small figure bends over a misty rice field at sunrise, palm trees and a house in the background.",
+				"ko": "해 뜰 무렵 안개 낀 논에서 허리를 숙인 작은 사람. 뒤로 야자수와 집이 보인다."
+			},
+			"caption": {
+				"en": "Morning over the field",
+				"ko": "논 위의 아침"
+			},
+			"date": "2025",
+			"order": 2
+		},
+		"details/03-sermon-notes.jpg": {
+			"alt": {
+				"en": "Over someone’s shoulder: sermon notes handwritten on a tablet with a stylus, reading Maz 46 (Psalm 46).",
+				"ko": "어깨 너머로 본 태블릿 위 설교 노트. 펜슬로 ‘Maz 46’(시편 46편)이라고 적고 있다."
+			},
+			"caption": {
+				"en": "Psalm 46",
+				"ko": "시편 46편"
+			},
+			"event": "GBI Seoul",
+			"date": {
+				"en": "Mar 2026",
+				"ko": "2026년 3월"
+			},
+			"order": 3
+		},
+		"details/04-raised-hand.jpg": {
+			"alt": {
+				"en": "A hand raised in worship in the crowd, the worship leader singing out of focus in front of a green banner.",
+				"ko": "예배 중 높이 든 손 하나. 뒤로 초점 밖 연두색 현수막 앞에서 찬양 인도자가 노래하고 있다."
+			},
+			"caption": {
+				"en": "Worship",
+				"ko": "찬양"
+			},
+			"event": "GBI Seoul",
+			"date": {
+				"en": "Mar 2026",
+				"ko": "2026년 3월"
+			},
+			"order": 4
 		}
 	},
 	"reels": [],

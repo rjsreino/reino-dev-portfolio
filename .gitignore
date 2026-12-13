@@ -32,3 +32,9 @@ docs/CONTENT.md
 
 # raw GPS tracks (private: home start/end points) - only trimmed shapes in tools/routes/shapes are committed
 *.gpx
+
+# gallery photos stay on this machine only (deploys are uploaded from here); folders kept with .gitkeep
+src/assets/photography/*/*
+!src/assets/photography/*/.gitkeep
+src/assets/photography-cards/*
+!src/assets/photography-cards/.gitkeep

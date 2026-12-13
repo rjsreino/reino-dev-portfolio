@@ -1,22 +1,27 @@
 ---
-// "More on Instagram": a fan of photo cards over the profile links. The cards are decoration
-// (the same photos are in the gallery), so they are hidden from screen readers.
+// "More on Instagram": a fan of photo cards over the profile links. The cards are decoration,
+// so they are hidden from screen readers.
 // With motion the fan opens as it scrolls into view; without it the fan is simply open.
 import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import type { Photo } from '../../lib/photography';
 import { strings, type Locale } from '../../i18n/utils';
 
-interface Props { locale: Locale; photos: Photo[]; instagram: string[] }
-const { locale, photos, instagram } = Astro.props;
+interface Props { locale: Locale; photos: Photo[]; cards: ImageMetadata[]; instagram: string[] }
+const { locale, photos, cards: chosen, instagram } = Astro.props;
 const t = strings[locale].photo;
 const handle = (url: string) => '@' + new URL(url).pathname.split('/').filter(Boolean)[0];
 
-// Up to five cards, portrait photos first (they suit the card shape); an odd number keeps one in the middle.
-const ordered = [...photos.filter((p) => p.image.height > p.image.width), ...photos.filter((p) => p.image.height <= p.image.width)];
+// The cards from src/assets/photography-cards in file order (left to right) when there are at least three;
+// otherwise gallery photos, portraits first (they suit the card shape). An odd number keeps one in the middle.
+const ordered =
+	chosen.length >= 3
+		? chosen
+		: [...photos.filter((p) => p.image.height > p.image.width), ...photos.filter((p) => p.image.height <= p.image.width)].map((p) => p.image);
 const n = ordered.length >= 5 ? 5 : ordered.length >= 3 ? 3 : 0;
 const cards = await Promise.all(
-	ordered.slice(0, n).map(async (p, i) => {
-		const img = await getImage({ src: p.image, width: Math.min(400, p.image.width), format: 'webp', quality: 75 });
+	ordered.slice(0, n).map(async (image, i) => {
+		const img = await getImage({ src: image, width: Math.min(400, image.width), format: 'webp', quality: 75 });
 		const d = i - (n - 1) / 2;
 		return { src: img.src, w: img.attributes.width, h: img.attributes.height, d, z: 10 - Math.abs(d) };
 	}),

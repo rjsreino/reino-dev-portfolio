@@ -3,6 +3,13 @@
 The page is `/photography` (Korean: `/ko/photography`). Everything here is found automatically:
 you never need to edit code to add a photo or a reel.
 
+**The photos are not in Git.** `.gitignore` keeps every file in the category folders and in
+`src/assets/photography-cards/` out of the public repo; only the empty folders (`.gitkeep`) are
+committed. Deploys are uploaded from this machine (`npm run build`, then `wrangler pages deploy`),
+so the live site has them. A fresh clone or CI builds the page without them (empty state), so
+keep your own backup of these folders. Anything on the live site can still be downloaded by
+visitors; this only keeps the full-size files and the repo history private.
+
 ## Add photos
 
 1. Drop JPEG, PNG or WebP files into a category folder:
@@ -97,6 +104,14 @@ Under the grid, a line links to Instagram profiles (shown as `@handle`). Edit th
 "instagram": ["https://www.instagram.com/abbayouthbarat/", "https://www.instagram.com/gbi_seoul"]
 ```
 
+### Fan cards
+
+Above the links sits a fan of photo cards. Put the cards in `src/assets/photography-cards/`;
+they are used in file-name order, left to right (`1.jpg` is the left card, the middle file is
+the top card). Five cards make the full fan, three a small one. A JPEG around 1200 px tall is
+plenty (they show at 400 px). Run `npm run strip-exif` after adding them, like the photos.
+With fewer than three files the fan uses gallery photos instead, portraits first.
+
 ## Add reels (optional)
 
 The Reels section only appears when `public/reels/` holds at least one video. Reels live in `public/reels/` as a pair with the same name:
@@ -132,14 +147,3 @@ title). The list order is the display order:
 
 The build fails, with a message saying what to do, if a reel is over 25 MiB, has no poster, or
 still holds a GPS location.
-
-## Remove the placeholders
-
-The sample images are all named `placeholder-*`:
-
-```
-rm src/assets/photography/*/placeholder-*
-```
-
-Then delete the `placeholder-*` entries under `photos` in `src/data/photography.json`.
-With no photos the page shows an empty state.

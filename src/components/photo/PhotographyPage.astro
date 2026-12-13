@@ -13,7 +13,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = strings[locale].photo;
 const profile = profiles[locale];
-const { categories, photos, reels, instagram, awards } = getGallery();
+const { categories, photos, cards, reels, instagram, awards } = getGallery();
 
 // Resume link for the shared contact block, as on the home page.
 const cvFile = 'CV_Reino Joseph_General.pdf';
@@ -75,7 +75,7 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 </section>
 )}
 
-<InstagramFan {locale} {photos} {instagram} />
+<InstagramFan {locale} {photos} {cards} {instagram} />
 
 <Contact {profile} {locale} {resume} />
 

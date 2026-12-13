@@ -1,5 +1,6 @@
 // Photography gallery data, read at build time.
 // Photos: src/assets/photography/<category>/<file>, found automatically (the folder is the category).
+// Instagram fan cards: src/assets/photography-cards/<file>, in file-name order (1 = left, middle = top card).
 // Reels: public/reels/<name>.mp4 with a poster public/reels/<name>.jpg, also found automatically.
 // Optional details (alt text, captions, order, reel titles): src/data/photography.json.
 // See src/assets/photography/README.md.
@@ -12,12 +13,17 @@ import { metadata, videoHasLocation } from './media-metadata.mjs';
 import type { Locale } from '../i18n/utils';
 
 const PHOTO_DIR = 'src/assets/photography';
+const CARD_DIR = 'src/assets/photography-cards';
 const REEL_DIR = 'public/reels';
 const PHOTO_EXT = ['.jpg', '.jpeg', '.png', '.webp'];
 const MAX_REEL = 25 * 1024 * 1024; // Cloudflare Pages per-file limit
 
 const modules = import.meta.glob<{ default: ImageMetadata }>(
 	'/src/assets/photography/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+	{ eager: true },
+);
+const cardModules = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/photography-cards/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
 	{ eager: true },
 );
 
@@ -65,7 +71,7 @@ export type Photo = {
 };
 export type Reel = { name: string; src: string; poster: string; title: Text; caption?: Text };
 export type Category = { id: string; label: Record<Locale, string>; intro?: Text; badge?: Text; compact: boolean };
-export type Gallery = { categories: Category[]; photos: Photo[]; reels: Reel[]; instagram: string[]; awards: { text: Text; url?: string }[] };
+export type Gallery = { categories: Category[]; photos: Photo[]; cards: ImageMetadata[]; reels: Reel[]; instagram: string[]; awards: { text: Text; url?: string }[] };
 
 const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
@@ -173,7 +179,15 @@ function load(): Gallery {
 		};
 	});
 
-	return { categories: used.map((id) => ({ id, label: labelOf(id), intro: data.categories[id]?.intro, badge: data.categories[id]?.badge, compact: data.categories[id]?.compact ?? false })), photos: photos.map((p) => p.photo), reels, instagram: data.instagram, awards: data.awards };
+	// Fan cards: their own folder, sorted by file name with numbers in order (2 before 10).
+	const cards = Object.entries(cardModules)
+		.sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+		.map(([key, mod]) => {
+			checkClean(join(CARD_DIR, basename(key)));
+			return mod.default;
+		});
+
+	return { cards, categories: used.map((id) => ({ id, label: labelOf(id), intro: data.categories[id]?.intro, badge: data.categories[id]?.badge, compact: data.categories[id]?.compact ?? false })), photos: photos.map((p) => p.photo), reels, instagram: data.instagram, awards: data.awards };
 }
 
 let cache: Gallery | undefined;

@@ -11,7 +11,7 @@ import { metadata, videoHasLocation } from '../src/lib/media-metadata.mjs';
 const PHOTO = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 const VIDEO = new Set(['.mp4', '.mov', '.m4v']);
 const targets = process.argv.slice(2);
-if (!targets.length) targets.push('src/assets/photography', 'public/reels');
+if (!targets.length) targets.push('src/assets/photography', 'src/assets/photography-cards', 'public/reels');
 
 async function* walk(path) {
 	const s = await stat(path).catch(() => null);

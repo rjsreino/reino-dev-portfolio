@@ -59,9 +59,18 @@ when two folders share a name):
   alt text is better: describe what is in the picture.
 - The first `featured` photo is also the page's social preview image (cropped to 1200×630).
 
-## Add reels
+## Instagram links
 
-Reels live in `public/reels/` as a pair with the same name:
+Under the grid, a line links to Instagram profiles (shown as `@handle`). Edit the list in
+`src/data/photography.json`; an empty list hides the line:
+
+```json
+"instagram": ["https://www.instagram.com/abbayouthbarat/", "https://www.instagram.com/gbi_seoul"]
+```
+
+## Add reels (optional)
+
+The Reels section only appears when `public/reels/` holds at least one video. Reels live in `public/reels/` as a pair with the same name:
 
 ```
 public/reels/conference-recap.mp4
@@ -97,12 +106,11 @@ still holds a GPS location.
 
 ## Remove the placeholders
 
-The sample images and reel are all named `placeholder-*`:
+The sample images are all named `placeholder-*`:
 
 ```
-rm src/assets/photography/*/placeholder-* public/reels/placeholder-*
+rm src/assets/photography/*/placeholder-*
 ```
 
-Then delete the `placeholder-*` entries from `src/data/photography.json` (the build fails if
-`reels` lists a file that no longer exists). With no photos or reels the page shows an
-empty state.
+Then delete the `placeholder-*` entries under `photos` in `src/data/photography.json`.
+With no photos the page shows an empty state.

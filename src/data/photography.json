@@ -19,11 +19,9 @@
 			"order": 1
 		}
 	},
-	"reels": [
-		{
-			"file": "placeholder-reel",
-			"title": { "en": "Event recap (placeholder)", "ko": "행사 하이라이트 (자리표시)" },
-			"caption": { "en": "30-second recap for social", "ko": "SNS용 30초 하이라이트" }
-		}
+	"reels": [],
+	"instagram": [
+		"https://www.instagram.com/abbayouthbarat/",
+		"https://www.instagram.com/gbi_seoul"
 	]
 }

@@ -12,7 +12,9 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = strings[locale].photo;
 const profile = profiles[locale];
-const { categories, photos, reels } = getGallery();
+const { categories, photos, reels, instagram } = getGallery();
+// "@handle" from an Instagram profile URL.
+const handle = (url: string) => '@' + new URL(url).pathname.split('/').filter(Boolean)[0];
 
 // Large versions for the lightbox; the thumbnail links straight to one, so a click works without JS.
 const items = await Promise.all(
@@ -103,18 +105,23 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 				</ul>
 			</div>
 		)}
+		{instagram.length > 0 && (
+			<p class="more">
+				<span class="muted">{t.instagram}</span>
+				<span class="ig">
+					{instagram.map((url) => <a href={url} target="_blank" rel="noopener noreferrer">{handle(url)} ↗<span class="visually-hidden"> {strings[locale].newTab}</span></a>)}
+				</span>
+			</p>
+		)}
 	</div>
 </section>
 
+{reels.length > 0 && (
 <section class="section" id="reels" aria-labelledby="reels-h">
 	<span class="ghost-word" aria-hidden="true">{t.reels}</span>
 	<div class="wrap">
 		<h2 id="reels-h">{t.reels}</h2>
-		{reels.length === 0 ? (
-			<p class="empty">{t.emptyReels}</p>
-		) : (
-			<>
-				<noscript><style set:html={noJsPosters}></style></noscript>
+		<noscript><style set:html={noJsPosters}></style></noscript>
 				<ul class="reels" aria-label={t.reelLabel} tabindex="0">
 					{reels.map((r, i) => (
 						<li class="reel">
@@ -131,10 +138,9 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 						</li>
 					))}
 				</ul>
-			</>
-		)}
 	</div>
 </section>
+)}
 
 <Contact {profile} {locale} {resume} />
 
@@ -219,6 +225,9 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 		.media.is-in:hover :global(img) { transform: scale(1.04); }
 	}
 	.media:focus-visible { outline-offset: 4px; }
+	.more { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin: var(--space-6) 0 0; }
+	.ig { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-weight: 700; }
+	.ig a { display: inline-block; padding-block: var(--space-2); }
 	.shot figcaption { display: flex; flex-direction: column; margin-top: var(--space-2); font-size: var(--text-sm); line-height: 1.45; }
 
 	/* Reels: a sideways-scrolling row on small screens, up to four across on wide ones. */

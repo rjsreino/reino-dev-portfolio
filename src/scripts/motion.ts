@@ -187,7 +187,7 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
 			'.card', '.filter', '.groups dt', '.groups dd p', '#about .text p',
 			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
-			'.shot figcaption', '.reel', '.photos .empty', '#reels .empty', '#about .aside',
+			'.shot figcaption', '.reel', '.photos .empty', '.photos .more', '#about .aside',
 		].join(',');
 		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
 		gsap.set(fades, { autoAlpha: 0, y: 32 });

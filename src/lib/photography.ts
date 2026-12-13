@@ -39,6 +39,8 @@ const schema = z.object({
 		)
 		.default({}),
 	reels: z.array(z.object({ file: z.string(), title: text, caption: text.optional() })).default([]),
+	// Instagram profiles linked under the grid ("More on Instagram"), in this order.
+	instagram: z.array(z.url()).default([]),
 });
 
 export const pick = (v: Text | undefined, locale: Locale) => (v === undefined ? undefined : typeof v === 'string' ? v : v[locale]);
@@ -53,7 +55,7 @@ export type Photo = {
 	featured: boolean;
 };
 export type Reel = { name: string; src: string; poster: string; title: Text; caption?: Text };
-export type Gallery = { categories: { id: string; label: Record<Locale, string> }[]; photos: Photo[]; reels: Reel[] };
+export type Gallery = { categories: { id: string; label: Record<Locale, string> }[]; photos: Photo[]; reels: Reel[]; instagram: string[] };
 
 const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
@@ -160,7 +162,7 @@ function load(): Gallery {
 		};
 	});
 
-	return { categories: used.map((id) => ({ id, label: labelOf(id) })), photos: photos.map((p) => p.photo), reels };
+	return { categories: used.map((id) => ({ id, label: labelOf(id) })), photos: photos.map((p) => p.photo), reels, instagram: data.instagram };
 }
 
 let cache: Gallery | undefined;

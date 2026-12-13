@@ -44,8 +44,9 @@ const schema = z.object({
 		)
 		.default({}),
 	reels: z.array(z.object({ file: z.string(), title: text, caption: text.optional() })).default([]),
-	// Awards, listed under the page intro (e.g. a competition placing).
-	awards: z.array(text).default([]),
+	// Awards, listed under the page intro (e.g. a competition placing). Optional `url`, e.g. a
+	// certificate, turns the line into a link.
+	awards: z.array(z.object({ text, url: z.url().optional() })).default([]),
 	// Instagram profiles linked under the grid ("More on Instagram"), in this order.
 	instagram: z.array(z.url()).default([]),
 });
@@ -64,7 +65,7 @@ export type Photo = {
 };
 export type Reel = { name: string; src: string; poster: string; title: Text; caption?: Text };
 export type Category = { id: string; label: Record<Locale, string>; intro?: Text; badge?: Text; compact: boolean };
-export type Gallery = { categories: Category[]; photos: Photo[]; reels: Reel[]; instagram: string[]; awards: Text[] };
+export type Gallery = { categories: Category[]; photos: Photo[]; reels: Reel[]; instagram: string[]; awards: { text: Text; url?: string }[] };
 
 const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 

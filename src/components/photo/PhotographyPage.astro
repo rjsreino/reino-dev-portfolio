@@ -31,7 +31,12 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 	<p class="intro">{t.intro}</p>
 	{awards.length > 0 && (
 		<ul class="awards" aria-label={t.award}>
-			{awards.map((a) => <li><span class="award-tag">{t.award}</span>{pick(a, locale)}</li>)}
+			{awards.map((a) => (
+				<li>
+					<span class="award-tag">{t.award}</span>
+					{a.url ? <a href={a.url} target="_blank" rel="noopener noreferrer">{pick(a.text, locale)} ↗<span class="visually-hidden"> {strings[locale].newTab}</span></a> : pick(a.text, locale)}
+				</li>
+			))}
 		</ul>
 	)}
 </header>

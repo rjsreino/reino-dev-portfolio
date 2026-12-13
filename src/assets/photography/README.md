@@ -53,6 +53,7 @@ competition chapter uses it, with its result as the badge.
 
 **Awards** (`"awards"` in the JSON) are listed under the page intro, so a result is visible
 without scrolling to its photos. Currently: 3rd place, ASA League 2021 Photography Competition.
+Add `"url": "https://..."` next to an award's `text` to link it (e.g. to the certificate).
 
 **Competition photos:** put the 7 entries in `src/assets/photography/competition/`, run
 `npm run strip-exif`, build. The chapter appears (last in the strip) once the folder has photos;

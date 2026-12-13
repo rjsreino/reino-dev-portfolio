@@ -40,8 +40,10 @@
 	},
 	"awards": [
 		{
-			"en": "3rd place, ASA League 2021 Photography Competition",
-			"ko": "ASA League 2021 사진 공모전 3위"
+			"text": {
+				"en": "3rd place, ASA League 2021 Photography Competition",
+				"ko": "ASA League 2021 사진 공모전 3위"
+			}
 		}
 	],
 	"photos": {

@@ -143,8 +143,9 @@ if (root.classList.contains('motion') && !reduce.matches) {
 				SplitText.create(title, {
 					type: 'chars,lines',
 					mask: 'lines',
+					linesClass: 'hero-line', // masks get .hero-line-mask (global.css gives descenders room)
 					autoSplit: true,
-					onSplit: (self) => tl.from(self.chars, { yPercent: 115, duration: 1.1, stagger: 0.035 }, 0),
+					onSplit: (self) => tl.from(self.chars, { yPercent: 135, duration: 1.1, stagger: 0.035 }, 0),
 				});
 			}
 			if (rest.length) tl.from(rest, { y: 28, autoAlpha: 0, duration: 1, stagger: 0.09 }, 0.35);

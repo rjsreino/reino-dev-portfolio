@@ -66,6 +66,7 @@ cards.sort((a, b) => a.z - b.z);
 		--spread: 1;
 		--more: 1;
 		position: relative;
+		isolation: isolate; /* the cards' z-index stays inside the fan, under the sticky header */
 		height: calc(var(--card-h) * 1.25);
 		margin: 0 auto var(--space-7);
 		--card-w: clamp(6.5rem, 18vw, 11rem);

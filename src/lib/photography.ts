@@ -23,9 +23,13 @@ const modules = import.meta.glob<{ default: ImageMetadata }>(
 
 // A field can be one string for both languages, or { en, ko }.
 const text = z.union([z.string(), z.object({ en: z.string(), ko: z.string() })]);
-type Text = z.infer<typeof text>;
+export type Text = z.infer<typeof text>;
 const schema = z.object({
-	categories: z.record(z.string(), z.object({ en: z.string(), ko: z.string() })).default({}),
+	// Chapters of the gallery, one per folder: label, optional one-line intro, optional badge
+	// (e.g. a competition result). Their order here is the order on the page.
+	categories: z
+		.record(z.string(), z.object({ en: z.string(), ko: z.string(), intro: text.optional(), badge: text.optional() }))
+		.default({}),
 	photos: z
 		.record(
 			z.string(),
@@ -33,6 +37,7 @@ const schema = z.object({
 				alt: z.object({ en: z.string(), ko: z.string() }).optional(),
 				caption: text.optional(),
 				event: text.optional(),
+				date: text.optional(), // shown next to the event, e.g. "2026" or "Easter 2026"
 				featured: z.boolean().default(false),
 				order: z.number().optional(),
 			}),
@@ -52,10 +57,12 @@ export type Photo = {
 	alt: Record<Locale, string>;
 	caption?: Text;
 	event?: Text;
+	date?: Text;
 	featured: boolean;
 };
 export type Reel = { name: string; src: string; poster: string; title: Text; caption?: Text };
-export type Gallery = { categories: { id: string; label: Record<Locale, string> }[]; photos: Photo[]; reels: Reel[]; instagram: string[] };
+export type Category = { id: string; label: Record<Locale, string>; intro?: Text; badge?: Text };
+export type Gallery = { categories: Category[]; photos: Photo[]; reels: Reel[]; instagram: string[] };
 
 const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
@@ -88,7 +95,7 @@ function load(): Gallery {
 		}
 	}
 
-	const labelOf = (id: string) => data.categories[id] ?? { en: titleCase(id), ko: titleCase(id) };
+	const labelOf = (id: string) => { const c = data.categories[id]; return c ? { en: c.en, ko: c.ko } : { en: titleCase(id), ko: titleCase(id) }; };
 
 	const photos = Object.entries(modules).map(([key, mod]) => {
 		const path = key.slice(1);
@@ -109,6 +116,7 @@ function load(): Gallery {
 				},
 				caption: meta.caption,
 				event: meta.event,
+				date: meta.date,
 				featured: meta.featured,
 			} satisfies Photo,
 			order: meta.order ?? Infinity,
@@ -162,7 +170,7 @@ function load(): Gallery {
 		};
 	});
 
-	return { categories: used.map((id) => ({ id, label: labelOf(id) })), photos: photos.map((p) => p.photo), reels, instagram: data.instagram };
+	return { categories: used.map((id) => ({ id, label: labelOf(id), intro: data.categories[id]?.intro, badge: data.categories[id]?.badge })), photos: photos.map((p) => p.photo), reels, instagram: data.instagram };
 }
 
 let cache: Gallery | undefined;

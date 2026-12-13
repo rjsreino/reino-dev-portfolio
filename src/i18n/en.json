@@ -94,14 +94,9 @@
 		"description": "Event photography and video by Reino Joseph: conferences, live events and social content.",
 		"intro": "Event photography & video — conferences, live events, and social content.",
 		"kicker": "Photo & video",
-		"photos": "Photos",
 		"reels": "Reels",
-		"filterLabel": "Filter photos by category",
-		"all": "All",
-		"status": "{n} photos shown",
-		"statusOne": "1 photo shown",
 		"empty": "Photos are on their way. Check back soon.",
-		"instagram": "More of my event photos and videos are on Instagram:",
+		"instagram": "More of my event photos and videos are on these Instagram accounts.",
 		"open": "Open photo: {alt}",
 		"dialog": "Photo viewer",
 		"close": "Close",
@@ -109,6 +104,11 @@
 		"next": "Next photo",
 		"counter": "{i} of {n}",
 		"reelLabel": "Reels, scroll sideways",
-		"noVideo": "Your browser cannot play this video. Download it:"
+		"noVideo": "Your browser cannot play this video. Download it:",
+		"galleryLabel": "Photo gallery: scroll to move through it",
+		"count": "{n} photos",
+		"countOne": "1 photo",
+		"igTitle": "More on Instagram",
+		"endNote": "That's the end of the roll, for now."
 	}
 }

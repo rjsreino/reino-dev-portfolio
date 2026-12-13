@@ -28,6 +28,8 @@ if (root.classList.contains('motion') && !reduce.matches) {
 	document.addEventListener('menu:toggle', (e) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start()));
 	// So does the photo viewer (Lightbox.astro).
 	document.addEventListener('scroll:lock', (e) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start()));
+	// Jump to a scroll position (the photo strip uses it to bring a keyboard-focused photo into view).
+	document.addEventListener('scroll:to', (e) => lenis.scrollTo((e as CustomEvent<number>).detail, { immediate: true }));
 
 	const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
 
@@ -152,7 +154,7 @@ if (root.classList.contains('motion') && !reduce.matches) {
 		// under it, then the block pulls away to the right, line after line (dark on light, lime on dark).
 		// Headings only: SplitText names the element with aria-label and hides the lines, which is fine on
 		// a heading but would hide links (and is not allowed) on a plain <p>.
-		const headings = document.querySelectorAll<HTMLElement>('main h2, .feature h3, .sub, .prose h3');
+		const headings = document.querySelectorAll<HTMLElement>('main h2:not([data-no-wipe]), .feature h3, .sub, .prose h3');
 		for (const el of headings) {
 			SplitText.create(el, {
 				type: 'lines',
@@ -187,7 +189,7 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
 			'.card', '.filter', '.groups dt', '.groups dd p', '#about .text p',
 			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
-			'.shot figcaption', '.reel', '.photos .empty', '.photos .more', '#about .aside',
+			'.reel', '.photos .empty', '.ig .lead', '.ig-links', '#about .aside',
 		].join(',');
 		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
 		gsap.set(fades, { autoAlpha: 0, y: 32 });
@@ -195,29 +197,6 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			start: 'top 90%',
 			once: true,
 			onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease, overwrite: true }),
-		});
-
-		// --- Photography: clip wipe. A bar covers each photo (CSS, html.motion only) and pulls off
-		// to the right as it scrolls in, while the photo settles from 1.12x to 1x. Then .is-in hands
-		// the photo back to CSS (hover zoom).
-		const shots = gsap.utils.toArray<HTMLElement>('.shot .media');
-		ScrollTrigger.batch(shots, {
-			start: 'top 92%',
-			once: true,
-			onEnter: (batch) => {
-				const imgs = batch.map((el) => el.querySelector('img'));
-				gsap.fromTo(batch, { '--bar': 1 }, { '--bar': 0, duration: 0.9, ease: 'power3.inOut', stagger: 0.1 });
-				gsap.fromTo(imgs, { scale: 1.12 }, {
-					scale: 1,
-					duration: 1.5,
-					ease,
-					stagger: 0.1,
-					onComplete: () => {
-						for (const el of batch) el.classList.add('is-in');
-						gsap.set([...batch, ...imgs], { clearProps: 'all' });
-					},
-				});
-			},
 		});
 
 		// --- Dark band: its curved edges flatten as it scrolls up to fill the screen ---

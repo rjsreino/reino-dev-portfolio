@@ -1,0 +1,99 @@
+---
+// "More on Instagram": a fan of photo cards over the profile links. The cards are decoration
+// (the same photos are in the gallery), so they are hidden from screen readers.
+// With motion the fan opens as it scrolls into view; without it the fan is simply open.
+import { getImage } from 'astro:assets';
+import type { Photo } from '../../lib/photography';
+import { strings, type Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale; photos: Photo[]; instagram: string[] }
+const { locale, photos, instagram } = Astro.props;
+const t = strings[locale].photo;
+const handle = (url: string) => '@' + new URL(url).pathname.split('/').filter(Boolean)[0];
+
+// Up to five cards, portrait photos first (they suit the card shape); an odd number keeps one in the middle.
+const ordered = [...photos.filter((p) => p.image.height > p.image.width), ...photos.filter((p) => p.image.height <= p.image.width)];
+const n = ordered.length >= 5 ? 5 : ordered.length >= 3 ? 3 : 0;
+const cards = await Promise.all(
+	ordered.slice(0, n).map(async (p, i) => {
+		const img = await getImage({ src: p.image, width: Math.min(400, p.image.width), format: 'webp', quality: 75 });
+		const d = i - (n - 1) / 2;
+		return { src: img.src, w: img.attributes.width, h: img.attributes.height, d, z: 10 - Math.abs(d) };
+	}),
+);
+// Middle card on top: render the outer cards first.
+cards.sort((a, b) => a.z - b.z);
+---
+
+{instagram.length > 0 && (
+	<section class="section ig" id="instagram" aria-labelledby="ig-h">
+		<div class="wrap">
+			{cards.length > 0 && (
+				<div class="fan" aria-hidden="true" data-fan>
+					{cards.map((c) => (
+						<img src={c.src} width={c.w} height={c.h} alt="" loading="lazy" decoding="async" style={`--d: ${c.d}; --ad: ${Math.abs(c.d)}; z-index: ${c.z}`} />
+					))}
+				</div>
+			)}
+			<h2 id="ig-h">{t.igTitle}</h2>
+			<p class="lead muted">{t.instagram}</p>
+			<ul class="ig-links">
+				{instagram.map((url) => (
+					<li><a class="btn ghost" href={url} target="_blank" rel="noopener noreferrer">{handle(url)} ↗<span class="visually-hidden"> {strings[locale].newTab}</span></a></li>
+				))}
+			</ul>
+		</div>
+	</section>
+)}
+
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	const fan = document.querySelector<HTMLElement>('[data-fan]');
+	const root = document.documentElement;
+	if (fan && root.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		gsap.registerPlugin(ScrollTrigger);
+		gsap.fromTo(fan, { '--spread': 0 }, { '--spread': 1, duration: 1.4, ease: 'expo.out', onComplete: () => fan.classList.add('is-open'), scrollTrigger: { trigger: fan, start: 'top 85%', once: true } });
+	}
+</script>
+
+<style>
+	.ig { text-align: center; }
+	.ig h2, .ig h2 :global(.wipe-line) { margin-inline: auto; }
+	.lead { max-width: 40ch; margin-inline: auto; }
+	.fan {
+		--spread: 1;
+		--more: 1;
+		position: relative;
+		height: calc(var(--card-h) * 1.25);
+		margin: 0 auto var(--space-7);
+		--card-w: clamp(6.5rem, 18vw, 11rem);
+		--card-h: calc(var(--card-w) * 1.4);
+	}
+	:global(html.motion) .fan { --spread: 0; }
+	.fan img {
+		position: absolute;
+		left: 50%;
+		top: 0;
+		width: var(--card-w);
+		height: var(--card-h);
+		margin-left: calc(var(--card-w) / -2);
+		object-fit: cover;
+		border-radius: calc(var(--radius) * 2);
+		border: 1px solid var(--border);
+		background: var(--surface);
+		box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+		transform-origin: 50% 120%;
+		transform:
+			translateX(calc(var(--d) * 58% * var(--spread) * var(--more)))
+			translateY(calc(var(--ad) * 5% * var(--spread)))
+			rotate(calc(var(--d) * 8deg * var(--spread) * var(--more)));
+	}
+	/* Hover ease only once the fan is open (a transition would lag behind the opening tween). */
+	.fan:global(.is-open) img, :global(html:not(.motion)) .fan img { transition: transform 500ms var(--ease); }
+	@media (hover: hover) and (pointer: fine) {
+		.fan:hover { --more: 1.15; }
+	}
+	.ig-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); list-style: none; margin: var(--space-5) 0 0; padding: 0; }
+</style>

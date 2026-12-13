@@ -1,0 +1,393 @@
+---
+// The gallery: one long strip of photos, a chapter per folder.
+// - Desktop with motion: the section pins and the strip slides sideways as you scroll down,
+//   each photo drifting inside its frame; the photo in the middle gets viewfinder marks and the
+//   frame counter follows it.
+// - Phones, reduced motion, no JS: the same strip as a native sideways-scrolling row.
+// The column rhythm (large single, stacked pair, small offset single) is worked out here from
+// each photo's shape, so adding a photo never needs a layout change.
+import { Picture, getImage } from 'astro:assets';
+import { pick, type Category, type Photo } from '../../lib/photography';
+import { strings, type Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale; categories: Category[]; photos: Photo[]; instagram?: boolean }
+const { locale, categories, photos, instagram = false } = Astro.props;
+const t = strings[locale].photo;
+
+// Desktop and phone track heights in px at their largest (for `sizes`); keep in step with --th below.
+const TH_DESK = 736;
+const TH_MOB = 544;
+const SCALE = { L: 1, S: 0.62, P: 0.42 } as const; // a pair (2 x 0.42 + labels + gap) must fit in one column
+type Kind = keyof typeof SCALE;
+const RHYTHM: Kind[] = ['L', 'P', 'S', 'L', 'S', 'P'];
+const ALIGN = ['start', 'end', 'center'] as const;
+const GAPS = [3, 7, 4.5, 9]; // rem before each column
+
+const total = photos.length;
+let n = 0; // running photo number across chapters
+
+const chapters = await Promise.all(
+	categories.map(async (c) => {
+		const list = photos.filter((p) => p.category === c.id);
+		const items = await Promise.all(
+			list.map(async (p) => {
+				const w = p.image.width;
+				const [mid, large] = await Promise.all([
+					getImage({ src: p.image, width: Math.min(1100, w), format: 'webp', quality: 80 }),
+					getImage({ src: p.image, width: Math.min(2000, w), format: 'webp', quality: 80 }),
+				]);
+				const event = pick(p.event, locale);
+				const date = pick(p.date, locale);
+				const caption = pick(p.caption, locale);
+				return {
+					p,
+					ar: p.image.width / p.image.height,
+					label: [event, date].filter(Boolean).join(' · '),
+					text: [caption, event, date].filter(Boolean).join(' · '),
+					large,
+					srcset: `${mid.src} ${mid.attributes.width}w, ${large.src} ${large.attributes.width}w`,
+				};
+			}),
+		);
+		// Columns: follow the rhythm; a pair needs two photos that are not portrait.
+		type Item = (typeof items)[number] & { kind: Kind; num: number };
+		const cols: { kind: Kind; align: string; gap: number; items: Item[] }[] = [];
+		let r = 0;
+		for (let i = 0; i < items.length; ) {
+			let kind = RHYTHM[r % RHYTHM.length];
+			const pairable = items[i + 1] && items[i].ar >= 0.9 && items[i + 1].ar >= 0.9;
+			if (kind === 'P' && !pairable) kind = 'S';
+			const take = kind === 'P' ? 2 : 1;
+			const align = kind === 'S' ? ALIGN[cols.length % ALIGN.length] : 'center';
+			cols.push({ kind, align, gap: GAPS[cols.length % GAPS.length], items: items.slice(i, i + take).map((it) => ({ ...it, kind, num: ++n })) });
+			i += take;
+			r++;
+		}
+		return { c, count: list.length, cols };
+	}),
+);
+
+const sizes = (ar: number, kind: Kind) => {
+	const d = Math.round(TH_DESK * SCALE[kind] * ar * 1.12);
+	const m = Math.round(TH_MOB * SCALE[kind] * ar);
+	return `(min-width: 56rem) ${d}px, ${m}px`;
+};
+const pad = (x: number) => String(x).padStart(2, '0');
+const countText = (k: number) => (k === 1 ? t.countOne : t.count.replace('{n}', String(k)));
+---
+
+<section class="track-section" data-track-section aria-label={t.galleryLabel}>
+	<div class="track-viewport" data-track-viewport tabindex="0" aria-label={t.galleryLabel}>
+		<div class="track" data-track data-gallery>
+			{chapters.map(({ c, count, cols }) => (
+				<div class="chapter" role="group" aria-labelledby={`ch-${c.id}`}>
+					<div class="chapter-card">
+						{c.badge && <p class="badge">{pick(c.badge, locale)}</p>}
+						<h2 id={`ch-${c.id}`} data-no-wipe>{c.label[locale]}</h2>
+						{c.intro && <p class="chapter-intro">{pick(c.intro, locale)}</p>}
+						<p class="chapter-count">{countText(count)}</p>
+					</div>
+					{cols.map((col) => (
+						<div class="col" data-kind={col.kind} style={`--gap: ${col.gap}rem; justify-content: ${col.align}`}>
+							{col.items.map((it) => (
+								<figure class="frame" style={`--ar: ${it.ar.toFixed(4)}; --s: ${SCALE[it.kind]}`} data-num={pad(it.num)} data-chapter={c.label[locale]}>
+									{it.label && <figcaption class="frame-label">{it.label}</figcaption>}
+									<a
+										class="frame-media"
+										href={it.large.src}
+										data-lb
+										data-srcset={it.srcset}
+										data-w={it.large.attributes.width}
+										data-h={it.large.attributes.height}
+										data-caption={it.text}
+									>
+										<span class="frame-clip">
+											<Picture
+												src={it.p.image}
+												alt={it.p.alt[locale]}
+												formats={['avif', 'webp']}
+												widths={[480, 800, 1200, 1600].filter((w) => w <= it.p.image.width)}
+												sizes={sizes(it.ar, it.kind)}
+												loading={it.num <= 2 ? 'eager' : 'lazy'}
+												decoding="async"
+											/>
+										</span>
+									</a>
+								</figure>
+							))}
+						</div>
+					))}
+				</div>
+			))}
+			<div class="end-card">
+				<p>{t.endNote}</p>
+				{instagram && <a href="#instagram">{t.igTitle} ↓</a>}
+			</div>
+		</div>
+	</div>
+	<div class="hud wrap" aria-hidden="true">
+		<p class="counter"><span class="num" data-count>01</span> / {pad(total)} <span class="chapter-now" data-chapter-now>{chapters[0]?.c.label[locale]}</span></p>
+		<div class="progress"><span data-progress></span></div>
+	</div>
+</section>
+
+<script>
+	import gsap from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	const section = document.querySelector<HTMLElement>('[data-track-section]');
+	if (section) {
+		gsap.registerPlugin(ScrollTrigger);
+		const root = document.documentElement;
+		const viewport = section.querySelector<HTMLElement>('[data-track-viewport]')!;
+		const track = section.querySelector<HTMLElement>('[data-track]')!;
+		const frames = [...track.querySelectorAll<HTMLElement>('.frame')];
+		const countEl = section.querySelector<HTMLElement>('[data-count]')!;
+		const chapterEl = section.querySelector<HTMLElement>('[data-chapter-now]')!;
+		const bar = section.querySelector<HTMLElement>('[data-progress]')!;
+		const motion = root.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		// --- Frame counter + viewfinder marks: follow the photo nearest the middle of the screen ---
+		let centers: number[] = [];
+		const measure = () => {
+			const left = track.getBoundingClientRect().left;
+			centers = frames.map((f) => {
+				const r = f.querySelector('.frame-media')!.getBoundingClientRect();
+				return r.left - left + r.width / 2;
+			});
+		};
+		let current = -1;
+		const follow = (progress: number) => {
+			if (!centers.length) measure();
+			const mid = innerWidth / 2 - track.getBoundingClientRect().left;
+			let best = 0;
+			for (let i = 1; i < centers.length; i++) if (Math.abs(centers[i] - mid) < Math.abs(centers[best] - mid)) best = i;
+			bar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+			if (best === current) return;
+			frames[current]?.classList.remove('is-focus');
+			current = best;
+			frames[best].classList.add('is-focus');
+			countEl.textContent = frames[best].dataset.num ?? '';
+			chapterEl.textContent = frames[best].dataset.chapter ?? '';
+		};
+		addEventListener('resize', () => { centers = []; });
+
+		// Native row (phones, reduced motion): follow the row's own scroll.
+		viewport.addEventListener('scroll', () => {
+			if (section.classList.contains('is-pinned')) return;
+			follow(viewport.scrollLeft / Math.max(1, viewport.scrollWidth - viewport.clientWidth));
+		}, { passive: true });
+		follow(0);
+
+		// --- Reveal: each photo is uncovered by a wiping bar as it comes into view (motion only) ---
+		if (motion) {
+			const io = new IntersectionObserver((entries) => {
+				for (const e of entries) {
+					if (!e.isIntersecting) continue;
+					io.unobserve(e.target);
+					const f = e.target as HTMLElement;
+					const clip = f.querySelector('.frame-clip');
+					const img = f.querySelector('img');
+					gsap.fromTo(clip, { '--bar': 1 }, { '--bar': 0, duration: 0.9, ease: 'power3.inOut', onComplete: () => { f.classList.add('is-in'); gsap.set(clip, { clearProps: '--bar' }); } });
+					gsap.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.5, ease: 'expo.out' });
+				}
+			}, { threshold: 0.15 });
+			for (const f of frames) io.observe(f);
+		}
+
+		// --- Desktop with motion: pin the section and slide the strip sideways while scrolling down ---
+		let tween: gsap.core.Tween | undefined;
+		if (motion) {
+			const mm = gsap.matchMedia();
+			mm.add('(min-width: 56rem) and (min-height: 560px)', () => {
+				section.classList.add('is-pinned');
+				const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+				tween = gsap.to(track, {
+					x: () => -distance(),
+					ease: 'none',
+					scrollTrigger: {
+						trigger: section,
+						start: 'top top',
+						end: () => `+=${distance() * 1.15}`, // a little more scroll than movement: unhurried
+						pin: true,
+						scrub: true,
+						invalidateOnRefresh: true,
+						onRefresh: measure,
+						onUpdate: (self) => follow(self.progress),
+					},
+				});
+				// Each photo drifts inside its frame as it crosses the screen.
+				for (const f of frames) {
+					gsap.fromTo(f.querySelector('img'), { xPercent: -4 }, {
+						xPercent: 4,
+						ease: 'none',
+						scrollTrigger: { trigger: f, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
+					});
+				}
+				return () => {
+					section.classList.remove('is-pinned');
+					tween = undefined;
+					centers = [];
+				};
+			});
+		}
+
+		// Keyboard: tabbing to a photo off to the side scrolls the page to where the strip shows it.
+		track.addEventListener('focusin', (e) => {
+			const st = tween?.scrollTrigger;
+			if (!st) return;
+			const r = (e.target as HTMLElement).getBoundingClientRect();
+			if (r.left >= 0 && r.right <= innerWidth) return;
+			const x = r.left + r.width / 2 - track.getBoundingClientRect().left - innerWidth / 2;
+			const span = Math.max(1, track.scrollWidth - viewport.clientWidth);
+			const p = Math.min(1, Math.max(0, x / span));
+			document.dispatchEvent(new CustomEvent('scroll:to', { detail: st.start + p * (st.end - st.start) }));
+		});
+	}
+</script>
+
+<style>
+	.track-section {
+		/* Track height: the tallest frame. Phones and the native row use the smaller one. */
+		--th: min(58svh, 34rem);
+		--maxw: 84vw;
+		--label: 1.75rem;
+		position: relative;
+		padding-block: var(--space-6) var(--space-7);
+		border-top: 1px solid var(--border);
+	}
+	.track-viewport {
+		position: relative;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		scrollbar-width: thin;
+		padding-bottom: var(--space-4);
+	}
+	.track-viewport:focus-visible { outline-offset: -3px; }
+	.track {
+		display: flex;
+		align-items: stretch;
+		width: max-content;
+		height: calc(var(--th) + var(--label));
+		padding-inline: var(--gutter);
+	}
+	.chapter { display: flex; align-items: stretch; }
+	.chapter + .chapter { margin-left: 8rem; }
+
+	.chapter-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		width: min(78vw, 20rem);
+		padding-right: var(--space-5);
+		scroll-snap-align: start;
+	}
+	.chapter-card h2 { font-size: var(--text-h2); margin: 0; }
+	.badge {
+		align-self: flex-start;
+		margin: 0 0 var(--space-4);
+		padding: 0.1rem 0.7rem;
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--accent-ink);
+		font-weight: 800;
+		font-size: var(--text-sm);
+	}
+	.chapter-intro { margin: var(--space-4) 0 0; max-width: 28ch; }
+	.chapter-count { margin: var(--space-3) 0 0; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+
+	.col { display: flex; flex-direction: column; gap: var(--space-4); margin-left: calc(var(--gap) * 0.6); }
+	@media (min-width: 56rem) { .col { margin-left: var(--gap); } }
+	.frame { margin: 0; display: flex; flex-direction: column; scroll-snap-align: center; }
+	.frame-label {
+		height: var(--label);
+		margin: 0;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+	:lang(ko) .frame-label { letter-spacing: 0; }
+	/* No label: keep the photo on the same baseline as labelled ones. */
+	.frame:not(:has(.frame-label)) { padding-top: var(--label); }
+	.col[data-kind='P'] .frame + .frame { padding-top: 0; }
+
+	/* Frame size: its share of the track height, but never wider than --maxw (wide photos). */
+	.frame-media {
+		--fh: min(calc(var(--th) * var(--s)), calc(var(--maxw) * var(--s) / var(--ar)));
+		position: relative;
+		display: block;
+		height: var(--fh);
+		width: calc(var(--fh) * var(--ar));
+	}
+	.frame-clip { position: absolute; inset: 0; overflow: clip; border-radius: var(--radius); background: var(--surface); }
+	.frame-clip :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+	/* Clip wipe (motion): a bar covers the photo until it scrolls in, then pulls off to the right. */
+	.frame-clip::after { content: ''; position: absolute; inset: 0; background: var(--wipe); transform: scaleX(var(--bar)); transform-origin: right; pointer-events: none; }
+	:global(html.motion) .frame:not(.is-in) .frame-clip { --bar: 1; }
+	.frame-media:focus-visible { outline-offset: 6px; }
+
+	/* Viewfinder: lime corner marks around the photo in the middle of the screen. */
+	.frame-media::before {
+		--c: var(--accent-line);
+		--l: 1.1rem;
+		--w: 2px;
+		content: '';
+		position: absolute;
+		z-index: 1;
+		inset: -0.6rem;
+		pointer-events: none;
+		background:
+			linear-gradient(var(--c) 0 0) top left / var(--l) var(--w),
+			linear-gradient(var(--c) 0 0) top left / var(--w) var(--l),
+			linear-gradient(var(--c) 0 0) top right / var(--l) var(--w),
+			linear-gradient(var(--c) 0 0) top right / var(--w) var(--l),
+			linear-gradient(var(--c) 0 0) bottom left / var(--l) var(--w),
+			linear-gradient(var(--c) 0 0) bottom left / var(--w) var(--l),
+			linear-gradient(var(--c) 0 0) bottom right / var(--l) var(--w),
+			linear-gradient(var(--c) 0 0) bottom right / var(--w) var(--l);
+		background-repeat: no-repeat;
+		opacity: 0;
+		transform: scale(1.04);
+		transition: opacity 300ms var(--ease), transform 450ms var(--ease);
+	}
+	.frame.is-focus .frame-media::before { opacity: 1; transform: none; }
+
+	.end-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		width: min(78vw, 18rem);
+		margin-left: 8rem;
+		padding-right: var(--gutter);
+		scroll-snap-align: end;
+	}
+	.end-card p { font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.02em; }
+	.end-card a { font-weight: 600; width: fit-content; }
+
+	.hud { display: flex; align-items: center; gap: var(--space-5); margin-top: var(--space-4); }
+	.counter { margin: 0; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.counter .num { color: var(--fg); font-weight: 800; }
+	.chapter-now { margin-left: var(--space-3); color: var(--fg); font-weight: 600; }
+	.progress { flex: 1; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+	.progress span { display: block; height: 100%; background: var(--accent-line); transform: scaleX(0); transform-origin: left; }
+
+	/* Pinned (desktop, motion): full-height stage; the strip is moved by motion, not scrolled. */
+	.track-section:global(.is-pinned) {
+		--th: min(calc(100svh - var(--header-h) - 10rem), 46rem);
+		--maxw: 58vw;
+		height: 100svh;
+		padding: calc(var(--header-h) + var(--space-5)) 0 var(--space-5);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		overflow: clip;
+	}
+	.track-section:global(.is-pinned) .track-viewport { overflow: visible; padding-bottom: 0; }
+	.track-section:global(.is-pinned) .track { will-change: transform; }
+	/* Room for the drift inside each frame. */
+	.track-section:global(.is-pinned) .frame-clip :global(img) { width: 112%; max-width: none; margin-left: -6%; }
+</style>

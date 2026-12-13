@@ -1,8 +1,29 @@
 {
 	"categories": {
-		"events": { "en": "Events", "ko": "행사" },
-		"people": { "en": "People", "ko": "인물" },
-		"details": { "en": "Details", "ko": "디테일" }
+		"events": {
+			"en": "Events",
+			"ko": "행사",
+			"intro": {
+				"en": "Live events, from the stage to the crowd.",
+				"ko": "무대에서 객석까지, 현장의 순간들."
+			}
+		},
+		"people": {
+			"en": "People",
+			"ko": "인물",
+			"intro": {
+				"en": "Portraits and candid moments.",
+				"ko": "인물 사진과 자연스러운 순간들."
+			}
+		},
+		"details": {
+			"en": "Details",
+			"ko": "디테일",
+			"intro": {
+				"en": "The small things that set the mood.",
+				"ko": "분위기를 만드는 작은 것들."
+			}
+		}
 	},
 	"photos": {
 		"placeholder-stage.jpg": {
@@ -10,13 +31,34 @@
 				"en": "Placeholder: lime and dark gradient standing in for a stage photo",
 				"ko": "자리표시 이미지: 무대 사진 대신 들어간 라임색 그라데이션"
 			},
-			"caption": { "en": "Keynote stage, opening session", "ko": "기조연설 무대, 개막 세션" },
+			"caption": {
+				"en": "Keynote stage, opening session",
+				"ko": "기조연설 무대, 개막 세션"
+			},
 			"event": "Placeholder Conference 2026",
-			"featured": true
+			"featured": true,
+			"date": "2026"
 		},
 		"placeholder-portrait.jpg": {
-			"caption": { "en": "Speaker portrait", "ko": "연사 인물 사진" },
+			"caption": {
+				"en": "Speaker portrait",
+				"ko": "연사 인물 사진"
+			},
 			"order": 1
+		},
+		"placeholder-worship-night.jpg": {
+			"event": "Placeholder Worship Night",
+			"date": {
+				"en": "Easter 2026",
+				"ko": "2026 부활절"
+			}
+		},
+		"placeholder-speaker.jpg": {
+			"event": "Placeholder Conference 2026",
+			"caption": {
+				"en": "Guest speaker",
+				"ko": "초청 연사"
+			}
 		}
 	},
 	"reels": [],

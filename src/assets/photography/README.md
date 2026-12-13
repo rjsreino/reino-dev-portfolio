@@ -28,13 +28,28 @@ you never need to edit code to add a photo or a reel.
 
 3. `npm run build`, check, commit.
 
-**New category:** create a new folder (e.g. `src/assets/photography/sports/`). It shows up as
-a filter button once it holds a photo. To give it proper EN/KO labels and a position in the
-filter row, add it to `categories` in `src/data/photography.json` (otherwise the label is the
-folder name).
+**How the page shows them:** one long strip, a chapter per folder. On desktop the strip
+slides sideways as you scroll down; on phones it is a swipe row. The layout (large single,
+stacked pair, small offset single) is worked out from each photo's shape, so there is nothing
+to arrange by hand. Aim for your best 12–20 photos rather than everything.
 
-**Order:** featured photos first, then by `order` (lower first), then newest file first.
-Note the grid fills column by column (CSS columns), so the order reads top to bottom.
+**Chapters:** each folder is a chapter. Create a new folder (e.g. `src/assets/photography/sports/`)
+for a new one. In `src/data/photography.json` → `categories` you can give it EN/KO labels, a
+one-line `intro` and an optional `badge` (a lime pill above the heading). The order of
+`categories` is the chapter order; folders not listed come last, labelled with the folder name.
+
+```json
+"categories": {
+  "competition": {
+    "en": "Competition", "ko": "공모전",
+    "intro": { "en": "My entry to ...", "ko": "..." },
+    "badge": { "en": "Finalist · 2019", "ko": "결선 진출 · 2019" }
+  }
+}
+```
+
+**Order inside a chapter:** featured photos first, then by `order` (lower first), then newest
+file first.
 
 ## Alt text, captions, featured (optional)
 
@@ -47,14 +62,17 @@ when two folders share a name):
     "alt": { "en": "Speaker on stage under blue light", "ko": "푸른 조명 아래 무대 위 연사" },
     "caption": { "en": "Opening keynote", "ko": "개막 기조연설" },
     "event": "PyCon Korea 2026",
+    "date": { "en": "Easter 2026", "ko": "2026 부활절" },
     "featured": true,
     "order": 1
   }
 }
 ```
 
-- Every field is optional. `caption` and `event` take one string for both languages or
-  `{ "en", "ko" }`.
+- Every field is optional. `caption`, `event` and `date` take one string for both languages
+  or `{ "en", "ko" }`.
+- `event` and `date` form the small label above the photo ("PyCon Korea 2026 · Easter 2026");
+  the caption shows in the large view.
 - Without `alt`, the photo gets a generic one ("Photo from <event>" or "Events photo"). Real
   alt text is better: describe what is in the picture.
 - The first `featured` photo is also the page's social preview image (cropped to 1200×630).

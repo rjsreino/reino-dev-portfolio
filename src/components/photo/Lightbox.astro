@@ -44,7 +44,7 @@ const t = strings[Astro.props.locale].photo;
 		const inView = (el: Element | null) => {
 			if (!el) return false;
 			const r = el.getBoundingClientRect();
-			return r.bottom > 0 && r.top < innerHeight;
+			return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
 		};
 		// Morph only when motion is on and the browser supports same-document View Transitions.
 		const morph = (update: () => void, from: Element | null, to: Element | null) => {

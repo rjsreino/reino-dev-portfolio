@@ -269,6 +269,14 @@ html.motion-ready .btn:hover { transform: none; }
 		from { clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%); }
 		to { clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%); }
 	}
+	/* Lightbox (photography): the thumbnail morphs into the large photo, the page itself just
+	   cross-fades under it, with no lime sweep. Lightbox.astro adds html.lb-vt for its transitions. */
+	html.lb-vt::view-transition { background: none; }
+	html.lb-vt::view-transition-old(root) { animation: lb-fade 260ms var(--ease) both reverse; }
+	html.lb-vt::view-transition-new(root) { animation: lb-fade 260ms var(--ease) both; }
+	::view-transition-group(lb-photo) { animation-duration: 480ms; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+	::view-transition-old(lb-photo), ::view-transition-new(lb-photo) { height: 100%; object-fit: contain; }
+	@keyframes lb-fade { from { opacity: 0; } }
 	@keyframes vt-follow {
 		from { clip-path: polygon(125% 0, 100% 0, 100% 100%, 100% 100%); }
 		to { clip-path: polygon(0 0, 100% 0, 100% 100%, -25% 100%); }

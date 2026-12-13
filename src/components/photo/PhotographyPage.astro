@@ -208,9 +208,15 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 	.shot figure { margin: 0; }
 	.media { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
 	.media :global(img) { display: block; width: 100%; height: auto; }
+	/* Clip wipe: a bar (--bar 1 to 0) covers each photo until motion.ts pulls it off to the right
+	   while the photo settles from 1.12x, then marks it .is-in. Same bar as the Experience and
+	   Archive rows. Pre-covered only under html.motion, so without JS photos are plain. */
+	.media::after { content: ''; position: absolute; inset: 0; background: var(--wipe); transform: scaleX(var(--bar)); transform-origin: right; pointer-events: none; }
+	:global(html.motion) .media:not(.is-in) { --bar: 1; }
+	:global(html.motion) .media:not(.is-in) :global(img) { transform: scale(1.12); }
 	@media (hover: hover) and (pointer: fine) {
-		.media :global(img) { transition: transform 700ms var(--ease); }
-		.media:hover :global(img) { transform: scale(1.04); }
+		.media.is-in :global(img) { transition: transform 700ms var(--ease); }
+		.media.is-in:hover :global(img) { transform: scale(1.04); }
 	}
 	.media:focus-visible { outline-offset: 4px; }
 	.shot figcaption { display: flex; flex-direction: column; margin-top: var(--space-2); font-size: var(--text-sm); line-height: 1.45; }

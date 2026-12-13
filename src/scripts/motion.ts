@@ -197,6 +197,29 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease, overwrite: true }),
 		});
 
+		// --- Photography: clip wipe. A bar covers each photo (CSS, html.motion only) and pulls off
+		// to the right as it scrolls in, while the photo settles from 1.12x to 1x. Then .is-in hands
+		// the photo back to CSS (hover zoom).
+		const shots = gsap.utils.toArray<HTMLElement>('.shot .media');
+		ScrollTrigger.batch(shots, {
+			start: 'top 92%',
+			once: true,
+			onEnter: (batch) => {
+				const imgs = batch.map((el) => el.querySelector('img'));
+				gsap.fromTo(batch, { '--bar': 1 }, { '--bar': 0, duration: 0.9, ease: 'power3.inOut', stagger: 0.1 });
+				gsap.fromTo(imgs, { scale: 1.12 }, {
+					scale: 1,
+					duration: 1.5,
+					ease,
+					stagger: 0.1,
+					onComplete: () => {
+						for (const el of batch) el.classList.add('is-in');
+						gsap.set([...batch, ...imgs], { clearProps: 'all' });
+					},
+				});
+			},
+		});
+
 		// --- Dark band: its curved edges flatten as it scrolls up to fill the screen ---
 		for (const band of document.querySelectorAll<HTMLElement>('[data-band]')) {
 			gsap.fromTo(band, { '--curve': '16vw' }, { '--curve': '2vw', ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 20%', scrub: true } });

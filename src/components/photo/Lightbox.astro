@@ -1,6 +1,7 @@
 ---
 // Photo viewer on a native <dialog>. showModal() makes the rest of the page inert (so focus stays
-// inside) and Esc closes it; this adds arrows, swipe and focus return. Without JS each thumbnail links to its large image.
+// inside) and Esc closes it; this adds arrows, swipe, focus return and a thumbnail-to-photo morph
+// (same-document View Transition, motion only). Without JS each thumbnail links to its large image.
 import { strings, type Locale } from '../../i18n/utils';
 
 interface Props { locale: Locale }
@@ -45,7 +46,21 @@ const t = strings[Astro.props.locale].photo;
 			const r = el.getBoundingClientRect();
 			return r.bottom > 0 && r.top < innerHeight;
 		};
-		const morph = (update: () => void, _from: Element | null, _to: Element | null) => update();
+		// Morph only when motion is on and the browser supports same-document View Transitions.
+		const morph = (update: () => void, from: Element | null, to: Element | null) => {
+			if (!to || !root.classList.contains('motion-ready') || !document.startViewTransition || !inView(from)) return update();
+			(from as HTMLElement).style.viewTransitionName = 'lb-photo';
+			root.classList.add('lb-vt');
+			const vt = document.startViewTransition(() => {
+				(from as HTMLElement).style.viewTransitionName = '';
+				(to as HTMLElement).style.viewTransitionName = 'lb-photo';
+				update();
+			});
+			vt.finished.finally(() => {
+				(to as HTMLElement).style.viewTransitionName = '';
+				root.classList.remove('lb-vt');
+			});
+		};
 
 		const show = (n: number) => {
 			index = (n + list.length) % list.length;

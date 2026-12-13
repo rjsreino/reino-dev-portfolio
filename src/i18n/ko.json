@@ -16,7 +16,8 @@
 		"role": "소프트웨어 엔지니어 (모바일·풀스택·AI)"
 	},
 	"footer": {
-		"rights": "모든 권리 보유."
+		"rights": "모든 권리 보유.",
+		"photography": "사진·영상"
 	},
 	"home": {
 		"resume": "이력서 PDF",
@@ -39,7 +40,8 @@
 		"contactLead": "이메일로 연락 주시면 가장 빠르게 확인합니다.",
 		"email": "이메일",
 		"present": "현재",
-		"resumeFallback": "이력서 PDF (영문)"
+		"resumeFallback": "이력서 PDF (영문)",
+		"photoLink": "행사 사진과 영상도 찍습니다."
 	},
 	"case": {
 		"back": "전체 프로젝트",
@@ -66,7 +68,8 @@
 		"portfolio": "포트폴리오",
 		"caseStudy": "프로젝트 상세",
 		"footerHome": "프로젝트 · 경력 · 연락처",
-		"imageAlt": "{title} 미리보기 이미지"
+		"imageAlt": "{title} 미리보기 이미지",
+		"photography": "사진·영상"
 	},
 	"marquee": {
 		"skills": [
@@ -84,5 +87,28 @@
 			"프리랜서",
 			"연구 프로젝트"
 		]
+	},
+	"photo": {
+		"title": "사진·영상",
+		"metaTitle": "사진·영상 · Reino Joseph",
+		"description": "레이노 조셉의 행사 사진과 영상. 컨퍼런스, 라이브 행사, SNS 콘텐츠.",
+		"intro": "컨퍼런스와 라이브 행사, SNS 콘텐츠를 위한 행사 사진과 영상을 찍습니다.",
+		"kicker": "사진·영상",
+		"photos": "사진",
+		"reels": "릴스",
+		"filterLabel": "분류별로 사진 보기",
+		"all": "전체",
+		"status": "사진 {n}장 표시 중",
+		"statusOne": "사진 1장 표시 중",
+		"empty": "사진을 준비하고 있습니다. 곧 채워질 예정입니다.",
+		"emptyReels": "릴스를 준비하고 있습니다.",
+		"open": "사진 크게 보기: {alt}",
+		"dialog": "사진 보기",
+		"close": "닫기",
+		"prev": "이전 사진",
+		"next": "다음 사진",
+		"counter": "{n}장 중 {i}번째",
+		"reelLabel": "릴스, 옆으로 넘겨 보기",
+		"noVideo": "이 브라우저에서는 영상을 재생할 수 없습니다. 파일로 받기:"
 	}
 }

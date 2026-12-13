@@ -1,4 +1,4 @@
-// /og/en.png, /og/ko.png, /og/en-<slug>.png, /og/ko-<slug>.png
+// /og/en.png, /og/ko.png, /og/en-<slug>.png, /og/ko-<slug>.png, /og/<lang>-photography.png
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { profiles } from '../../data/profile';
@@ -11,6 +11,13 @@ export const getStaticPaths = (async () => {
 		params: { key: lang },
 		props: { lang, kicker: strings[lang].og.portfolio, title: profiles[lang].name, subtitle: profiles[lang].role, footer: strings[lang].og.footerHome },
 	}));
+	// Photography page fallback card (used when no photo is marked "featured").
+	for (const lang of locales) {
+		paths.push({
+			params: { key: `${lang}-photography` },
+			props: { lang, kicker: strings[lang].og.photography, title: strings[lang].photo.title, subtitle: strings[lang].photo.intro, footer: `${profiles[lang].name} · ${profiles[lang].role}` },
+		});
+	}
 	const cases = await getCollection('projects', (p) => p.data.caseStudy);
 	for (const p of cases) {
 		const [lang, slug] = p.id.split('/') as [Locale, string];

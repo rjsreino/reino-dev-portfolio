@@ -1,0 +1,240 @@
+---
+// /photography and /ko/photography. Photos and reels are found automatically:
+// see src/assets/photography/README.md.
+import { Picture, getImage } from 'astro:assets';
+import { getGallery, pick } from '../../lib/photography';
+import { profiles } from '../../data/profile';
+import { strings, type Locale } from '../../i18n/utils';
+import Contact from '../home/Contact.astro';
+import Lightbox from './Lightbox.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = strings[locale].photo;
+const profile = profiles[locale];
+const { categories, photos, reels } = getGallery();
+
+// Large versions for the lightbox; the thumbnail links straight to one, so a click works without JS.
+const items = await Promise.all(
+	photos.map(async (p) => {
+		const w = p.image.width;
+		const [mid, large] = await Promise.all([
+			getImage({ src: p.image, width: Math.min(1100, w), format: 'webp', quality: 80 }),
+			getImage({ src: p.image, width: Math.min(2000, w), format: 'webp', quality: 80 }),
+		]);
+		const event = pick(p.event, locale);
+		const caption = pick(p.caption, locale);
+		return {
+			p,
+			alt: p.alt[locale],
+			event,
+			caption,
+			text: [caption, event].filter(Boolean).join(' · '),
+			large,
+			srcset: `${mid.src} ${mid.attributes.width}w, ${large.src} ${large.attributes.width}w`,
+		};
+	}),
+);
+
+// Resume link for the shared contact block, as on the home page.
+const cvFile = 'CV_Reino Joseph_General.pdf';
+const tHome = strings[locale].home;
+const resume = { url: `/${encodeURIComponent(cvFile)}`, file: cvFile, label: locale === 'ko' ? tHome.resumeFallback : tHome.resume };
+
+// Without JS the reels show their posters through a CSS background (the JS version sets the
+// poster attribute only as a reel nears the screen, so posters never load up front).
+const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.poster}") center/cover}`).join('');
+---
+
+<header class="wrap head" data-hero>
+	<p class="kicker">{t.kicker}</p>
+	<h1>{t.title}</h1>
+	<p class="intro">{t.intro}</p>
+</header>
+
+<section class="section photos" aria-labelledby="photos-h">
+	<span class="ghost-word" aria-hidden="true">{t.photos}</span>
+	<div class="wrap">
+		<h2 id="photos-h">{t.photos}</h2>
+		{photos.length === 0 ? (
+			<p class="empty">{t.empty}</p>
+		) : (
+			<div data-filter-root>
+				{categories.length > 1 && (
+					<div class="filter" role="group" aria-label={t.filterLabel} data-filter-bar hidden>
+						<button type="button" data-filter="all" aria-pressed="true">{t.all}</button>
+						{categories.map((c) => <button type="button" data-filter={c.id} aria-pressed="false">{c.label[locale]}</button>)}
+						<p class="visually-hidden" aria-live="polite" data-filter-status data-template={t.status} data-template-one={t.statusOne}></p>
+					</div>
+				)}
+				<ul class="masonry" data-gallery>
+					{items.map(({ p, alt, event, caption, text, large, srcset }, i) => (
+						<li class="shot" data-cats={p.category}>
+							<figure>
+								<a
+									class="media"
+									href={large.src}
+									data-lb
+									data-srcset={srcset}
+									data-w={large.attributes.width}
+									data-h={large.attributes.height}
+									data-caption={text}
+								>
+									<Picture
+										src={p.image}
+										alt={alt}
+										formats={['avif', 'webp']}
+										widths={[400, 700, 1100].filter((w) => w <= p.image.width)}
+										sizes="(min-width: 72rem) 22rem, (min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 100vw"
+										loading={i < 3 ? 'eager' : 'lazy'}
+										decoding="async"
+										fetchpriority={i === 0 ? 'high' : undefined}
+									/>
+								</a>
+								{(caption || event) && (
+									<figcaption>
+										{caption && <span>{caption}</span>}
+										{event && <span class="muted">{event}</span>}
+									</figcaption>
+								)}
+							</figure>
+						</li>
+					))}
+				</ul>
+			</div>
+		)}
+	</div>
+</section>
+
+<section class="section" id="reels" aria-labelledby="reels-h">
+	<span class="ghost-word" aria-hidden="true">{t.reels}</span>
+	<div class="wrap">
+		<h2 id="reels-h">{t.reels}</h2>
+		{reels.length === 0 ? (
+			<p class="empty">{t.emptyReels}</p>
+		) : (
+			<>
+				<noscript><style set:html={noJsPosters}></style></noscript>
+				<ul class="reels" aria-label={t.reelLabel} tabindex="0">
+					{reels.map((r, i) => (
+						<li class="reel">
+							<figure>
+								<video data-reel={i} data-poster={r.poster} controls muted playsinline preload="none" width="1080" height="1920">
+									<source src={r.src} type="video/mp4" />
+									<p>{t.noVideo} <a href={r.src}>{pick(r.title, locale)}</a></p>
+								</video>
+								<figcaption>
+									<span class="reel-title">{pick(r.title, locale)}</span>
+									{r.caption && <span class="muted">{pick(r.caption, locale)}</span>}
+								</figcaption>
+							</figure>
+						</li>
+					))}
+				</ul>
+			</>
+		)}
+	</div>
+</section>
+
+<Contact {profile} {locale} {resume} />
+
+{photos.length > 0 && <Lightbox {locale} />}
+
+<script>
+	// Category filter (~0.6 KB). Without JS the bar stays hidden and every photo shows.
+	for (const root of document.querySelectorAll<HTMLElement>('.photos [data-filter-root]')) {
+		const bar = root.querySelector<HTMLElement>('[data-filter-bar]');
+		const status = root.querySelector<HTMLElement>('[data-filter-status]');
+		if (!bar || !status) continue;
+		const items = [...root.querySelectorAll<HTMLElement>('[data-cats]')];
+		bar.hidden = false;
+		bar.addEventListener('click', (e) => {
+			const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-filter]');
+			if (!btn) return;
+			const f = btn.dataset.filter;
+			for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === btn));
+			let shown = 0;
+			for (const item of items) {
+				item.hidden = f !== 'all' && item.dataset.cats !== f;
+				if (!item.hidden) shown++;
+			}
+			document.dispatchEvent(new CustomEvent('layoutchange'));
+			status.textContent = shown === 1 ? (status.dataset.templateOne ?? '') : (status.dataset.template ?? '').replace('{n}', String(shown));
+		});
+	}
+
+	// Reels: posters load only as a reel nears the screen; playing one pauses the others.
+	const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-reel]')];
+	const io = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				const v = e.target as HTMLVideoElement;
+				v.poster = v.dataset.poster ?? '';
+				io.unobserve(v);
+			}
+		},
+		{ rootMargin: '600px' },
+	);
+	for (const v of videos) {
+		io.observe(v);
+		v.addEventListener('play', () => { for (const o of videos) if (o !== v) o.pause(); });
+	}
+</script>
+
+<style>
+	.head { padding-block: var(--space-7) var(--space-6); }
+	.kicker {
+		display: inline-block;
+		margin: 0 0 var(--space-5);
+		padding: 0.1rem 0.7rem;
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--accent-ink);
+		font-weight: 800;
+		font-size: var(--text-sm);
+	}
+	.intro { font-size: var(--text-lg); max-width: 46ch; margin-top: var(--space-5); }
+
+	.photos { padding-top: var(--space-7); }
+	ul { list-style: none; margin: 0; padding: 0; }
+	.empty { padding: var(--space-7) var(--space-5); border: 2px dashed var(--border); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-weight: 600; text-align: center; }
+
+	/* Masonry with CSS columns: 1 / 2 / 3. Each photo keeps its own aspect ratio. */
+	.masonry { columns: 1; column-gap: var(--space-4); }
+	@media (min-width: 40rem) { .masonry { columns: 2; } }
+	@media (min-width: 64rem) { .masonry { columns: 3; } }
+	.shot { break-inside: avoid; margin-bottom: var(--space-4); }
+	.shot figure { margin: 0; }
+	.media { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+	.media :global(img) { display: block; width: 100%; height: auto; }
+	@media (hover: hover) and (pointer: fine) {
+		.media :global(img) { transition: transform 700ms var(--ease); }
+		.media:hover :global(img) { transform: scale(1.04); }
+	}
+	.media:focus-visible { outline-offset: 4px; }
+	.shot figcaption { display: flex; flex-direction: column; margin-top: var(--space-2); font-size: var(--text-sm); line-height: 1.45; }
+
+	/* Reels: a sideways-scrolling row on small screens, up to four across on wide ones. */
+	.reels {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: min(68vw, 15rem);
+		gap: var(--space-4);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		padding-bottom: var(--space-3);
+		margin-inline: calc(var(--gutter) * -1);
+		padding-inline: var(--gutter);
+		scroll-padding-inline: var(--gutter);
+	}
+	@media (min-width: 64rem) {
+		.reels { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; }
+	}
+	.reel { scroll-snap-align: start; }
+	.reel figure { margin: 0; }
+	.reel video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius); background: var(--panel); }
+	.reel figcaption { display: flex; flex-direction: column; margin-top: var(--space-2); font-size: var(--text-sm); line-height: 1.45; }
+	.reel-title { font-weight: 700; }
+</style>

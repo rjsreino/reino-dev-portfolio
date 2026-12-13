@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotographyPage from '../components/photo/PhotographyPage.astro';
+import { photographyMeta } from '../lib/photography-meta';
+
+const meta = await photographyMeta('en', Astro.site!);
+---
+
+<Base {...meta}>
+	<PhotographyPage locale="en" />
+</Base>

@@ -5,6 +5,7 @@ import { strings, type Locale } from '../../i18n/utils';
 interface Props { profile: Profile; locale: Locale }
 const { profile, locale } = Astro.props;
 const t = strings[locale];
+const photoPath = locale === 'ko' ? '/ko/photography/' : '/photography/';
 ---
 
 <section class="section" id="about" aria-labelledby="about-h">
@@ -12,9 +13,12 @@ const t = strings[locale];
 	<div class="wrap">
 		<h2 id="about-h">{t.home.about}</h2>
 		<div class="text">{profile.about.map((p) => <p>{p}</p>)}</div>
+		<p class="aside muted">{t.home.photoLink} <a href={photoPath}>{t.footer.photography} →</a></p>
 	</div>
 </section>
 
 <style>
 	.text { max-width: 62ch; font-size: var(--text-lg); line-height: 1.6; }
+	.aside { margin: var(--space-5) 0 0; font-size: var(--text-sm); }
+	.aside a { color: var(--fg); font-weight: 600; }
 </style>

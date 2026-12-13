@@ -16,7 +16,8 @@
 		"role": "Software engineer: mobile, full-stack and applied AI"
 	},
 	"footer": {
-		"rights": "All rights reserved."
+		"rights": "All rights reserved.",
+		"photography": "Photography"
 	},
 	"home": {
 		"resume": "Resume PDF",
@@ -39,7 +40,8 @@
 		"contactLead": "The fastest way to reach me is email.",
 		"email": "Email",
 		"present": "Present",
-		"resumeFallback": "Resume PDF (English)"
+		"resumeFallback": "Resume PDF (English)",
+		"photoLink": "I also shoot event photography and video."
 	},
 	"case": {
 		"back": "All projects",
@@ -66,7 +68,8 @@
 		"portfolio": "Portfolio",
 		"caseStudy": "Case study",
 		"footerHome": "Projects · Experience · Contact",
-		"imageAlt": "Preview card for {title}"
+		"imageAlt": "Preview card for {title}",
+		"photography": "Photography"
 	},
 	"marquee": {
 		"skills": [
@@ -84,5 +87,28 @@
 			"Freelance",
 			"Research projects"
 		]
+	},
+	"photo": {
+		"title": "Photography",
+		"metaTitle": "Photography · Reino Joseph",
+		"description": "Event photography and video by Reino Joseph: conferences, live events and social content.",
+		"intro": "Event photography & video — conferences, live events, and social content.",
+		"kicker": "Photo & video",
+		"photos": "Photos",
+		"reels": "Reels",
+		"filterLabel": "Filter photos by category",
+		"all": "All",
+		"status": "{n} photos shown",
+		"statusOne": "1 photo shown",
+		"empty": "Photos are on their way. Check back soon.",
+		"emptyReels": "Reels are on their way.",
+		"open": "Open photo: {alt}",
+		"dialog": "Photo viewer",
+		"close": "Close",
+		"prev": "Previous photo",
+		"next": "Next photo",
+		"counter": "{i} of {n}",
+		"reelLabel": "Reels, scroll sideways",
+		"noVideo": "Your browser cannot play this video. Download it:"
 	}
 }

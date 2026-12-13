@@ -26,6 +26,8 @@ if (root.classList.contains('motion') && !reduce.matches) {
 	document.addEventListener('layoutchange', () => ScrollTrigger.refresh());
 	// The phone menu locks the page while open.
 	document.addEventListener('menu:toggle', (e) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start()));
+	// So does the photo viewer (Lightbox.astro).
+	document.addEventListener('scroll:lock', (e) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start()));
 
 	const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
 
@@ -185,6 +187,7 @@ if (root.classList.contains('motion') && !reduce.matches) {
 			'.feature .summary', '.feature .context', '.feature .meta', '.feature .tags', '.feature .links', '.feature .outcome',
 			'.card', '.filter', '.groups dt', '.groups dd p', '#about .text p',
 			'#contact .lead', '#contact .mail', '#contact .links', '.prose > :not(h2):not(h3)', '.facts', '.shots figure', '.diagram', '.others li',
+			'.shot figcaption', '.reel', '.photos .empty', '#reels .empty', '#about .aside',
 		].join(',');
 		const fades = gsap.utils.toArray<HTMLElement>(fadeTargets);
 		gsap.set(fades, { autoAlpha: 0, y: 32 });

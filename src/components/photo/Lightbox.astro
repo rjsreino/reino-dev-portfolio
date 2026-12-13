@@ -1,0 +1,165 @@
+---
+// Photo viewer on a native <dialog>. showModal() makes the rest of the page inert (so focus stays
+// inside) and Esc closes it; this adds arrows, swipe and focus return. Without JS each thumbnail links to its large image.
+import { strings, type Locale } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const t = strings[Astro.props.locale].photo;
+---
+
+<dialog class="lightbox" aria-label={t.dialog} data-lightbox>
+	<div class="lb-stage" data-lb-stage>
+		<figure class="lb-figure">
+			<img data-lb-img alt="" decoding="async" />
+			<figcaption data-lb-caption></figcaption>
+		</figure>
+	</div>
+	<div class="lb-bar">
+		<p class="lb-count" data-lb-count data-template={t.counter} aria-live="polite"></p>
+		<div class="lb-nav">
+			<button type="button" class="lb-btn" data-lb-prev aria-label={t.prev}><span aria-hidden="true">←</span></button>
+			<button type="button" class="lb-btn" data-lb-next aria-label={t.next}><span aria-hidden="true">→</span></button>
+			<button type="button" class="lb-btn lb-close" data-lb-close autofocus>{t.close} <span aria-hidden="true">✕</span></button>
+		</div>
+	</div>
+</dialog>
+
+<script>
+	const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+	const grid = document.querySelector<HTMLElement>('[data-gallery]');
+	const root = document.documentElement;
+
+	if (dlg && grid && typeof dlg.showModal === 'function') {
+		const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+		const cap = dlg.querySelector<HTMLElement>('[data-lb-caption]')!;
+		const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+		const prev = dlg.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
+		const next = dlg.querySelector<HTMLButtonElement>('[data-lb-next]')!;
+		let list: HTMLAnchorElement[] = [];
+		let index = 0;
+		let opener: HTMLAnchorElement | null = null;
+
+		const thumb = (a: HTMLAnchorElement | null | undefined) => a?.querySelector('img') ?? null;
+		const inView = (el: Element | null) => {
+			if (!el) return false;
+			const r = el.getBoundingClientRect();
+			return r.bottom > 0 && r.top < innerHeight;
+		};
+		const morph = (update: () => void, _from: Element | null, _to: Element | null) => update();
+
+		const show = (n: number) => {
+			index = (n + list.length) % list.length;
+			const a = list[index];
+			const alt = thumb(a)?.alt ?? '';
+			img.removeAttribute('src');
+			img.width = Number(a.dataset.w);
+			img.height = Number(a.dataset.h);
+			img.sizes = '100vw';
+			img.srcset = a.dataset.srcset ?? '';
+			img.src = a.href;
+			img.alt = alt;
+			cap.textContent = a.dataset.caption ?? '';
+			cap.hidden = !a.dataset.caption;
+			count.textContent = (count.dataset.template ?? '').replace('{i}', String(index + 1)).replace('{n}', String(list.length));
+			prev.hidden = next.hidden = list.length < 2;
+		};
+
+		const open = (a: HTMLAnchorElement) => {
+			// Only the photos the filter shows, in page order.
+			list = [...grid.querySelectorAll<HTMLAnchorElement>('a[data-lb]')].filter((x) => !x.closest('[hidden]'));
+			opener = a;
+			show(list.indexOf(a));
+			document.dispatchEvent(new CustomEvent('scroll:lock', { detail: true }));
+			morph(() => dlg.showModal(), thumb(a), img);
+		};
+
+		const close = () => {
+			const back = list[index];
+			morph(() => dlg.close(), img, thumb(back));
+		};
+
+		dlg.addEventListener('close', () => {
+			document.dispatchEvent(new CustomEvent('scroll:lock', { detail: false }));
+			// Return focus to the photo now showing (where you navigated to), else the one you opened.
+			const target = list[index] ?? opener;
+			target?.focus({ preventScroll: inView(target) });
+		});
+
+		grid.addEventListener('click', (e) => {
+			const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-lb]');
+			if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+			e.preventDefault();
+			open(a);
+		});
+
+		prev.addEventListener('click', () => show(index - 1));
+		next.addEventListener('click', () => show(index + 1));
+		dlg.querySelector('[data-lb-close]')!.addEventListener('click', close);
+		// A click on the dark area around the photo closes the viewer.
+		dlg.addEventListener('click', (e) => {
+			const target = e.target as Element;
+			if (target === dlg || target.matches('[data-lb-stage], .lb-figure')) close();
+		});
+		dlg.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+			else if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+			else if (e.key === 'Escape') { e.preventDefault(); close(); }
+		});
+
+		// Swipe left/right on touch screens.
+		let sx = 0, sy = 0;
+		dlg.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+		dlg.addEventListener('touchend', (e) => {
+			const dx = e.changedTouches[0].clientX - sx;
+			const dy = e.changedTouches[0].clientY - sy;
+			if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(index + (dx < 0 ? 1 : -1));
+		}, { passive: true });
+	}
+</script>
+
+<style>
+	/* Always dark, like the other dark panels. */
+	.lightbox {
+		--fg: #f5f5f2;
+		--muted: #a8a8a0;
+		--border: #2e2f2a;
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: rgb(11 11 12 / 0.95);
+		color: var(--fg);
+		overscroll-behavior: contain;
+	}
+	.lightbox[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+	.lightbox::backdrop { background: transparent; }
+	.lb-stage { display: grid; place-items: center; min-height: 0; padding: var(--space-5) var(--gutter) 0; }
+	.lb-figure { margin: 0; display: grid; justify-items: center; gap: var(--space-3); min-height: 0; max-height: 100%; }
+	.lb-figure img { display: block; max-width: 100%; max-height: calc(100dvh - 9rem); width: auto; height: auto; object-fit: contain; border-radius: var(--radius); }
+	.lb-figure figcaption { font-size: var(--text-sm); color: var(--muted); text-align: center; max-width: 60ch; }
+	.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--gutter); }
+	.lb-count { margin: 0; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+	.lb-nav { display: flex; gap: var(--space-2); }
+	.lb-btn {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0 var(--space-4);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--fg);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+		transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+	}
+	.lb-btn:hover { border-color: var(--fg); }
+	.lb-close { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+	.lb-btn:focus-visible { outline-color: var(--accent); }
+	:global(html:has(.lightbox[open])) { overflow: hidden; }
+</style>

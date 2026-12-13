@@ -13,7 +13,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = strings[locale].photo;
 const profile = profiles[locale];
-const { categories, photos, reels, instagram } = getGallery();
+const { categories, photos, reels, instagram, awards } = getGallery();
 
 // Resume link for the shared contact block, as on the home page.
 const cvFile = 'CV_Reino Joseph_General.pdf';
@@ -29,6 +29,11 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 	<p class="kicker">{t.kicker}</p>
 	<h1>{t.title}</h1>
 	<p class="intro">{t.intro}</p>
+	{awards.length > 0 && (
+		<ul class="awards" aria-label={t.award}>
+			{awards.map((a) => <li><span class="award-tag">{t.award}</span>{pick(a, locale)}</li>)}
+		</ul>
+	)}
 </header>
 
 {photos.length === 0 ? (
@@ -106,6 +111,9 @@ const noJsPosters = reels.map((r, i) => `[data-reel="${i}"]{background:url("${r.
 	.intro { font-size: var(--text-lg); max-width: 46ch; margin-top: var(--space-5); }
 
 	ul { list-style: none; margin: 0; padding: 0; }
+	.awards { display: grid; gap: var(--space-2); margin-top: var(--space-5); }
+	.awards li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-weight: 600; }
+	.award-tag { padding: 0.05rem 0.6rem; border: 1px solid var(--accent-line); border-radius: 999px; color: var(--accent-line); font-size: var(--text-sm); font-weight: 700; }
 	.empty { padding: var(--space-7) var(--space-5); border: 2px dashed var(--border); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-weight: 600; text-align: center; }
 
 	/* Reels: a sideways-scrolling row on small screens, up to four across on wide ones. */

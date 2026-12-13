@@ -17,7 +17,7 @@ const t = strings[locale].photo;
 // Desktop and phone track heights in px at their largest (for `sizes`); keep in step with --th below.
 const TH_DESK = 736;
 const TH_MOB = 544;
-const SCALE = { L: 1, S: 0.62, P: 0.42 } as const; // a pair (2 x 0.42 + labels + gap) must fit in one column
+const SCALE = { L: 1, S: 0.62, P: 0.42, C: 0.5 } as const; // a pair (2 x 0.42 + labels + gap) must fit in one column
 type Kind = keyof typeof SCALE;
 const RHYTHM: Kind[] = ['L', 'P', 'S', 'L', 'S', 'P'];
 const ALIGN = ['start', 'end', 'center'] as const;
@@ -54,12 +54,13 @@ const chapters = await Promise.all(
 		const cols: { kind: Kind; align: string; gap: number; items: Item[] }[] = [];
 		let r = 0;
 		for (let i = 0; i < items.length; ) {
-			let kind = RHYTHM[r % RHYTHM.length];
+			// Compact chapters (e.g. a competition entry): every photo small, gently offset.
+			let kind = c.compact ? 'C' : RHYTHM[r % RHYTHM.length];
 			const pairable = items[i + 1] && items[i].ar >= 0.9 && items[i + 1].ar >= 0.9;
 			if (kind === 'P' && !pairable) kind = 'S';
 			const take = kind === 'P' ? 2 : 1;
-			const align = kind === 'S' ? ALIGN[cols.length % ALIGN.length] : 'center';
-			cols.push({ kind, align, gap: GAPS[cols.length % GAPS.length], items: items.slice(i, i + take).map((it) => ({ ...it, kind, num: ++n })) });
+			const align = kind === 'S' || kind === 'C' ? ALIGN[cols.length % ALIGN.length] : 'center';
+			cols.push({ kind, align, gap: kind === 'C' ? 2.5 : GAPS[cols.length % GAPS.length], items: items.slice(i, i + take).map((it) => ({ ...it, kind, num: ++n })) });
 			i += take;
 			r++;
 		}
@@ -80,7 +81,7 @@ const countText = (k: number) => (k === 1 ? t.countOne : t.count.replace('{n}', 
 	<div class="track-viewport" data-track-viewport tabindex="0" aria-label={t.galleryLabel}>
 		<div class="track" data-track data-gallery>
 			{chapters.map(({ c, count, cols }) => (
-				<div class="chapter" role="group" aria-labelledby={`ch-${c.id}`}>
+				<div class:list={['chapter', { compact: c.compact }]} role="group" aria-labelledby={`ch-${c.id}`}>
 					<div class="chapter-card">
 						{c.badge && <p class="badge">{pick(c.badge, locale)}</p>}
 						<h2 id={`ch-${c.id}`} data-no-wipe>{c.label[locale]}</h2>
@@ -284,6 +285,7 @@ const countText = (k: number) => (k === 1 ? t.countOne : t.count.replace('{n}', 
 		scroll-snap-align: start;
 	}
 	.chapter-card h2 { font-size: var(--text-h2); margin: 0; }
+	.compact .chapter-card h2 { font-size: var(--text-h3); }
 	.badge {
 		align-self: flex-start;
 		margin: 0 0 var(--space-4);

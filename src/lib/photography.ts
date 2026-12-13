@@ -28,7 +28,7 @@ const schema = z.object({
 	// Chapters of the gallery, one per folder: label, optional one-line intro, optional badge
 	// (e.g. a competition result). Their order here is the order on the page.
 	categories: z
-		.record(z.string(), z.object({ en: z.string(), ko: z.string(), intro: text.optional(), badge: text.optional() }))
+		.record(z.string(), z.object({ en: z.string(), ko: z.string(), intro: text.optional(), badge: text.optional(), compact: z.boolean().default(false) }))
 		.default({}),
 	photos: z
 		.record(
@@ -44,6 +44,8 @@ const schema = z.object({
 		)
 		.default({}),
 	reels: z.array(z.object({ file: z.string(), title: text, caption: text.optional() })).default([]),
+	// Awards, listed under the page intro (e.g. a competition placing).
+	awards: z.array(text).default([]),
 	// Instagram profiles linked under the grid ("More on Instagram"), in this order.
 	instagram: z.array(z.url()).default([]),
 });
@@ -61,8 +63,8 @@ export type Photo = {
 	featured: boolean;
 };
 export type Reel = { name: string; src: string; poster: string; title: Text; caption?: Text };
-export type Category = { id: string; label: Record<Locale, string>; intro?: Text; badge?: Text };
-export type Gallery = { categories: Category[]; photos: Photo[]; reels: Reel[]; instagram: string[] };
+export type Category = { id: string; label: Record<Locale, string>; intro?: Text; badge?: Text; compact: boolean };
+export type Gallery = { categories: Category[]; photos: Photo[]; reels: Reel[]; instagram: string[]; awards: Text[] };
 
 const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
@@ -170,7 +172,7 @@ function load(): Gallery {
 		};
 	});
 
-	return { categories: used.map((id) => ({ id, label: labelOf(id), intro: data.categories[id]?.intro, badge: data.categories[id]?.badge })), photos: photos.map((p) => p.photo), reels, instagram: data.instagram };
+	return { categories: used.map((id) => ({ id, label: labelOf(id), intro: data.categories[id]?.intro, badge: data.categories[id]?.badge, compact: data.categories[id]?.compact ?? false })), photos: photos.map((p) => p.photo), reels, instagram: data.instagram, awards: data.awards };
 }
 
 let cache: Gallery | undefined;

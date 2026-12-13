@@ -48,6 +48,16 @@ one-line `intro` and an optional `badge` (a lime pill above the heading). The or
 }
 ```
 
+`"compact": true` makes a chapter discreet: a smaller heading and every photo small. The
+competition chapter uses it, with its result as the badge.
+
+**Awards** (`"awards"` in the JSON) are listed under the page intro, so a result is visible
+without scrolling to its photos. Currently: 3rd place, ASA League 2021 Photography Competition.
+
+**Competition photos:** put the 7 entries in `src/assets/photography/competition/`, run
+`npm run strip-exif`, build. The chapter appears (last in the strip) once the folder has photos;
+add per-photo details under `photos` if you like, e.g. `"event": "ASA League 2021"`.
+
 **Order inside a chapter:** featured photos first, then by `order` (lower first), then newest
 file first.
 

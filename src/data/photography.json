@@ -23,8 +23,27 @@
 				"en": "The small things that set the mood.",
 				"ko": "분위기를 만드는 작은 것들."
 			}
+		},
+		"competition": {
+			"en": "Competition",
+			"ko": "공모전",
+			"intro": {
+				"en": "My seven entries to the ASA League 2021 Photography Competition. Theme: lockdown during COVID-19.",
+				"ko": "ASA League 2021 사진 공모전 출품작 7점. 주제: 코로나19 봉쇄(락다운)."
+			},
+			"badge": {
+				"en": "3rd place · 2021",
+				"ko": "3위 · 2021"
+			},
+			"compact": true
 		}
 	},
+	"awards": [
+		{
+			"en": "3rd place, ASA League 2021 Photography Competition",
+			"ko": "ASA League 2021 사진 공모전 3위"
+		}
+	],
 	"photos": {
 		"placeholder-stage.jpg": {
 			"alt": {
